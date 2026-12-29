@@ -1,0 +1,25 @@
+/* Parallel Architecture: a gold circuit board. The chapters are the cores of a chip. */
+:root {
+  --sky: #0f0904; --night: #33281b;
+  --bg: #f0ebe1; --panel: #faf7f0; --ink: #21180c; --dim: #625440; --rule: #21180c; --hair: #d3c6ae; --line: #d8ccb6; --field: #e6dcc9;
+}
+pre, .result, .foot { --bg: #1c140a; --panel: #2c2113; --ink: #fff9ec; --dim: #e2c899; --rule: #7a5c2c; --hair: #4a381f; --line: #4a381f; --field: #3a2b17; }
+.topbar { background: var(--sky); color: #fff; border-color: #5b4427; } .logo b { background: var(--module); color: var(--sky); } .topbar #crumbs { color: #e2c899; }
+
+.world { grid-template-rows: auto 1fr; }
+.world .scene { --sx: .17; --sy: -.115; --room: .72; --size: .92; }
+.world .intro h1 { max-width: 10.4em; font-size: clamp(32px, 4.2vw, 74px); }
+.units { align-self: end; }
+.units h2 { margin-bottom: 14px; color: var(--module); }
+.units ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 18px; }
+/* one core: gold pins above and below */
+.units li { position: relative; }
+.units li::before, .units li::after { content: ""; position: absolute; left: 10px; right: 10px; height: 9px; background: repeating-linear-gradient(90deg, #e0b155 0 8px, transparent 8px 17px); }
+.units li::before { top: -9px; } .units li::after { bottom: -9px; }
+.units a, .units .todo { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 138px; padding: 12px 14px 14px; background: linear-gradient(150deg, #453623, #251b0f); border: 2px solid #c08a45; font-weight: 600; font-size: 16px; line-height: 1.2; transition: .2s; }
+.units b { font-size: 26px; line-height: 1; color: var(--module); } .units b::before { content: "C"; }
+.units a > span { margin-top: auto; } .units a i { position: absolute; top: 12px; right: 14px; color: var(--module); opacity: .6; }
+.units li[data-on] a, .units a:hover { background: linear-gradient(150deg, #ffd36a, #e19a1f); color: #21180c; border-color: #ffe9b8; transform: translateY(-7px); box-shadow: 0 16px 36px rgba(255,194,60,.35); } .units li[data-on] b, .units a:hover b, .units li[data-on] a i, .units a:hover i { color: #21180c; opacity: 1; }
+.units a:focus-visible { outline-color: #fff; }
+@media (max-width: 1180px) { .units ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .units a, .units .todo { min-height: 112px; } }
+@media (max-width: 860px) { .units ol { grid-template-columns: 1fr 1fr; } }

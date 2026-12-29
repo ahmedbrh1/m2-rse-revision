@@ -1,0 +1,27 @@
+/* Scientific Writing: paper, ink and a red pen. The chapters are the lines of a manuscript. */
+:root {
+  --sky: #efe5d0; --night: #1d2440;
+  --bg: #f7f1e4; --panel: #fffdf7; --ink: #1d2440; --dim: #5b5344; --rule: #1d2440; --hair: #d3c6ab; --line: #dccfb5; --field: #ece2cc;
+}
+pre, .result, .foot { --bg: #1d2440; --panel: #2a3357; --ink: #fdfbf4; --dim: #c9cfe6; --rule: #56608a; --hair: #3d476f; --line: #3d476f; --field: #323c63; }
+.topbar { background: #fffdf7; color: var(--ink); border-color: #d3c6ab; } .logo b { background: var(--module); color: #fff; } .topbar #crumbs { color: var(--dim); }
+
+.world, .live { color: var(--ink); --dim: #4d4637; }
+.world .intro, .live .herotext { text-shadow: 0 0 8px var(--sky), 0 0 22px var(--sky), 0 0 22px var(--sky); }
+.go i, .chapters a i { color: #fff; }
+.world { grid-template-columns: minmax(330px, 36vw) minmax(0, 1fr); align-items: center; }
+.world .scene { --sx: .2; --sy: .02; --room: .68; }
+.world .intro { grid-column: 1; align-self: end; } .world .intro h1 { font-size: clamp(28px, 3.1vw, 56px); }
+/* a page torn from a notebook, with its margin */
+.units { grid-column: 1; align-self: start; width: min(100%, 480px); padding: 22px 26px 40px 76px; background: #fffdf7; box-shadow: 0 1px 0 #d3c6ab, 0 18px 44px rgba(90,64,20,.28); transform: rotate(-.7deg); }
+.units::before { content: ""; position: absolute; left: 58px; top: 0; bottom: 0; border-left: 2px solid rgba(224,50,47,.75); }
+.units::after { content: ""; position: absolute; left: 0; right: 0; top: 66px; border-top: 1px solid rgba(47,79,163,.3); }
+.units h2 { height: 44px; font-size: 22px; line-height: 40px; }
+.units li { position: relative; margin: 0 -26px 0 -76px; padding: 0 26px 0 76px; border-bottom: 1px solid rgba(47,79,163,.3); }
+.units a, .units .todo { display: flex; align-items: center; gap: 12px; height: 58px; font-weight: 600; font-size: 18px; line-height: 1.1; }
+.units b { position: absolute; left: 14px; width: 32px; text-align: center; color: var(--module); font-size: 24px; }
+.units a > span { background: linear-gradient(var(--module), var(--module)) 0 100% / 0 3px no-repeat; padding-bottom: 5px; transition: background-size .3s; }
+.units a i { margin-left: auto; color: var(--module); opacity: 0; transition: .2s; }
+.units li[data-on] a > span, .units a:hover > span { background-size: 100% 3px; } .units li[data-on] a i { opacity: 1; }
+.units a:focus-visible { outline-color: var(--ink); }
+@media (max-width: 860px) { .world .units { transform: none; width: auto; max-width: 480px; } .units a { font-size: 17px; } }

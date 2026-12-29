@@ -1,0 +1,25 @@
+/* Advanced Project Management: a building site on its own blueprint. The chapters are the bars of a Gantt chart. */
+:root {
+  --sky: #052129; --night: #0b3a44;
+  --bg: #e4eeed; --panel: #f7fbfa; --ink: #0d2a30; --dim: #45626a; --rule: #0d2a30; --hair: #b4cacb; --line: #bcd0d0; --field: #d3e2e1;
+}
+pre, .result, .foot { --bg: #082c34; --panel: #0e3d47; --ink: #f0fbfb; --dim: #abd0d2; --rule: #3c7077; --hair: #24545d; --line: #24545d; --field: #15474f; }
+.topbar { background: #07282f; color: #fff; border-color: #24545d; } .logo b { background: #ffcf3f; color: #0d2a30; } .topbar #crumbs { color: #abd0d2; }
+
+.world { grid-template-columns: minmax(380px, 43vw) minmax(0, 1fr); align-items: center; }
+.world .scene { --sx: .215; --sy: .05; --room: .64; }
+.world .intro { grid-column: 1; align-self: end; } .world .intro h1 { font-size: clamp(30px, 3.6vw, 62px); }
+/* the chart: one column per week, one bar per chapter, each one starts a little later */
+.units { grid-column: 1; align-self: start; padding: 0 0 14px; border: 2px solid rgba(223,250,255,.5); background: repeating-linear-gradient(90deg, rgba(223,250,255,.13) 0 1px, transparent 1px 10%), rgba(4,30,37,.84); }
+.units h2 { padding: 9px 14px; margin-bottom: 12px; border-bottom: 2px solid rgba(223,250,255,.5); background: rgba(223,250,255,.08); font-size: 16px; }
+.units li { --bar: #ff6a4d; --from: 0%; margin: 0 2% 8px calc(2% + var(--from)); position: relative; width: 76%; }
+.units li:nth-child(3n+2) { --bar: #6fdcff; } .units li:nth-child(3n) { --bar: #ffcf3f; }
+.units li:nth-child(2) { --from: 4%; } .units li:nth-child(3) { --from: 8%; } .units li:nth-child(4) { --from: 12%; } .units li:nth-child(5) { --from: 16%; } .units li:nth-child(6) { --from: 20%; }
+.units a, .units .todo { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px 6px 8px; background: var(--bar); color: #0b2329; font-weight: 700; font-size: 17px; line-height: 1.15; box-shadow: inset 0 -5px rgba(5,33,41,.22), 0 6px 14px rgba(0,0,0,.35); transition: margin .25s, background .25s; }
+.units b { flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: #0b2329; color: #fff; font-size: 15px; }
+.units a i { margin-left: auto; opacity: 0; transition: .2s; }
+.units li[data-on] a, .units a:hover { background: #fff; margin-right: -14%; } .units li[data-on] a i, .units a:hover i { opacity: 1; }
+/* the link to the next bar */
+.units li:not(:last-child)::after { content: ""; position: absolute; left: 7px; bottom: -31px; width: calc(4% + 6px); height: 32px; border-left: 2px solid rgba(255,255,255,.55); border-bottom: 2px solid rgba(255,255,255,.55); z-index: -1; }
+.units a:focus-visible { outline-color: #fff; }
+@media (max-width: 860px) { .units li { width: auto; --from: 0%; } .units li:nth-child(n) { margin-right: 2%; } .units li:nth-child(2) { --from: 2%; } .units li:nth-child(3) { --from: 4%; } .units li:nth-child(4) { --from: 6%; } .units li:nth-child(5) { --from: 8%; } .units li:nth-child(6) { --from: 10%; } .units a { font-size: 16px; } .units li[data-on] a, .units a:hover { margin-right: 0; } }

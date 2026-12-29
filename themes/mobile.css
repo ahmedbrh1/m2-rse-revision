@@ -1,0 +1,22 @@
+/* Mobile Application Development and Security: a green neon fortress. The chapters are apps on a phone. */
+:root {
+  --sky: #02110c; --night: #07281f;
+  --bg: #e6efea; --panel: #f3f9f6; --ink: #0c1f18; --dim: #43594f; --rule: #0c1f18; --hair: #b7cdc2; --line: #bfd3c9; --field: #d8e6df;
+}
+pre, .result, .foot { --bg: #04190f; --panel: #0a2a1e; --ink: #effff7; --dim: #9fd8bf; --rule: #1b7a55; --hair: #14513a; --line: #14513a; --field: #0c3526; }
+.topbar { background: var(--sky); color: #fff; border-color: #0f5a40; } .logo b { background: var(--module); color: var(--sky); } .topbar #crumbs { color: #93e0c1; }
+
+.world { grid-template-columns: minmax(0, 1fr) minmax(300px, 348px); align-items: center; }
+.world .scene { --sx: -.13; --sy: .1; --room: .72; }
+.world .intro { align-self: start; }
+.world .intro h1 { max-width: 18em; font-size: clamp(28px, 3.15vw, 56px); }
+.units { background: rgba(3,20,14,.94); border: 3px solid var(--module); border-radius: 46px; padding: 12px 14px 30px; box-shadow: 0 0 0 8px #041f16, 0 0 0 10px rgba(29,255,154,.35), 0 0 80px rgba(29,255,154,.3); }
+.units::before { content: ""; display: block; width: 96px; height: 24px; margin: 0 auto 10px; border-radius: 12px; background: #0b3a2a; }
+.units::after { content: ""; position: absolute; left: 50%; bottom: 11px; width: 116px; height: 5px; margin-left: -58px; border-radius: 3px; background: rgba(255,255,255,.7); }
+.units h2 { padding: 2px 10px 12px; font-size: 22px; }
+.units a, .units .todo { display: grid; grid-template-columns: 46px minmax(0, 1fr) 20px; gap: 14px; align-items: center; min-height: 62px; padding: 8px 10px; border-radius: 18px; font-weight: 600; font-size: 16px; line-height: 1.22; transition: background .2s; }
+.units b { display: grid; place-items: center; height: 46px; border-radius: 14px; border: 1.5px solid var(--module); background: linear-gradient(145deg, #0f5241, #06241b); color: var(--module); font-size: 18px; transition: .2s; }
+.units a i { color: var(--module); opacity: .55; }
+.units li[data-on] a, .units a:hover { background: rgba(29,255,154,.14); } .units li[data-on] b { background: var(--module); color: var(--sky); box-shadow: 0 0 22px rgba(29,255,154,.7); } .units li[data-on] a i { opacity: 1; }
+.units a:focus-visible { outline-color: var(--module); outline-offset: -2px; }
+@media (max-width: 860px) { .world .units { max-width: 380px; margin-inline: auto; width: calc(100% - 2 * var(--gut) - 20px); } }
