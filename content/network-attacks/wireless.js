@@ -55,6 +55,18 @@ RS.chapter("network-attacks", "wireless", {
 <div class="extra"><p><b>Extra</b> An open hotspot can still be encrypted with <b>Wi-Fi Enhanced Open</b> (OWE): each client gets its own key with no password, so neighbours cannot read each other. It is separate from WPA3.</p></div>`
     },
     {
+      title: "Listening first: Wi-Fi reconnaissance",
+      source: "Chapter 2-5, slides 23 and 24",
+      html: `
+<p>Every attack on Wi-Fi starts by listening. Radio waves pass through the walls, so the attacker does not need to enter the building or to touch a cable.</p>
+<p>An access point sends <b>beacon frames</b> all the time. A beacon gives the network name (SSID), the supported rates, the type of encryption and the capabilities of the access point. An attacker who only collects these frames can draw the map of all the networks of a company, and sends nothing: this reconnaissance is <b>passive</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Kismet</b></td><td>Passive detector and sniffer. Finds hidden SSIDs and the connected clients</td></tr>
+<tr><td><b>NetSpot</b>, <b>WiFi Explorer</b>, <b>inSSIDer</b></td><td>Measure the signal and show which channels are used</td></tr>
+<tr><td><b>Aircrack-ng</b> suite</td><td>Discovery, and also the later phases of an attack</td></tr>
+</tbody></table></div>`
+    },
+    {
       title: "The WPA2 four-way handshake",
       source: "Chapter 2-5, slides 29 to 31",
       html: `
@@ -101,6 +113,7 @@ RS.chapter("network-attacks", "wireless", {
       html: `
 <p>An <b>evil twin</b> is a rogue access point that copies a real network's SSID, often with a stronger signal. Clients that join it send all their traffic through the attacker.</p>
 <p>To copy a <b>WPA2-Personal</b> network, the attacker must either know the shared password, or run an <b>open</b> copy with a fake login page that asks for it.</p>
+<p>Tools named in the lecture: Airgeddon, Wifiphisher, Bettercap and BeEF.</p>
 <h4>Finding the odd access point</h4>
 <p>In the hotel scenario, all the real equipment is from one manufacturer, so the real BSSIDs share their first three bytes, the <b>OUI</b> (Organizationally Unique Identifier). A BSSID with a different OUI, offering the hotel's SSID, is strong evidence of a rogue AP. It is not proof: a big maker can hold several OUIs, and an attacker can copy a BSSID. Signal strength and channel prove nothing; they only depend on where you stand.</p>
 <p>Once a client is on the evil twin, the attacker sees HTTPS metadata only. With <b>SSL stripping</b> it tries to keep the victim on plain HTTP and read passwords. It fails if the browser insists on HTTPS for that site, through <b>HSTS</b> (HTTP Strict Transport Security).</p>`

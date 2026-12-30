@@ -73,7 +73,21 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <tr><td>Not SSH</td><td><code>not port 22</code></td><td><code>!(tcp.port == 22)</code></td></tr>
 </tbody></table></div>
 <p>BPF (Berkeley Packet Filter) is fast because it discards useless packets before they reach the application.</p>
-<p>In Wireshark, <code>http</code> returns fewer packets than <code>tcp.port == 80</code>. The first shows only HTTP messages. The second also shows the handshake and the acknowledgements.</p>`
+<p>In Wireshark, <code>http</code> returns fewer packets than <code>tcp.port == 80</code>. The first shows only HTTP messages. The second also shows the handshake and the acknowledgements.</p>
+<h4>The filters of TP1</h4>
+<p>The rule of the TP: give the display filter behind every answer. “An answer with no filter behind it is not an answer.”</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Display filter</th><th>What it shows</th></tr></thead><tbody>
+<tr><td><code>arp.opcode == 2</code></td><td>ARP replies only</td></tr>
+<tr><td><code>arp.src.hw_mac == &lt;mac&gt;</code></td><td>ARP packets sent by one MAC address</td></tr>
+<tr><td><code>arp.src.proto_ipv4 == &lt;ip&gt;</code></td><td>ARP packets that claim one IP address</td></tr>
+<tr><td><code>eth.addr == &lt;mac&gt;</code></td><td>Every frame that one machine sent or received</td></tr>
+<tr><td><code>http.request.method == "POST"</code></td><td>The frames that send a form, for example a login</td></tr>
+<tr><td><code>http.file_data</code></td><td>The body of a request or a response, without the headers</td></tr>
+<tr><td><code>tcp.analysis.flags</code></td><td>What Wireshark noticed, for example a retransmission</td></tr>
+<tr><td><code>dhcp.option.dhcp == 1</code>, 2, 3, 5</td><td>DISCOVER, OFFER, REQUEST, ACK</td></tr>
+<tr><td><code>dhcp.option.router</code>, <code>dhcp.option.domain_name_server</code></td><td>The gateway and the DNS server that an offer proposes</td></tr>
+<tr><td><code>dns.a</code>, <code>dns.qry.name == &lt;name&gt;</code></td><td>Answers that give an address; everything about one name</td></tr>
+</tbody></table></div>`
     },
     {
       title: "What encryption hides, and what it does not",

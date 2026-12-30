@@ -52,6 +52,7 @@ Nmap scan report for 10.20.30.30   Host is up.
 Nmap scan report for 10.20.30.40   Host is up.</code></pre>
 <p>(Shortened output.) Four machines. The two results do not contradict each other. A firewall can block ICMP, so <b>no answer to ping does not mean that the host is down</b>. But a machine must answer ARP, or nobody on the segment can send it anything. On a local network, ARP is the most reliable method. Its limit: it does not cross a router.</p>
 <p>ARP also gives the MAC address. Its first three bytes (the OUI) name the manufacturer.</p>
+<p>Two other tools of the lecture: <code>sudo arp-scan --localnet</code> does the same ARP scan on Linux. <b>MegaPing</b> is a graphical scanner for Windows: you give a range of addresses, and it lists the hosts with their names and MAC addresses.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>Layer</th><th>Use it for</th><th>Limit</th></tr></thead><tbody>
 <tr><td>ICMP Echo</td><td>3, network</td><td>Basic reachability</td><td>Often blocked</td></tr>
 <tr><td>ARP scan</td><td>2, data link</td><td>The local segment</td><td>Works only locally</td></tr>

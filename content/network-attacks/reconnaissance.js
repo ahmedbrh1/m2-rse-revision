@@ -104,6 +104,7 @@ host   subdomain      SLD        TLD</code></pre>
       html: `
 <p>Every public HTTPS certificate is written into public <b>Certificate Transparency</b> logs. These logs are a gift to reconnaissance: when a company gets a certificate for <code>vpn.medina-textiles.dz</code> or <code>dev.medina-textiles.dz</code>, the name appears in the logs, even if that host is not meant to be found.</p>
 <p>The log is searchable at <b>crt.sh</b>. One query can reveal <b>subdomains you could not guess</b>, including short-lived or internal-sounding hosts. You then correlate those names with DNS to find their addresses.</p>
+<p>Two tools named in Chapter 1, <b>amass</b> and <b>subfinder</b>, collect the subdomains of a domain automatically.</p>
 <div class="extra"><p><b>Extra: zone transfer.</b> The slides note that DNS <b>zone data</b> exposes subdomains. The direct way to dump a whole zone is a <b>zone transfer</b> (an <code>AXFR</code> query). A well-configured server refuses it to strangers; a misconfigured one hands over every record at once. When it is refused, CT logs and guessing are the alternative.</p></div>`
     },
     {
@@ -116,6 +117,7 @@ host   subdomain      SLD        TLD</code></pre>
 <tr><td><b>LinkedIn</b> (and crosslinked)</td><td>Job titles, reporting lines, technologies, vendors, certifications</td></tr>
 <tr><td><b>Sherlock</b>, PeekYou</td><td>Finds where a username appears across many sites</td></tr>
 <tr><td><b>Maltego</b></td><td>Links and draws relationships between people, domains and infrastructure</td></tr>
+<tr><td>People-search services: <b>Spokeo</b>, BeenVerified, Pipl, Wink, Intelius</td><td>Contact data from many sources. They cost money, and the data can be old or wrong</td></tr>
 </tbody></table></div>
 <p>Two rules run through all of this. A result is a <b>lead, not a fact</b>: usernames are reused, profiles go stale, names collide. Corroborate across independent sources before acting. And a small piece of true context, an approximate job title or a department, sharply narrows later searches and cuts false positives.</p>
 <p>Guessing the <b>email format</b> is a classic win: find that one employee is <code>a.khaled@medina-textiles.dz</code>, and you can address the whole company.</p>`
@@ -148,6 +150,30 @@ host   subdomain      SLD        TLD</code></pre>
 <li><b>Train staff</b>: the point of most personnel OSINT is a later phishing message, so awareness is the real defence.</li>
 </ul>
 <p>Detection is hard for the passive part, by definition. The active part, a flood of DNS queries or a web crawl, can show in logs, which is why an attacker stays passive as long as possible.</p>`
+    },
+    {
+      title: "Exercise: a bank that you may not contact",
+      source: "TD2 exercise 1, with its solution",
+      html: `
+<p>You may assess <b>Banque Atlas</b>, a fictional bank (<code>banqueatlas.example</code>), with one condition: public information only, and never any contact with the bank's systems. For each document, separate what it <b>proves</b> from what it only <b>suggests</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>It proves</th><th>It only suggests</th></tr></thead><tbody>
+<tr><td><b>WHOIS</b>: owner hidden by a privacy service, technical contact at <code>velorix-hosting.example</code></td><td>What this record says. A record can be wrong</td><td>Velorix, a hosting company, is a supplier of the bank</td></tr>
+<tr><td><b>DNS</b>: the site is 198.51.100.20, <code>mail</code> is 198.51.100.22, no record for <code>vpn</code> and <code>test-ib</code></td><td>These addresses, and that the two other names have no public address</td><td><code>mail</code> is a mail server. The two hosts can still exist without a public name</td></tr>
+<tr><td><b>Certificate log</b>: an old certificate, valid until 31 January 2026, also names <code>vpn</code> and <code>test-ib</code></td><td>That a certificate was issued for these names</td><td>Two hosts with these names existed at the end of 2025</td></tr>
+<tr><td><b>Scan index</b>: on 12 September 2026, 203.0.113.90 showed a certificate for <code>test-ib</code></td><td>Exactly that, on that day</td><td>The host still runs, at another address. Not that the bank owns this address</td></tr>
+<tr><td><b>Commit message</b>: “remove hardcoded staging token before release”, by <code>s.hamdi</code></td><td>That someone wrote these words</td><td>An older version of the code still contains the token</td></tr>
+<tr><td><b>Conference programme</b>: S. Hamdi, Banque Atlas, “Securing a core banking migration”</td><td>That the talk was announced</td><td>The main system of the bank moves to a hosted platform</td></tr>
+</tbody></table></div>
+<h4>The answers to remember</h4>
+<ul>
+<li><b>Two documents together say more than each one alone.</b> The contact and the talk suggest that Velorix hosts the main system. For an attacker, this changes three things: the bank's own addresses are not the right place to look, the supplier becomes a target, and a part of the systems is in another address range.</li>
+<li><b>The certificate of September was not valid for a browser.</b> The only public certificate with this name expired in January. So the server showed an old certificate, or one that no public authority issued. Who controls the address is not proven; the record of the RIR would say it.</li>
+<li><b>Deleting a secret in a new commit does not delete it.</b> The history keeps the old version. Next step: read the public history, do <b>not</b> use the token (that would contact the bank's systems), and tell the bank at once, so that it can cancel the token.</li>
+<li><b>A privacy service only hides the owner, and the contact details of the owner, in WHOIS.</b> The technical contact and the dates stay visible, and it changes nothing for DNS, the certificate log or the scan index.</li>
+<li><b>One problem needs no attacker.</b> The certificate of the site and of the mail expired on 30 August 2026. The users see a warning, and learn to ignore warnings.</li>
+<li><b>s.hamdi and S. Hamdi may be the same person</b>: a good target for phishing, and a model for the user names of the others. It is a lead, not a proof.</li>
+</ul>
+<p><b>Could the bank notice this work?</b> Almost not: it is passive reconnaissance. The exception is <b>DNS</b>. Chapter 1 calls DNS queries active, because they reach the name servers of the domain, which may belong to the bank.</p>`
     }
   ],
 

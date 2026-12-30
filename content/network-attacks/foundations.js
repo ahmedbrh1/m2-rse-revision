@@ -22,7 +22,8 @@ RS.chapter("network-attacks", "foundations", {
 <li><b>Non-repudiation</b>: a party cannot later deny an action it did.</li>
 <li><b>Accountability</b>: each action is tied to one identified person.</li>
 </ul>
-<p>Every example on this page comes back to one of these six.</p>`
+<p>Every example on this page comes back to one of these six.</p>
+<p><b>Why it matters.</b> The lecture starts with one number: cybercrime was expected to cost <b>10.5 trillion dollars a year</b> by 2025 (CompTIA). It hits the financial sector (fraud, theft), health care (data of patients) and governments (espionage, attacks on infrastructure).</p>`
     },
     {
       title: "Confidentiality, integrity, availability",
@@ -71,6 +72,7 @@ RS.chapter("network-attacks", "foundations", {
 <li><b>Accountability</b>: the system can tie each action to one identified person. Methods: audit logs (user, time, operation), monitoring, and a <b>unique identity</b> per person.</li>
 <li><b>Non-repudiation</b>: the person cannot later deny it, because there is proof out of their reach. Methods: digital signatures, <b>secure (tamper-proof) logging</b>, cryptographic timestamps.</li>
 </ul>
+<p>Accountability is also a duty: rules such as <b>GDPR</b> and <b>ISO 27001</b> ask for it, and an investigation after an incident needs it. Three things weaken it: shared accounts, logs that someone can change or delete, and too little monitoring.</p>
 <p><b>Why a shared account breaks both.</b> Four administrators share one <code>root</code> account; a table is deleted; the log says the actor was <code>root</code>. Authentication failed first: the system never established which person was present. Accountability failed: one recorded actor, four possible people. And if the log sits on storage those same people control, its integrity fails, so non-repudiation fails too, there is no identity to tie the action to, and no evidence out of reach of the person it would accuse.</p>
 <p><b>More detail does not help.</b> The missing fact, which of the four acted, was never captured at login, and extra records written to the same place the attacker controls prove nothing new. The fix is structural: a personal account per person, privilege through a command that records who used it (such as <code>sudo</code>), and logs sent to a separate collector the administrators cannot change.</p>`
     },
@@ -101,6 +103,15 @@ RS.chapter("network-attacks", "foundations", {
 <tr><td>6. <b>Actions on objectives</b></td><td>The real goal: steal data, disrupt, destroy, spy</td></tr>
 <tr><td>7. <b>Covering tracks</b></td><td>Delete or alter logs and evidence to delay detection</td></tr>
 </tbody></table></div>
+<h4>What each phase gives the attacker</h4>
+<ul>
+<li><b>Reconnaissance</b>: a list of domains and subdomains, IP ranges, names of people and the format of their e-mail addresses.</li>
+<li><b>Scanning</b>: which service and version runs on each host, open directories, exposed APIs, user names, and a sorted list of targets.</li>
+<li><b>Gaining access</b>: a shell, a remote desktop, passwords, API keys, session cookies.</li>
+<li><b>Maintaining access</b>: new accounts, services or scheduled tasks, and keys or tokens that live for a long time.</li>
+<li><b>Escalation</b>: administrator, root or SYSTEM rights.</li>
+</ul>
+<p>Tools named in the lecture: <b>amass</b> and <b>subfinder</b> find subdomains. <b>nmap</b> and <b>openssl</b> question the services. <b>gobuster</b> and <b>dirb</b> look for hidden directories. Other scanners list the plugins and themes of a WordPress site. An <b>OpenAPI/Swagger</b> file lists the functions of an API.</p>
 <p>Reconnaissance is split: <b>passive</b> only reads public sources and is very hard to detect; <b>active</b> touches the target and can be seen. This is why passive reconnaissance is “harder to detect but more limited”, a favourite exam line.</p>`
     },
     {
@@ -155,6 +166,21 @@ RS.chapter("network-attacks", "foundations", {
 <li><b>Wi-Fi</b> and <b>IoT/OT</b> show the same goals on radio and on industrial systems, where the <b>order of the goals changes</b>: a factory puts availability and integrity before confidentiality.</li>
 </ul>
 <p>When a later question feels new, name the goal and the category first. The specific attack is usually a familiar idea in a new place.</p>`
+    },
+    {
+      title: "Two questions of last year's exam",
+      source: "2025/2026 exam, questions 4 and 6, with the official correction",
+      html: `
+<h4>Why is authentication alone not enough to guarantee confidentiality?</h4>
+<p>Authentication only checks an identity <b>at one moment</b>. It does not say what this person may read, and it does not protect the data after the login. Confidentiality also needs:</p>
+<ul>
+<li><b>authorization</b>: what each person may access;</li>
+<li><b>encryption</b>: the data cannot be read on the network or on the disk;</li>
+<li><b>protection of the session</b>: a stolen session gives access without any login.</li>
+</ul>
+<p>Without them, a user who is logged in, or an attacker with a stolen password, can still read or leak confidential data.</p>
+<h4>Why is covering tracks more than a last step?</h4>
+<p>Because the attacker thinks about the traces <b>from the start</b>. The techniques, the tools and the path are chosen because they leave few traces, or traces that the attacker can control. The wish to avoid the logs shapes the reconnaissance (passive first), the exploitation and the persistence. Covering tracks is the last phase in the list, but it influences the decisions of all the others.</p>`
     }
   ],
 

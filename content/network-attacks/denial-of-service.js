@@ -17,7 +17,8 @@ RS.chapter("network-attacks", "denial-of-service", {
 <li><b>Victim</b>: the service or the network that becomes unavailable.</li>
 <li><b>Mediators</b> (optional): hacked machines, often IoT devices, that send or amplify the traffic. Together they form a <b>botnet</b>.</li>
 </ul>
-<p><b>Exam question:</b> why can these attacks succeed when the software has no vulnerability? Because they use up finite resources and normal protocol behaviour. Correct code still has a limited capacity.</p>`
+<p><b>Exam question:</b> why can these attacks succeed when the software has no vulnerability? Because they use up finite resources and normal protocol behaviour. Correct code still has a limited capacity.</p>
+<p><b>A short history.</b> Known cases go back to the <b>Panix</b> attack in 1996 and the <b>Mafiaboy</b> attacks in 2000, which stopped big sites such as Yahoo and CNN for a time. Then came the <b>distributed</b> attack (DDoS), sent from many hacked machines together. Today, a DoS is often one part of a larger campaign, with ransomware, extortion or false information.</p>`
     },
     {
       title: "The scenario: four incidents, one morning",

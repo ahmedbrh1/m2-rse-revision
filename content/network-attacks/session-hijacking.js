@@ -25,7 +25,15 @@ RS.chapter("network-attacks", "session-hijacking", {
 <tr><td><b>Layer</b></td><td><b>Network/link</b>: ARP spoofing, rogue DHCP/AP. <b>Transport</b>: TCP sequence injection (legacy). <b>Application</b>: XSS, session fixation, CSRF, token replay.</td></tr>
 <tr><td><b>Vector</b></td><td>Cookie theft (by JavaScript or on the network), token in a URL, predictable token, session fixation, TLS downgrade (sslstrip).</td></tr>
 </tbody></table></div>
-<p>The network-layer routes (ARP, rogue DHCP) are the sniffing and spoofing chapter, put to a new purpose: steal the cookie off the wire. This chapter focuses on the <b>application-layer</b> routes, which work even over HTTPS, because they attack the browser and the application, not the link.</p>`
+<p>The network-layer routes (ARP, rogue DHCP) are the sniffing and spoofing chapter, put to a new purpose: steal the cookie off the wire. This chapter focuses on the <b>application-layer</b> routes, which work even over HTTPS, because they attack the browser and the application, not the link.</p>
+<h4>Man in the middle with ARP (slide 8)</h4>
+<p>The attacker poisons the ARP caches of the victim and of the gateway, and switches on <b>IP forwarding</b> on its own machine. The victim stays connected and notices nothing, while every packet passes through the attacker. These are the commands of the lecture, with the addresses of our fictional lab. Use them only there.</p>
+<pre><code>sudo sysctl -w net.ipv4.ip_forward=1
+sudo arpspoof -i eth0 -t 10.20.40.10 10.20.40.1
+sudo arpspoof -i eth0 -t 10.20.40.1 10.20.40.10</code></pre>
+<p>The false entries expire, so the attacker repeats them. This repetition is what the defender sees: one MAC address claims two IP addresses, again and again. If the site still accepts HTTP, the attacker can add <b>SSL stripping</b>. HTTPS everywhere stops this route.</p>
+<h4>TCP sequence prediction (slide 12)</h4>
+<p>An old attack. The attacker guesses the next <b>TCP sequence number</b> and injects false packets into an open session, to give a command or to break the session. Random starting numbers, NAT and TLS have almost ended it.</p>`
     },
     {
       title: "Cross-site scripting (XSS)",
@@ -129,7 +137,8 @@ RS.chapter("network-attacks", "session-hijacking", {
 <tr><td>The <b>device fingerprint</b> changes</td><td>A different machine is using the token</td></tr>
 <tr><td>On the network: the same cookie from <b>different hosts</b>, or gratuitous ARP</td><td>A man in the middle or a replayed token</td></tr>
 </tbody></table></div>
-<p>When an anomaly score passes a threshold, the server can <b>invalidate the session</b> and force re-authentication. Keeping session events (creation, refresh, logout, anomalies) in <b>tamper-proof logs</b> lets analysts rebuild the timeline afterwards.</p>`
+<p>When an anomaly score passes a threshold, the server can <b>invalidate the session</b> and force re-authentication. Keeping session events (creation, refresh, logout, anomalies) in <b>tamper-proof logs</b> lets analysts rebuild the timeline afterwards.</p>
+<p>In large systems, machine learning and <b>user-behaviour analytics</b> (UEBA) learn what a normal session looks like, and point out the others. On the network, an IDS watches for repeated gratuitous ARP replies, false MAC addresses, and the same cookie from different hosts. No single sign is enough: good detection joins the data of the network, the logs of the application and the behaviour of the user.</p>`
     },
     {
       title: "Defence: a summary",

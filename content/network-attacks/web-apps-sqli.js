@@ -71,7 +71,16 @@ readfile('/var/tickets/' . $row['pdf']);</code></pre>
 <tr><td><b>Out-of-band</b></td><td>Makes the database contact an attacker's server (DNS, HTTP)</td><td>Leak data through another channel</td></tr>
 <tr><td><b>Second-order</b></td><td>A payload is stored now and runs in a later query</td><td>Delayed attack, bypasses the first check</td></tr>
 </tbody></table></div>
-<p><b>Blind</b> types matter because an application that shows no data at all can still be fully read: a yes/no answer, or even a delay, is enough.</p>`
+<p><b>Blind</b> types matter because an application that shows no data at all can still be fully read: a yes/no answer, or even a delay, is enough.</p>
+<h4>Recognise them: the examples of the lecture</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>What the attacker types in the field</th></tr></thead><tbody>
+<tr><td>Error-based</td><td><code>1 AND updatexml(1, concat(0x7e, user(), 0x7e), 1)</code></td></tr>
+<tr><td>Union-based</td><td><code>1 UNION SELECT username, password FROM users</code></td></tr>
+<tr><td>Boolean blind</td><td><code>1' AND SUBSTR((SELECT user()),1,1)='r</code></td></tr>
+<tr><td>Time blind</td><td><code>1' AND IF(ASCII(SUBSTR((SELECT db()),1,1))&gt;100, SLEEP(5), 0)</code></td></tr>
+<tr><td>Out-of-band</td><td><code>LOAD_FILE</code> with a path that contains the password and the name of a server of the attacker. The database asks the DNS for this name, and the password leaves with the question</td></tr>
+<tr><td>Second-order</td><td>A user name stored as <code>admin' --</code>, used later in another query</td></tr>
+</tbody></table></div>`
     },
     {
       title: "Blind SQLi: reading a secret from yes or no",
@@ -112,8 +121,11 @@ WHERE fan_name = '<b>STORED NAME</b>'</code></pre>
 <tr><td><code>"… WHERE id=" + req.query.id</code></td><td><code>"… WHERE id=?", [req.query.id]</code></td></tr>
 <tr><td><code>"… WHERE user='$_GET[user]'"</code></td><td><code>prepare("… WHERE user=?"); bind_param("s",$u)</code></td></tr>
 <tr><td><code>"… WHERE id='%s'" % uid</code></td><td><code>execute("… WHERE id=%s", (uid,))</code></td></tr>
+<tr><td><code>"… WHERE u='" + u + "'"</code></td><td><code>prepareStatement("… WHERE u=?"); setString(1, u)</code></td></tr>
+<tr><td><code>"… WHERE id=" + id</code></td><td><code>"… WHERE id=@id"; Parameters.AddWithValue("@id", id)</code></td></tr>
 </tbody></table></div>
-<p>The <code>?</code> or <code>%s</code> is a placeholder. The database receives the query and the values apart, so <code>admin' --</code> is treated as a literal name to search for, not as SQL. The structure of the query can no longer be changed by input.</p>
+<p><p>The rows are the five languages of the lecture: Node.js, PHP (MySQLi), Python, Java (JDBC) and ASP.NET C#. The idea is the same in all of them.</p>
+The <code>?</code> or <code>%s</code> is a placeholder. The database receives the query and the values apart, so <code>admin' --</code> is treated as a literal name to search for, not as SQL. The structure of the query can no longer be changed by input.</p>
 <p>Defence in depth around it:</p>
 <ul>
 <li><b>Least privilege for the database account</b>: the seat service should not be able to read the <code>staff</code> table at all.</li>
