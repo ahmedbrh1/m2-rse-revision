@@ -10,7 +10,8 @@ pre, .result, .foot { --bg: #1b3325; --panel: #264634; --ink: #fbfdf0; --dim: #c
 .world .intro, .live .herotext { text-shadow: 0 0 8px var(--sky), 0 0 22px var(--sky), 0 0 22px var(--sky); } .world .when b { color: var(--ink); }
 .world { grid-template-columns: minmax(0, 1fr) minmax(320px, 410px); align-items: center; }
 .world .scene { --sx: -.13; --sy: .08; --room: .72; }
-.world .intro { align-self: start; } .world .intro h1 { font-size: clamp(32px, 4.6vw, 80px); }
+/* one long word: it must fit beside the shop (13.7 = its width for a letter size of 1) */
+.world .intro { align-self: start; } .world .intro h1 { font-size: min(clamp(32px, 4.6vw, 80px), (100vw - 560px) / 13.7); }
 /* the front of a shop, with its awning */
 .units { padding: 118px 26px 0; background: linear-gradient(#264634, #1b3325); color: #fff; box-shadow: 0 0 0 8px #fffaf0, 0 0 0 10px rgba(27,51,37,.35), 0 30px 60px rgba(40,56,24,.45); }
 .units::before { content: ""; position: absolute; left: -26px; right: -26px; top: -18px; height: 96px; background: repeating-linear-gradient(90deg, #c3d911 0 44px, #fffdf4 44px 88px); -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 74px no-repeat, radial-gradient(circle at 22px 0, #000 21.5px, transparent 22px) 0 74px / 44px 22px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% 74px no-repeat, radial-gradient(circle at 22px 0, #000 21.5px, transparent 22px) 0 74px / 44px 22px repeat-x; filter: drop-shadow(0 8px 8px rgba(0,0,0,.35)); }
@@ -24,3 +25,16 @@ pre, .result, .foot { --bg: #1b3325; --panel: #264634; --ink: #fbfdf0; --dim: #c
 .units a:focus-visible { outline-color: #fff; }
 @media (max-width: 860px) { .world .intro h1 { font-size: min(6.3vw, 48px); } .world .units { margin: 46px calc(var(--gut) + 18px) 26px; padding-inline: 16px; } .units a { font-size: 19px; min-height: 92px; } }
 @media (max-width: 600px) { .live h1 { font-size: 6.3vw; } }
+@media (max-width: 350px) { .world .intro h1 { font-size: 5.8vw; } }
+
+/* dark mode: the market in the evening: deep olive green */
+@media screen {
+  :root[data-dark] { --sky: #24381c; --bg: #33481f; --panel: #42592b; --ink: #fbfdf0; --dim: #d3e0b4; --rule: #9ab35c; --hair: #5a7340; --line: #556e3b; --field: #4d6533; --bad: #ffc9c2; --night: #5b7215; }
+  [data-dark] :is(pre, .result, .foot) { --bg: #1d2d14; --panel: #2a3f1d; }
+  [data-dark] .topbar { background: #1d2d14; border-color: #556e3b; }
+  [data-dark] :is(.world, .live) { --dim: #d3e0b4; }
+  [data-dark] .units { background: linear-gradient(#33481f, #24381c); box-shadow: 0 0 0 8px #56703a, 0 0 0 10px rgba(12,22,6,.5), 0 30px 60px rgba(10,18,4,.55); }
+  [data-dark] .units::before { filter: brightness(.82) drop-shadow(0 8px 8px rgba(0,0,0,.4)); }
+  [data-dark] .units a, [data-dark] .units .todo { background: #42592b; color: #fbfdf0; box-shadow: inset 0 0 0 3px #42592b, inset 0 0 0 5px #8fae3a, 0 8px 16px rgba(0,0,0,.35); } [data-dark] .units b { color: #1b3325; }
+  [data-dark] .screen video { filter: brightness(.88); }
+}

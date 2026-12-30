@@ -25,3 +25,11 @@ pre, .result, .foot { --bg: #1a123c; --panel: #241a4e; --ink: #f4f1ff; --dim: #c
 .units li[data-on] a, .units a:hover { background: #4d3da0; --a: #2ee59d; --b: #9affd3; } .units li[data-on] a i { opacity: 1; transform: none; } .units li[data-on] b { color: #2ee59d; }
 .units a:focus-visible { outline-color: #fff; outline-offset: -3px; }
 @media (max-width: 860px) { .units { box-shadow: none; } .units a { min-height: 48px; } }
+
+/* dark mode: deep violet */
+@media screen {
+  :root[data-dark] { --sky: #1d1346; --bg: #261b52; --panel: #32256a; --ink: #f4f1ff; --dim: #c9bff0; --rule: #8d7cd6; --hair: #4a3b8c; --line: #45368a; --field: #3b2d78; --night: #5a45b8; }
+  [data-dark] .topbar { border-color: #45368a; }
+  [data-dark] :is(pre, .result, .foot) { --bg: #1a1144; --panel: #2a1f63; }
+  [data-dark] .units { background: #1d1346; } [data-dark] :is(.units a, .units .todo) { background: #3a2c80; border-top-color: #6a59c4; } [data-dark] :is(.units li[data-on] a, .units a:hover) { background: #5f4cc0; }
+}

@@ -14,6 +14,9 @@
     edge: ["#ffffff", .5], neon: 0, round: .6, shade: [16, 16, 52], sheen: .3, shadow: 1, darkGear: 1, leds: ["#ffffff", "#9fb4ff"], ink: "#ffffff", card: "#14152a", line: "#8d93b4", sky: "#0e0f1c"
   };
 
+  /* the colours of the city: normal, and in dark mode deep indigo with the lights on.  win, cold: how many windows are lit, warm or blue */
+  const CITY = [{ ground: ["#4b4f79", "#282b47", "#0e0f1c"], block: "#1a1c33", roof: ["#2f3355", "#2a2d4d", "#34385c"], win: .17, cold: .25, off: "rgba(8,9,24,.5)", edge: "14,15,28", light: .5 }, { ground: ["#3d3599", "#221d66", "#120f38"], block: "#1a1650", roof: ["#2b2672", "#262164", "#302a7c"], win: .46, cold: .56, off: "rgba(9,7,34,.55)", edge: "18,15,56", light: .85 }], mood = () => CITY[RS.dark && RS.dark() ? 1 : 0];
+
   /* fn draws at (x, y, z), f times smaller or larger, turned by a */
   const put = (k, x, y, z, f, fn, a = 0) => { const p = k.P(x, y, z), c = k.c, o = k.o, was = k.a; c.save(); c.translate(p[0], p[1]); c.scale(f, f); k.o = [0, 0, 0]; k.a = was + a; fn(k); k.o = o; k.a = was; c.restore(); };
   const by = list => list.sort((a, b) => a[0] - b[0]).forEach(e => e[1]());
@@ -60,8 +63,8 @@
       live(k) { put(k, 0, 0, 0, .45, () => RS.scenes.parallel.air(k, { hot: -1 })); }
     },
     "scientific-writing": {
-      ground: "#f1e4c6",
-      paint(c) { c.strokeStyle = "rgba(47,79,163,.2)"; c.lineWidth = 2.5; c.beginPath(); for (let i = 45; i < 500; i += 45) { c.moveTo(0, i); c.lineTo(500, i); } c.stroke(); c.strokeStyle = "rgba(224,50,47,.5)"; c.lineWidth = 4; c.beginPath(); c.moveTo(40, 0); c.lineTo(40, 500); c.stroke(); },
+      ground: "#f1e4c6", night: "#46528f",
+      paint(c, k) { const on = !k.w.light; c.strokeStyle = on ? "rgba(214,224,255,.26)" : "rgba(47,79,163,.2)"; c.lineWidth = 2.5; c.beginPath(); for (let i = 45; i < 500; i += 45) { c.moveTo(0, i); c.lineTo(500, i); } c.stroke(); c.strokeStyle = on ? "rgba(255,122,116,.75)" : "rgba(224,50,47,.5)"; c.lineWidth = 4; c.beginPath(); c.moveTo(40, 0); c.lineTo(40, 500); c.stroke(); },
       things(k) {
         by([[-9, () => k.at(-.35, -.05, 0, () => {
           k.shadow(rect(-1.55, -1.85, 3.1, 3.7, .05), .3, .5, .25, .1); for (let i = 0; i < 3; i++) k.box(-1.55 + i % 2 * .07, -1.85 + i % 2 * .05, i * .07, 3.1, 3.7, .06, "slab", .04);
@@ -77,8 +80,8 @@
       live(k) { put(k, -1.75, .1, 0, .76, () => model.crane(k, { high: 5, len: 4, turn: -.12 + .2 * Math.sin(k.t * .35), reach: .62 + .25 * Math.sin(k.t * .5), drop: .75 + .2 * Math.sin(k.t * .7), load: "accent" })); }
     },
     entrepreneurship: {
-      ground: "#d8e3b0",
-      paint(c) { c.fillStyle = "rgba(255,255,255,.4)"; for (const [x, y] of [[0, 2], [2, 0], [4, 1], [1, 4], [3, 3], [4, 4]]) c.fillRect(x * 100, y * 100, 100, 100); tiles(c, "rgba(90,110,60,.22)", 100); },
+      ground: "#d8e3b0", night: "#58743a",
+      paint(c, k) { const on = !k.w.light; c.fillStyle = on ? "rgba(255,255,255,.1)" : "rgba(255,255,255,.4)"; for (const [x, y] of [[0, 2], [2, 0], [4, 1], [1, 4], [3, 3], [4, 4]]) c.fillRect(x * 100, y * 100, 100, 100); tiles(c, on ? "rgba(20,34,8,.3)" : "rgba(90,110,60,.22)", 100); if (on) k.glow(.2, .9, 0, 2.6, "#ffd27a", .4); },
       things(k) { by([[-.8, () => put(k, -.45, -.5, 0, .98, () => model.shop(k, { wide: 2.8, high: 2, text: "Shop" }))], [.1, () => put(k, 1.8, -1.6, 0, .8, () => model.tree(k, {}))], [2.2, () => put(k, 1.2, 1.15, 0, .8, () => { model.person(k, { col: "#5b7fd6", long: 1 }); k.at(.85, -.05, 0, () => model.person(k, { col: "second", seed: 2, skin: "#e2b48c" })); })], [.05, () => put(k, -1.8, 1.85, 0, .72, () => model.tree(k, {}))]]); },
       live(k) { const z = 2.55 + .08 * Math.sin(k.t * 1.5); k.at(-.45, -.5, 0, () => { k.glow(0, 0, z + .45, 1, "#fff6b0", .9, 1); ISO.facing(k, z, 0, c => icon(c, "idea", 0, -45, 92, k.css("warn"), "#fffbe0")); }); }
     }
@@ -86,7 +89,7 @@
 
   /* slab: ground, coloured line, name on the left side, date on the right side */
   const slab = (k, h, F, m, isle, name, date) => {
-    k.box(-s, -s, -h, SIDE, SIDE, h, isle.ground, .1); k.top(-s, -s, 0, c => { c.save(); rr(c, 3, 3, 494, 494, 8); c.clip(); isle.paint(c, k); c.restore(); });
+    k.box(-s, -s, -h, SIDE, SIDE, h, !k.w.light && isle.night || isle.ground, .1); k.top(-s, -s, 0, c => { c.save(); rr(c, 3, 3, 494, 494, 8); c.clip(); isle.paint(c, k); c.restore(); });
     const ink = k.w.light ? k.w.ink : "#ffffff", H = h * 100, side = (text, x, align) => c => { c.fillStyle = m.colour; c.fillRect(0, H - 9, 500, 9); c.fillStyle = ink; c.font = `700 expanded ${F}px ${FONT}`; c.textAlign = align; c.textBaseline = "middle"; c.fillText(text, x, H / 2 - 3); };
     k.left(-s, s, 0, side(name, 24, "left")); k.right(s, s, 0, side(date, 476, "right"));
   };
@@ -119,14 +122,14 @@
 
     /* a dark city around the islands. from: distance from the middle where it begins */
     function city(k, g, from) {
-      const r = ISO.random(12), list = [], b = 2.6, m = Math.ceil(W / U / 2.4); for (let i = -m; i <= m; i++) for (let j = -m; j <= m; j++) { const x = i * b, y = j * b, a = r(), q = r(), z = r(); if (Math.max(Math.abs(x), Math.abs(y)) < from || a < .3) continue; const p = k.P(x, y, 0), X = p[0] + ox, Y = p[1] + oy; if (X < -3 * U || X > W + 3 * U || Y < -2 * U || Y > H + 5 * U) continue; list.push([x + y, x, y, q, z, X / W]); }
-      list.sort((a, b) => a[0] - b[0]).forEach(([, x, y, q, z, X]) => { const w = 1.3 + q * .7, high = X < .4 ? .25 + z * .5 : .5 + z * z * 3.2; k.at(x, y, 0, () => { k.box(-w / 2, -w / 2, 0, w, w, high, "#1a1c33", 0, { edge: .06, top: ["#2f3355", "#2a2d4d", "#34385c"][q * 3 | 0] }); const lit = c => { const cols = Math.floor(w * 100 / 30), rows = Math.floor(high * 100 / 34); for (let a = 0; a < cols; a++) for (let e = 0; e < rows; e++) { const v = r(); c.fillStyle = v < .17 ? "rgba(255,206,128,.8)" : v < .25 ? "rgba(150,180,255,.45)" : "rgba(8,9,24,.5)"; c.fillRect(12 + a * 30, 12 + e * 34, 14, 17); } }; k.left(-w / 2, w / 2, high, lit); k.right(w / 2, w / 2, high, lit); }); });
-      const v = g.createRadialGradient(0, 0, 12 * U, 0, 0, 25 * U); v.addColorStop(0, "rgba(14,15,28,0)"); v.addColorStop(1, "rgba(14,15,28,.88)"); g.fillStyle = v; g.fillRect(-ox, -oy, W, H);
+      const M = mood(), r = ISO.random(12), list = [], b = 2.6, m = Math.ceil(W / U / 2.4); for (let i = -m; i <= m; i++) for (let j = -m; j <= m; j++) { const x = i * b, y = j * b, a = r(), q = r(), z = r(); if (Math.max(Math.abs(x), Math.abs(y)) < from || a < .3) continue; const p = k.P(x, y, 0), X = p[0] + ox, Y = p[1] + oy; if (X < -3 * U || X > W + 3 * U || Y < -2 * U || Y > H + 5 * U) continue; list.push([x + y, x, y, q, z, X / W]); }
+      list.sort((a, b) => a[0] - b[0]).forEach(([, x, y, q, z, X]) => { const w = 1.3 + q * .7, high = X < .4 ? .25 + z * .5 : .5 + z * z * 3.2; k.at(x, y, 0, () => { k.box(-w / 2, -w / 2, 0, w, w, high, M.block, 0, { edge: .06, top: M.roof[q * 3 | 0] }); const lit = c => { const cols = Math.floor(w * 100 / 30), rows = Math.floor(high * 100 / 34); for (let a = 0; a < cols; a++) for (let e = 0; e < rows; e++) { const v = r(); c.fillStyle = v < M.win ? "rgba(255,206,128,.8)" : v < M.cold ? "rgba(150,180,255,.45)" : M.off; c.fillRect(12 + a * 30, 12 + e * 34, 14, 17); } }; k.left(-w / 2, w / 2, high, lit); k.right(w / 2, w / 2, high, lit); }); });
+      const v = g.createRadialGradient(0, 0, 12 * U, 0, 0, 25 * U); v.addColorStop(0, `rgba(${M.edge},0)`); v.addColorStop(1, `rgba(${M.edge},.88)`); g.fillStyle = v; g.fillRect(-ox, -oy, W, H);
     }
     function ground() {
-      back = ISO.canvas(W, H); const g = back.getContext("2d"), q = g.createRadialGradient(ox, oy, U, ox, oy, Math.max(W * .72, H)); q.addColorStop(0, "#4b4f79"); q.addColorStop(.45, "#282b47"); q.addColorStop(1, "#0e0f1c"); g.fillStyle = q; g.fillRect(0, 0, W, H); g.translate(ox, oy);
+      const M = mood(); back = ISO.canvas(W, H); const g = back.getContext("2d"), q = g.createRadialGradient(ox, oy, U, ox, oy, Math.max(W * .72, H)); [0, .45, 1].forEach((p, i) => q.addColorStop(p, M.ground[i])); g.fillStyle = q; g.fillRect(0, 0, W, H); g.translate(ox, oy);
       const k = new ISO.Kit(g, U, night), R = Math.ceil(Math.max(W, H) / U); for (let i = -R; i <= R; i++) { const a = i % 3 ? .035 : .085; k.line([[i, -R], [i, R]], `rgba(214,220,255,${a})`, 2); k.line([[-R, i], [R, i]], `rgba(214,220,255,${a})`, 2); }
-      spots.forEach(([x, y], i) => { if (!past(modules[i])) k.glow(x, y, 0, 7.4, colour(i), .5); }); city(k, g, W > H * 1.12 ? STEP + 4.2 : 99); spots.forEach(([x, y]) => k.at(x, y, 0, () => k.shadow(rect(-s, -s, SIDE, SIDE, .1), .55, .75, .5, .25))); if (W > H) k.shadow(rect(-2.2, -2.2, 4.4, 4.4, .1), .45, .7, .4, .2);
+      spots.forEach(([x, y], i) => { if (!past(modules[i])) k.glow(x, y, 0, 7.4, colour(i), M.light); }); city(k, g, W > H * 1.12 ? STEP + 4.2 : 99); spots.forEach(([x, y]) => k.at(x, y, 0, () => k.shadow(rect(-s, -s, SIDE, SIDE, .1), .55, .75, .5, .25))); if (W > H) k.shadow(rect(-2.2, -2.2, 4.4, 4.4, .1), .45, .7, .4, .2);
     }
 
     function size() {
@@ -161,7 +164,7 @@
       if (seen && (!calm.matches || lift.some((v, i) => Math.abs(v - (i === hot ? 1 : i === next && hot < 0 ? .4 : 0)) > .01))) raf = requestAnimationFrame(loop);
     }
     const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    let late = 0; new ResizeObserver(() => { cancelAnimationFrame(late); late = requestAnimationFrame(size); }).observe(host); new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(host); if (document.fonts) document.fonts.ready.then(() => { if (W) size(); wake(); });
+    let late = 0; new ResizeObserver(() => { cancelAnimationFrame(late); late = requestAnimationFrame(size); }).observe(host); addEventListener("rse-mode", size); new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(host); if (document.fonts) document.fonts.ready.then(() => { if (W) size(); wake(); });
     return { hot(i) { hot = i; wake(); } };
   };
 }

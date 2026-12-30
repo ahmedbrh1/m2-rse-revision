@@ -63,5 +63,27 @@ window.RS = {
     document.getElementById("main").append(
       RS.el("h1", {}, "Page not found"), RS.el("p", {}, text),
       RS.el("p", {}, RS.el("a", { href: "index.html" }, "Back to all modules")));
-  }
+  },
+
+  dark: () => document.documentElement.hasAttribute("data-dark")
 };
+
+/* Dark mode is an option: off until the student presses the button in the top bar.
+   The colours are in the style sheets under :root[data-dark], the drawings in worlds.js (night). After each change the event "rse-mode" is sent, and the drawings change too.
+   Only this choice is kept, on the device of the student ("rse-dark"). When it is off, nothing is kept. */
+{
+  const KEY = "rse-dark", root = document.documentElement;
+  const saved = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return RS.dark(); } };
+  const keep = on => { try { if (on) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); } catch (e) { } };
+  const MOON = '<path d="M20.4 14.6A8.8 8.8 0 0 1 9.4 3.6a8.8 8.8 0 1 0 11 11z"/>', SUN = '<circle cx="12" cy="12" r="4.4"/><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.6 4.6l2.2 2.2M17.2 17.2l2.2 2.2M4.6 19.4l2.2-2.2M17.2 6.8l2.2-2.2" stroke="currentColor" stroke-width="2.4"/>';
+  const button = RS.el("button", { type: "button", class: "mode", onclick: () => { change(!on); keep(on); } });
+  const label = () => { const text = RS.dark() ? "Light mode" : "Dark mode"; button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' + (RS.dark() ? SUN : MOON) + "</svg><span>" + text + "</span>"; button.setAttribute("aria-label", text); button.title = text; };
+  const apply = () => { if (on !== RS.dark()) { root.toggleAttribute("data-dark", on); dispatchEvent(new Event("rse-mode")); } label(); };
+  /* a soft change of the whole page, where the browser can do it */
+  const change = want => { on = want; if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply(); const t = document.startViewTransition(apply); t.ready.catch(() => { }); t.finished.catch(() => { }); };
+
+  let on = saved(); apply();                                                             // in the head, before anything is drawn
+  addEventListener("DOMContentLoaded", () => { const bar = document.querySelector(".topbar"); if (bar) bar.append(button); });
+  addEventListener("storage", e => { if ((e.key === KEY || e.key === null) && saved() !== on) change(!on); });       // another open page of the site
+  addEventListener("pageshow", e => { if (e.persisted && saved() !== on) change(!on); });                          // back button of the browser
+}

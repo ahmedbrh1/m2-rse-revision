@@ -30,3 +30,11 @@ pre, .result, .foot { --bg: #05243b; --panel: #0a3552; --ink: #f0fbff; --dim: #a
   .world .intro { display: block; } .world h1 { display: block; } .world h1 span { display: block; } .world h1 span:last-child { text-align: left; } .world h1 .and { display: none; }
   .units ol { display: block; } .units li { margin: 0 0 10px !important; }
 }
+
+/* dark mode: deep blue */
+@media screen {
+  :root[data-dark] { --sky: #07324d; --bg: #0c4061; --panel: #11527b; --ink: #f0fbff; --dim: #b0e0f3; --rule: #3f9fcc; --hair: #216c97; --line: #1e6790; --field: #175d88; --night: #0d709f; }
+  [data-dark] .topbar { border-color: #1e6790; }
+  [data-dark] :is(pre, .result, .foot) { --bg: #072f4a; --panel: #0e456a; }
+  [data-dark] :is(.units a, .units .todo) { background: rgba(9,66,101,.88); } [data-dark] :is(.units li[data-on] a, .units a:hover) { background: #0f86c4; }
+}

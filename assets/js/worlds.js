@@ -185,4 +185,36 @@
     base(k, w, col, on) { const h = w / 2; k.shadow(rect(-h, -h, w, w, .5), .34, .3, .34, .14); k.box(-h, -h, 0, w, w, .2, "slab", .5); },
     paint(k, w, h) { fill(k, w, h, radial(k, w, 0, [[0, "#f3f4f3"], [1, "#d3d5d4"]])); grid(k, "#3a3c60", .06, 2, -16, 20); }, live() {}
   };
+
+  /* ---------- Dark mode: the same worlds in the evening. Darker, in their own colour, never black ----------
+     scenes.js and campus.js take W.x.night while the switch is on. The videos never use it.
+     veil: colour and strength over the still background.   front: the same over the objects. */
+  const evening = (id, veil, o = {}) => { const day = W[id]; day.night = Object.assign(Object.create(day), { name: day.name + "-night", paint(k, w, h) { day.paint.call(this, k, w, h); fill(k, w, h, css(...veil)); } }, o); };
+  evening("attacks", ["#2a1a66", .55], { sky: "#1d1346" }); evening("mobile", ["#084a36", .55], { sky: "#07301f" }); evening("qos", ["#20394f", .6], { sky: "#182b3d" }); evening("cloud", ["#084568", .55], { sky: "#07324d" }); evening("parallel", ["#432d10", .55], { sky: "#2b1e0c" }); evening("projects", ["#0a4853", .55], { sky: "#083640" });
+
+  /* the desk of the writer under a lamp: ink blue, the paper stays light */
+  evening("writing", null, {
+    light: 0, accent: "#ff5f59", second: "#6f8df0", good: "#35b377", warn: "#ef9f2c", probe: "#6f8df0", mark: "#ff8a84", onAccent: "#ffffff",
+    body: "#efe5cf", metal: "#a79d86", slab: "#eadfc7", gap: "#1a2042", edge: ["#ffffff", .5], shade: [26, 30, 74], sheen: .16, shadow: 1, ink: "#fdf8ec", dim: "#cdd2ea", sky: "#20284d", front: ["#5a3c0c", .14],
+    paint(k, w, h) {
+      const c = k.c, r = random(8); fill(k, w, h, radial(k, w, 0, [[0, "#4f5c9c"], [.5, "#323d74"], [1, "#20294f"]]));
+      for (let i = -15; i < 22; i += .9) k.line([[-22, i], [26, i]], "rgba(200,212,255,.1)", 1.6); k.line([[-9.4, -20], [-9.4, 24]], "rgba(255,110,104,.42)", 3); k.line([[-9.15, -20], [-9.15, 24]], "rgba(255,110,104,.24)", 2);
+      const words = [["Aa", -13, 4, 3], ["[1]", 10, -9, 2.6], ["¶", -5, -11, 3.2], ["“ ”", 12, 5, 3], ["&", -12, -6, 3], ["?", 4, 12, 2.6], [";", -4, 12, 3]]; for (const [s, x, y, z] of words) k.face([x, y, 0], [1, 0, 0], [0, 1, 0], c => { c.fillStyle = "rgba(255,255,255,.06)"; c.font = `700 expanded ${z * 100}px ${ISO.FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, 0, 0); });
+      k.at(9.5, 9.2, 0, () => { k.arc(1, "rgba(255,214,150,.2)", 9); k.arc(.96, "rgba(255,214,150,.14)", 4, .4, 4.2); }); k.at(-10.5, 9, 0, () => ISO.model.pencil(k, { col: "second" }), .5); k.at(11.6, -4.6, 0, () => ISO.model.pencil(k, {}), -.9);
+      for (let i = 0; i < 40; i++) dot(c, (r() - .5) * w, (r() - .5) * h, 1 + r() * 2.4, `rgba(255,255,255,${.04 + r() * .1})`); k.glow(0, 0, 0, 11, "#ffdc9a", .2); vignette(k, w, h, "#141a3a", .5);
+    }
+  });
+
+  /* the market street in the evening: the shops are open, and small lamps hang over the street */
+  const lamps = (c, w, h, r) => { for (let a = 0; a < 2; a++) for (let b = 0; b < 3; b++) if (r() < .55) { const x = 24 + b * (w - 30) / 3, y = 34 + a * 104; c.fillStyle = "#ffd987"; rr(c, x + 3, y + 3, 42, 60, 3); c.fill(); c.strokeStyle = "rgba(90,70,30,.6)"; c.lineWidth = 5; c.beginPath(); c.moveTo(x + 24, y + 3); c.lineTo(x + 24, y + 63); c.stroke(); } c.fillStyle = "#ffe6a6"; rr(c, 24, h - 101, w * .52, 73, 4); c.fill(); rr(c, w * .66, h - 101, w * .24, 101, 4); c.fill(); };
+  evening("business", null, {
+    light: 0, active: "#c3d911", mark: "#d3e838", body: "#eee4c8", metal: "#95a37c", slab: "#556e3b", gap: "#2a3d1b", edge: ["#ffffff", .42], shade: [24, 40, 12], sheen: .16, shadow: 1, ink: "#fbfdf0", dim: "#d3e0b4", sky: "#24381c", front: ["#3a3408", .13],
+    paint(k, w, h) {
+      const c = k.c, r = random(41), a = 9, H = 5.4, n = 11; W.business.paint.call(this, k, w, h); c.save(); c.globalCompositeOperation = "multiply"; fill(k, w, h, "#62803f"); c.restore();
+      k.quad([[-a, -a, H], [27, -a, H], [27, -a, H + 9], [-a, -a, H + 9]], "#2c4422", false); k.quad([[-a, -a, H], [-a, 27, H], [-a, 27, H + 9], [-a, -a, H + 9]], "#273e1f", false);
+      for (let i = 0; i < n; i++) { const p = -a + i * 2.7; k.face([p, -a, H], [1, 0, 0], [0, 0, -1], c => lamps(c, 262, H * 100, r)); k.face([-a, p + 2.7, H], [0, -1, 0], [0, 0, -1], c => lamps(c, 262, H * 100, r)); k.glow(p + 1.2, -a + 1.2, 0, 2.4, "#ffd27a", .3); k.glow(-a + 1.2, p + 1.5, 0, 2.4, "#ffd27a", .3); }
+      for (const [p, q] of [[1.5, 1.5], [7.5, 7.5], [13.5, 13.5]]) { const at = t => [-a + (p + a) * t, q + (-a - q) * t, 5 - 1.5 * 4 * t * (1 - t)], m = 6 + Math.round(p); k.line(Array.from({ length: 25 }, (_, i) => at(i / 24)), "rgba(20,32,10,.75)", 2.4); for (let i = 1; i < m; i++) { const z = at(i / m); k.glow(z[0], z[1], z[2] - .12, .7, "#ffd27a", .75, 1); const s = k.P(z[0], z[1], z[2] - .12); dot(c, s[0], s[1], 5, "#fff3cf"); } }
+      vignette(k, w, h, "#1a2b10", .5);
+    }
+  });
 }

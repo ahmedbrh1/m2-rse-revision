@@ -68,3 +68,8 @@
   .panel { width: 84vw; } .panel a { min-height: 440px; }
   .foot { grid-template-columns: minmax(0, 1fr); padding-block: 40px; }
 }
+
+/* dark mode: deep indigo, and the lights of the city are on (campus.js) */
+@media screen {
+  :root[data-dark] { --sky: #120f38; --night: #3c36a0; --bg: #1c1852; --panel: #272266; --dim: #c6c2f2; --rule: #7a72d6; --hair: #3f3990; --line: #3b358a; --field: #332d7c; }
+}

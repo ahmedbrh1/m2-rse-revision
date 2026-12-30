@@ -27,9 +27,10 @@
 
   /* --- modules, moving sideways --- */
   const strip = el("ol", { class: "strip" }), rail = el("ol", { class: "rail" });
+  const look = m => { const w = RS.worldOf(m.id); return `--module:${m.colour};--sky:${w.sky};--on:${w.light ? w.ink : "#ffffff"};--mark:${w.mark || (w.light ? w.ink : m.colour)}`; };
   RS.modules.forEach(m => {
-    const past = RS.daysUntil(m.exam) < 0, world = RS.worldOf(m.id), n = m.chapters.length, art = el("div", { class: "view", "aria-hidden": "true" });
-    const panel = el("li", { class: "panel" + (past ? " past" : ""), id: "m-" + m.id, style: `--module:${m.colour};--sky:${world.sky};--on:${world.light ? world.ink : "#ffffff"};--mark:${world.light ? world.ink : m.colour}` },
+    const past = RS.daysUntil(m.exam) < 0, n = m.chapters.length, art = el("div", { class: "view", "aria-hidden": "true" });
+    const panel = el("li", { class: "panel" + (past ? " past" : ""), id: "m-" + m.id, style: look(m) },
       el("a", { href: RS.moduleUrl(m) }, art,
         el("h3", {}, m.name),
         el("p", { class: "when" }, el("b", {}, RS.whenText(m.exam)), RS.dateText(m.exam) + ", " + m.time),
@@ -47,7 +48,7 @@
 
   main.append(el("footer", { class: "foot" },
     el("p", { class: "big" }, "Written by students, for students."),
-    el("p", {}, "Always check against your own course notes. Attacks are explained with simulations only. Nothing you do here is recorded.")));
+    el("p", {}, "Always check against your own course notes. Attacks are explained with simulations only. Nothing you do here is recorded. If you choose dark mode, only this choice is kept, on your own device.")));
 
   /* Wide screens: the section stays still while scrolling down moves the modules sideways.
      Phones, short windows and "reduce motion": the row is simply swiped or scrolled. */
@@ -77,6 +78,7 @@
     if (pinned) scrollTo({ top: track.getBoundingClientRect().top + scrollY + Math.min(max, p.offsetLeft), behavior: smooth });
     else rail.scrollTo({ left: p.offsetLeft, behavior: smooth });
   }
+  addEventListener("rse-mode", () => panels.forEach((p, i) => { p.style.cssText = look(RS.modules[i]); }));
   addEventListener("scroll", move, { passive: true });
   rail.addEventListener("scroll", move, { passive: true });
   addEventListener("resize", measure);

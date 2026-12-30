@@ -160,12 +160,13 @@
 
   RS.scenes = S;                                                   // campus.js borrows some objects
   RS.hasScene = id => !!S[id];
-  RS.worldOf = id => S[id] && ISO.worlds[S[id].world];
+  /* the world of a module; in dark mode its evening version */
+  RS.worldOf = id => { const w = S[id] && ISO.worlds[S[id].world]; return w && w.night && RS.dark && RS.dark() ? w.night : w; };
 
   /* Puts a scene into "host". o.big: with chapter numbers; o.n: number of chapters; o.here: the chapter that is always marked; o.names: titles, shown under the pointer; o.pick(i): a chapter was chosen; o.lazy: moves only after play(true).
      The style sheet of the module places it: --sx, --sy move the middle (part of the size), --room is the part of the width that is free, --size makes it larger. */
   RS.scene = function (host, id, o = {}) {
-    const s = S[id], world = ISO.worlds[s.world], home = o.here == null ? -1 : o.here, view = { hot: home, big: !!o.big, n: o.n || 0 }, cv = document.createElement("canvas"), c = cv.getContext("2d");
+    const s = S[id], home = o.here == null ? -1 : o.here, view = { hot: home, big: !!o.big, n: o.n || 0 }, cv = document.createElement("canvas"), c = cv.getContext("2d"); let world = RS.worldOf(id);
     const calm = matchMedia("(prefers-reduced-motion: reduce)"), back = ISO.canvas(1, 1), front = ISO.canvas(1, 1); let W = 0, H = 0, U = 40, ox = 0, oy = 0, raf = 0, seen = false, hover = !o.lazy, dirty = true, t0 = performance.now(), last = 0;
     cv.setAttribute("aria-hidden", "true"); host.append(cv);
     const kit = (ctx, u) => { const k = new ISO.Kit(ctx, u, world); k.t = o.lazy && !hover ? 1.2 : (performance.now() - t0) / 1000 + 1.2; return k; };
@@ -175,13 +176,14 @@
       const p = new ISO.Kit(c, U, world).P(...s.aim); ox = W * (.5 + sx) - p[0]; oy = H * (.5 + sy) - p[1];
       const b = back.getContext("2d"), f = Math.max(W / 1920, H / 1080) * 1.02, kb = new ISO.Kit(b, 72, world); b.setTransform(f, 0, 0, f, W * (.5 + sx * .8), H / 2); world.paint(kb, Math.max(W, H * 1.7) / f * (1.05 + Math.abs(sx) * 1.6), H / f * 1.05); dirty = true; draw();
     }
-    function objects() { const g = front.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.translate(ox, oy); s.things(kit(g, U), view); dirty = false; }
+    function objects() { const g = front.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.translate(ox, oy); s.things(kit(g, U), view); if (world.front) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = css(...world.front); g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; } dirty = false; }
     function draw() {
       if (!W) return; if (dirty) objects(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(back, 0, 0); c.setTransform(1, 0, 0, 1, ox, oy); const k = kit(c, U); s.floor(k, view); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(front, 0, 0); c.setTransform(1, 0, 0, 1, ox, oy); s.air(k, view); 
     }
     function loop(now) { raf = 0; if (now - last > 30) { last = now; draw(); } if (seen && hover && !calm.matches) raf = requestAnimationFrame(loop); }
     const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
     new ResizeObserver(size).observe(host); new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }, { rootMargin: "80px" }).observe(host); if (document.fonts) document.fonts.ready.then(() => { dirty = true; wake(); });
+    addEventListener("rse-mode", () => { world = RS.worldOf(id); size(); });
     const api = { hot(i) { if (i < 0) i = home; if (view.hot !== i) { view.hot = i; dirty = true; wake(); } }, play(on) { hover = on; wake(); } };
     if (o.pick) {
       const find = e => { const r = cv.getBoundingClientRect(), d = W / r.width, x = (e.clientX - r.left) * d - ox, y = (e.clientY - r.top) * d - oy, k = new ISO.Kit(c, U, world); let best = -1, near = U * 1.5; s.spots(view.n).forEach((p, i) => { const q = k.P(...p), l = Math.hypot(q[0] - x, q[1] - y); if (l < near) { near = l; best = i; } }); return best; };
