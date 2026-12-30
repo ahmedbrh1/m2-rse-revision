@@ -1,5 +1,5 @@
 RS.chapter("parallel", "cache-coherence", {
-  lead: "Caches make a CPU fast, but in a multicore machine the same datum can sit in several caches at once. When one core writes, the others go stale. A coherence mechanism keeps every copy correct.",
+  lead: "Caches make a CPU fast, but in a multicore machine the same datum can sit in several caches at once. When one core writes, the others go stale. Coherence protocols (MSI, MESI, MOESI) keep every copy correct.",
 
   youtube: "",
 
@@ -58,10 +58,9 @@ RS.chapter("parallel", "cache-coherence", {
 <p>The mechanism must guarantee: every read returns the most recent value, updates are seen in the right order, and synchronisation avoids conflicts/deadlocks, while limiting bus traffic and useless invalidations. The second video shows invalidation.</p>`
     },
     {
-      title: "The protocols: MSI, MESI, MESIF, MOESI (not in the exam)",
+      title: "The protocols: MSI, MESI, MESIF, MOESI",
       source: "Course, Chapter 7, pp. 11–14",
       html: `
-<div class="extra"><p><b>Not in the exam.</b> The teacher told the class on 26 December 2026 that section 4 of chapter 7, the coherence protocols, is not in the exam. Only this section is out. The other sections use the names MSI, MESI, MESIF and MOESI, so remember that these protocols work by invalidation.</p></div>
 <p><b>MSI</b> uses three states per cache line:</p>
 <ul>
 <li><b>M (Modified)</b>: only in this cache, modified, differs from memory (must be written back before another cache reads it).</li>
@@ -124,10 +123,10 @@ RS.chapter("parallel", "cache-coherence", {
 <li>Problem: same datum in many caches; one writes → others stale.</li>
 <li>Invalidation (most used): invalidate other copies — MSI, MESI, MESIF, MOESI.</li>
 <li>Update (rare): send the new value — Dragon, Firefly.</li></ul></div>
-<div><h3>Detection & protocols</h3><ul>
+<div><h3>Protocols & detection</h3><ul>
+<li>MSI (M,S,I); MESI adds Exclusive; MESIF adds Forward (Intel); MOESI adds Owned (AMD/NUMA).</li>
 <li>Detect by snooping (listen to bus) or directory (NUMA/clusters).</li>
-<li>Three levels: mechanism > protocol > technique.</li>
-<li><b>Not in the exam:</b> MSI (M,S,I); MESI adds Exclusive; MESIF adds Forward (Intel); MOESI adds Owned (AMD/NUMA).</li></ul></div>`,
+<li>Three levels: mechanism > protocol > technique.</li></ul></div>`,
 
   quiz: [
     { q: "What is a cache memory for?", points: 1,
@@ -151,12 +150,12 @@ RS.chapter("parallel", "cache-coherence", {
     { q: "How does the invalidation approach keep caches coherent?", points: 1,
       options: ["A write sends the new value to all the copies; no core has to read it again", "A write makes the other copies invalid; the next read brings the correct version", "A write removes the line from all the caches, also from the core that writes", "A write goes to the RAM only; the copies stay different until the program ends"], answer: [1],
       why: "Invalidation marks other caches' copies invalid on a write; the most-used approach, behind MSI, MESI, MESIF and MOESI." },
-    { q: "Which level of cache is usually shared between the cores of a CPU?", points: 1,
-      options: ["L1: the smallest and the fastest level (32–64 KB)", "L3: the largest and the slowest level (4–32 MB)", "L2: the level between the two others (256–512 KB)", "No level: each core has its own L1, L2 and L3"], answer: [1],
-      why: "L3 is the largest and the slowest of the three levels, and the cores of a multicore CPU usually share it. L1 is the closest to the core." },
-    { q: "Which protocols work by invalidation?", points: 2,
-      options: ["MSI", "MESI", "MESIF and MOESI", "Dragon and Firefly"], answer: [0, 1, 2],
-      why: "MSI, MESI, MESIF and MOESI make the other copies invalid. Dragon and Firefly work by update: they send the new value to the other caches." },
+    { q: "What state does MESI add to MSI, and why?", points: 1,
+      options: ["Owned: a modified line can be shared with the others without the memory", "Exclusive: nobody else has the line, so a write needs no message on the bus", "Forward: only one of the caches answers when a line is asked by a core", "Expired: the line is too old, so the processor must read it again"], answer: [1],
+      why: "MESI's Exclusive state marks a line only this cache has, so a later write needs no invalidation broadcast, reducing bus traffic." },
+    { q: "Which are cache-coherence protocols?", points: 2,
+      options: ["MSI (Modified, Shared, Invalid)", "MESI (adds Exclusive)", "MOESI (adds Owned) and MESIF (adds Forward)", "LRU and FIFO (which line leaves the cache)"], answer: [0, 1, 2],
+      why: "MSI, MESI, MESIF and MOESI are the invalidation-based coherence protocols. LRU and FIFO are replacement policies: they only choose the line to remove." },
     { q: "Which are cache replacement policies?", points: 2,
       options: ["LRU (Least Recently Used)", "FIFO (First In, First Out)", "Random", "Write-back"], answer: [0, 1, 2],
       why: "LRU, FIFO and Random choose which line to evict; write-back is a write policy, not a replacement policy." },
@@ -166,9 +165,9 @@ RS.chapter("parallel", "cache-coherence", {
     { q: "What are the three levels of abstraction in cache coherence?", points: 2,
       options: ["Hardware (processor) → software (compiler) → network (messages between nodes)", "Mechanism (invalidation, update) → protocol (MESI…) → technique (snooping…)", "Level 1 (in the core) → level 2 (near the core) → level 3 (shared by the cores)", "Hit (data found) → miss (data not found) → write (data changed by a core)"], answer: [1],
       why: "The mechanism is the strategy, the protocol gives the states and transitions, and the technique is how hardware detects the changes." },
-    { q: "What must a cache coherence mechanism do?", points: 2,
-      options: ["Give the most recent value at every read", "Show the updates in the right order", "Avoid conflicts and deadlocks, and limit the traffic on the bus", "Keep the same list of data in all the caches"], answer: [0, 1, 2],
-      why: "The course gives four goals: the most recent value, the right order, a synchronisation without conflicts, and good performance. The caches can hold different data: only the copies of the same data must agree." },
+    { q: "What does MOESI's 'Owned' state allow?", points: 2,
+      options: ["A cache keeps a line alone, so that it can change it without any message", "A cache keeps a modified line and gives it to others without writing the memory", "A cache deletes a modified line, so that the others read it from the memory", "A cache writes each change to the memory at once, so that it is always correct"], answer: [1],
+      why: "The Owned state lets a cache be the authoritative source of a modified datum and share it directly, reducing memory write-backs (used by AMD/NUMA)." },
     { q: "What happens on a cache miss?", points: 2,
       options: ["The CPU calculates the value again, and writes it to all the other caches", "The CPU reads a lower level or the RAM, and may wait for several cycles", "The CPU stops the program, and the system starts it again from the disk", "The CPU uses the old value, and corrects the result when the data arrive"], answer: [1],
       why: "A miss means the data is not cached, so the processor fetches it from a slower level or RAM, losing performance while it waits." }
