@@ -64,7 +64,8 @@ RS.chapter("cloud", "service-models", {
 <li><b>Compliance</b>: the law, the place of the data, how long it is kept.</li>
 <li><b>Dependency on the provider</b>: can we take our data back and leave (reversibility, portability, vendor lock-in)?</li>
 </ul>
-<p>The result decides: public, private or hybrid, the region, the provider, the architecture and the level of control.</p>`
+<p>The result decides: public, private or hybrid, the region, the provider, the architecture and the level of control.</p>
+<p>The standard for the management of these risks is <b>ISO 27005</b>.</p>`
     },
     {
       title: "Elasticity and scalability",

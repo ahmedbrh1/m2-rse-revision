@@ -121,9 +121,17 @@ RS.chapter("scientific-writing", "paper", {
 <tr><td>Network traffic data were collected from a public dataset.</td><td>Methods</td></tr>
 <tr><td>The dataset was divided into training and testing sets.</td><td>Methods</td></tr>
 <tr><td>The lower accuracy may be related to the complexity of the dataset.</td><td>Discussion</td></tr>
+<tr><td>The Random Forest algorithm achieved an accuracy of 94%.</td><td>Results</td></tr>
+<tr><td>These findings suggest that Random Forest improves intrusion detection.</td><td>Discussion</td></tr>
+<tr><td>The experiment was conducted using Python.</td><td>Methods</td></tr>
 </tbody></table></div>
+<h4>Complete the sentences</h4>
+<p>The <b>introduction</b> explains the research problem and objectives. The <b>methods</b> describe how the research was conducted. The <b>results</b> present the findings. The <b>discussion</b> interprets the findings.</p>
+<h4>Put the sections in order</h4>
+<p>Title → Abstract → Introduction → Methods → Results → Discussion → Conclusion. (The keywords come after the abstract, and the references at the end.)</p>
 <h4>Better titles</h4>
 <ul>
+<li>Computers and Security → <i>Machine Learning Techniques for Detecting Cybersecurity Threats</i></li>
 <li>Artificial Intelligence → <i>Artificial Intelligence for Predicting Student Performance in Online Courses</i></li>
 <li>Internet Problems → <i>Analysis of Network Congestion in University Campus Networks</i></li>
 <li>Cloud Computing → <i>Security Challenges in Cloud Computing Environments</i></li>
@@ -145,7 +153,8 @@ RS.chapter("scientific-writing", "paper", {
 <li><b>Question:</b> how does data quality affect prediction accuracy?</li>
 </ol>
 <h4>Complete</h4>
-<p>Smith (2021) examined healthcare. <b>Similarly</b>, Brown (2022) investigated medical diagnosis. Traditional systems depend on rules. <b>In contrast</b>, machine learning systems learn from data. <b>The main objective of this study is to</b> evaluate the performance of different algorithms.</p>`
+<p>Smith (2021) examined healthcare. <b>Similarly</b>, Brown (2022) investigated medical diagnosis. Traditional systems depend on rules. <b>In contrast</b>, machine learning systems learn from data. <b>The main objective of this study is to</b> evaluate the performance of different algorithms.</p>
+<p><b>However</b>, traditional algorithms may require large amounts of training data. <b>Furthermore</b>, deep learning techniques have been widely applied to image recognition.</p>`
     }
   ],
 

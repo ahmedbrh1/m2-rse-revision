@@ -16,7 +16,8 @@ RS.chapter("cloud", "docker", {
 <tr><td>Weakness</td><td>Heavy</td><td>Tightly tied to the host kernel; security</td></tr>
 <tr><td>Per server</td><td>10–100 VMs</td><td>100–1000 containers</td></tr>
 </tbody></table></div>
-<p>The first video contrasts the two. A <b>Linux container</b> is a group of processes <b>isolated from the other processes</b> on the machine, built from two kernel features: <b>namespaces</b> and <b>cgroups</b>.</p>`
+<p>The first video contrasts the two. A <b>Linux container</b> is a group of processes <b>isolated from the other processes</b> on the machine, built from two kernel features: <b>namespaces</b> and <b>cgroups</b>.</p>
+<p>Three container engines are named in the course (slide 46): <b>OpenVZ</b> (2005), <b>LXC</b> (2008) and <b>Docker</b> (2013). Seen from inside, a container looks like a VM. Seen from outside, it is only a group of normal processes.</p>`
     },
     {
       title: "Namespaces: what a process can see",

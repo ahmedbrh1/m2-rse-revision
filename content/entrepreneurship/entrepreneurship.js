@@ -15,6 +15,7 @@ RS.chapter("entrepreneurship", "entrepreneurship", {
 </ul>
 <p>So the entrepreneur sees an opportunity, needs resources (technical skills, a network, family, colleagues), and wants to act fast. In an established company, this can be badly seen, because the operations already run well and people fear the risk.</p>
 <p><b>Two rules of the course:</b> do not suffer your future, build it; and no wind is good for a person who does not know where to go.</p>
+<p><b>To begin</b>, the course asks for three things (slide 4): an <b>idea</b>, the <b>basics of management</b>, and <b>motivation</b>. Slide 15 adds the attitude, with a thought of George Bernard Shaw: some people see the world as it is and ask “why?”; others imagine the world as it should be, and ask “why not?”.</p>
 <div class="extra"><p><b>Extra</b> The slides write the name of the professor "Howard Stevens". It is Howard H. Stevenson.</p></div>`
     },
     {

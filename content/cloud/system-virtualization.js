@@ -83,7 +83,9 @@ RS.chapter("cloud", "system-virtualization", {
 </tbody></table></div>
 <p>Controls: redundant hosts and storage, monitoring, tested and isolated backups, access control and MFA, hypervisor hardening, patching, and a disaster-recovery / business-continuity plan.</p>
 <div class="extra"><p><b>Note.</b> <b>ISO/IEC 27001</b> is an information-security management (ISMS) standard, <b>not</b> a virtualization technology and <b>not</b> an automatic guarantee of availability. It requires you to identify risks and apply suitable controls.</p></div>
-<p>VMs are managed by suites like <b>OpenStack</b> (Nova = compute/hypervisors, Cinder = volumes, Neutron = networks, talking over a REST API), by VMware vSphere or Citrix Xen for a few servers, or described in one file with <b>Vagrant</b>.</p>`
+<p>VMs are managed by suites like <b>OpenStack</b> (Nova = compute/hypervisors, Cinder = volumes, Neutron = networks, talking over a REST API), by VMware vSphere or Citrix Xen for a few servers, or described in one file with <b>Vagrant</b>.</p>
+<p>Vagrant works with ready images, called <b>boxes</b>, and can configure the VMs with <b>Puppet</b>, <b>Chef</b> or <b>Ansible</b> (slide 48).</p>
+<p><b>Also named in the course (slide 52).</b> <b>SDN</b> (Software Defined Network): one central controller commands the network devices. <b>NFV</b> (virtualization of network functions): the NAT, the load balancer or the firewall run in VMs. In mobile networks, the same idea gives the <b>CloudRAN</b> (RAN = Radio Access Network).</p>`
     }
   ],
 

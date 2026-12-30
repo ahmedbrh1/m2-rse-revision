@@ -147,9 +147,17 @@ RS.chapter("scientific-writing", "style", {
 <li><i>The system got better after the software update.</i> → The performance of the system improved after the software update.</li>
 <li><i>A lot of data was used to train the model.</i> → A large dataset was used to train the model.</li>
 <li><i>The researchers found out why the application was slow.</i> → The researchers identified the cause of the slow performance.</li>
+<li><i>I think this algorithm is much better than the old one.</i> → The proposed algorithm outperforms the previous one. (Better: say by how much.)</li>
+<li><i>We got some interesting results when we tested the system.</i> → The evaluation of the system revealed several notable results.</li>
+<li><i>The researchers looked into the security problems of the network.</i> → The researchers investigated the security vulnerabilities of the network.</li>
+<li><i>The experiment showed that the new algorithm was really good.</i> → The experiment demonstrated the high performance of the new algorithm.</li>
 </ul>
 <h4>Choose the expression</h4>
 <p>The study <b>investigates</b> the performance. The results <b>indicate</b> that the model improves accuracy. The first algorithm was faster. <b>However</b>, the second achieved higher accuracy. The findings <b>suggest</b> that the approach may be effective. The researchers <b>implemented</b> the system using Python.</p>
+<h4>Rewrite a whole paragraph</h4>
+<p><i>I think cybersecurity is a very important topic nowadays. Lots of companies have problems with hackers, and they need better systems. We looked at a machine learning model to find out if it can detect attacks. The results were pretty good, and the model worked better than the old one. So, we think this model is great and should be used everywhere.</i></p>
+<p>→ Cybersecurity has become a major concern for organisations. <b>Many</b> companies are exposed to cyberattacks and require more effective protection systems. <b>This study evaluates</b> the ability of a machine learning model to detect attacks. The results <b>indicate</b> that the model achieves a higher detection rate than the previous one. <b>Therefore</b>, the proposed model <b>may</b> improve the detection of attacks; <b>however</b>, further tests in different environments are required.</p>
+<p>What changed: no “I think” and no “we”, precise words, linking words, and a careful conclusion in place of “should be used everywhere”.</p>
 <h4>Which document?</h4>
 <p>An original experiment with three sorting algorithms: <b>research article</b>. A critical comparison of 40 published studies: <b>literature review</b>. The research of a Master's degree: <b>thesis or dissertation</b>. The results of a performance evaluation, by a team: <b>technical report</b>. A paper at an international conference: <b>conference paper</b>.</p>`
     }

@@ -22,7 +22,13 @@ RS.chapter("parallel", "mimd", {
 <tr><td><b>Advantages</b></td><td>Global address space (easy to program), fast data sharing</td><td>Scalable (just add nodes), no memory-access conflicts, good for HPC</td></tr>
 <tr><td><b>Disadvantages</b></td><td>Poor scalability (each new CPU adds memory traffic); <b>cache coherence</b> problem</td><td>Slower communication (network), harder to program, risk of inconsistency</td></tr>
 </tbody></table></div>
-<p>The first video contrasts the two. A hybrid memory (shared + distributed) is also possible, and is the modern trend.</p>`
+<p>The first video contrasts the two. A hybrid memory (shared + distributed) is also possible, and is the modern trend.</p>
+<p>Examples of the course (Chapter 3, p. 7). Shared memory: servers with Intel Xeon or AMD EPYC, SGI Origin 2000, IBM Power Systems. Distributed memory: Linux clusters with MPI, IBM Blue Gene, Cray XT5.</p>
+<p><b>“Hybrid” has two meanings</b> (Chapter 3, p. 8):</p>
+<ul>
+<li><b>Hardware</b>: different processors in one machine, for example CPU + GPU, or FPGA and AI coprocessors. The supercomputer <b>Frontier</b> combines CPUs and GPUs of AMD.</li>
+<li><b>Programming</b>: in a cluster, each node uses <b>OpenMP</b> on its shared memory, and the nodes talk to each other with <b>MPI</b>.</li>
+</ul>`
     },
     {
       title: "SMP and clusters",
