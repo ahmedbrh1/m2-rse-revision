@@ -11,7 +11,8 @@ pre, .result, .foot { --bg: #1c140a; --panel: #2c2113; --ink: #fff9ec; --dim: #e
 .world .intro h1 { max-width: 10.4em; font-size: clamp(32px, 4.2vw, 74px); }
 .units { align-self: end; }
 .units h2 { margin-bottom: 14px; color: var(--module); }
-.units ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 18px; }
+/* one row, whatever the number of chapters */
+.units ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 26px clamp(10px, 1.1vw, 18px); }
 /* one core: gold pins above and below */
 .units li { position: relative; }
 .units li::before, .units li::after { content: ""; position: absolute; left: 10px; right: 10px; height: 9px; background: repeating-linear-gradient(90deg, #e0b155 0 8px, transparent 8px 17px); }
@@ -21,5 +22,8 @@ pre, .result, .foot { --bg: #1c140a; --panel: #2c2113; --ink: #fff9ec; --dim: #e
 .units a > span { margin-top: auto; } .units a i { position: absolute; top: 12px; right: 14px; color: var(--module); opacity: .6; }
 .units li[data-on] a, .units a:hover { background: linear-gradient(150deg, #ffd36a, #e19a1f); color: #21180c; border-color: #ffe9b8; transform: translateY(-7px); box-shadow: 0 16px 36px rgba(255,194,60,.35); } .units li[data-on] b, .units a:hover b, .units li[data-on] a i, .units a:hover i { color: #21180c; opacity: 1; }
 .units a:focus-visible { outline-color: #fff; }
-@media (max-width: 1180px) { .units ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .units a, .units .todo { min-height: 112px; } }
+/* nine cores or more: narrower letters */
+@media (min-width: 1221px) { .units li:first-child:nth-last-child(n+9) a, .units li:first-child:nth-last-child(n+9) ~ li a { padding: 12px clamp(9px, .85vw, 14px) 14px; font-size: clamp(14px, 1.08vw, 16px); font-stretch: 86%; } .units li:first-child:nth-last-child(n+9) b, .units li:first-child:nth-last-child(n+9) ~ li b { font-stretch: 100%; } }
+@media (max-width: 1220px) { .units ol { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); } .units a, .units .todo { min-height: 104px; } }
+@media (max-width: 1020px) { .units ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .units ol { grid-template-columns: 1fr 1fr; } }

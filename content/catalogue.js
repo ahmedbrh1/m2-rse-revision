@@ -26,7 +26,8 @@ RS.modules = [
       { id: "user-interface", title: "User interface", file: "mobile/user-interface.js" },
       { id: "components", title: "Application components", file: "mobile/components.js" },
       { id: "intents", title: "Navigation and intents", file: "mobile/intents.js" },
-      { id: "sqlite", title: "SQLite databases", file: "mobile/sqlite.js" }
+      { id: "sqlite", title: "SQLite databases", file: "mobile/sqlite.js" },
+      { id: "labs", title: "The labs: build an app", file: "mobile/labs.js" }
     ] },
   { id: "qos", short: "QoS", name: "Quality of Service in Networks", exam: "2027-01-07", time: "11:00–12:30", colour: "#ff8f26", theme: "qos",
     chapters: [
@@ -35,7 +36,8 @@ RS.modules = [
       { id: "policing-shaping", title: "Policing and shaping", file: "qos/policing-shaping.js" },
       { id: "congestion-avoidance", title: "Congestion avoidance: RED and WRED", file: "qos/congestion-avoidance.js" },
       { id: "scheduling", title: "Queuing and scheduling", file: "qos/scheduling.js" },
-      { id: "hqos", title: "Hierarchical QoS", file: "qos/hqos.js" }
+      { id: "hqos", title: "Hierarchical QoS", file: "qos/hqos.js" },
+      { id: "configuration", title: "Huawei configuration and case studies", file: "qos/configuration.js" }
     ] },
   { id: "cloud", short: "Cloud", name: "Cloud Computing and Virtualization", exam: "2027-01-09", time: "09:00–10:30", colour: "#19d8ff", theme: "cloud",
     chapters: [
@@ -43,7 +45,8 @@ RS.modules = [
       { id: "system-virtualization", title: "System virtualization and hypervisors", file: "cloud/system-virtualization.js" },
       { id: "vmware-case", title: "Server virtualization: the VMware case study", file: "cloud/vmware-case.js" },
       { id: "vm-internals", title: "Inside a VM: CPU, memory and I/O", file: "cloud/vm-internals.js" },
-      { id: "docker", title: "Containers and Docker", file: "cloud/docker.js" }
+      { id: "docker", title: "Containers and Docker", file: "cloud/docker.js" },
+      { id: "kvm-lab", title: "Lab: virtual machines with KVM", file: "cloud/kvm-lab.js" }
     ] },
   { id: "parallel", short: "Parallel", name: "Parallel Architecture", exam: "2027-01-10", time: "15:00–16:30", colour: "#ffc23c", theme: "parallel",
     chapters: [
@@ -53,7 +56,9 @@ RS.modules = [
       { id: "simd", title: "SIMD, multithreading and synchronisation", file: "parallel/simd.js" },
       { id: "misd", title: "MISD and message passing", file: "parallel/misd.js" },
       { id: "mimd", title: "MIMD, UMA and NUMA", file: "parallel/mimd.js" },
-      { id: "cache-coherence", title: "Cache coherence", file: "parallel/cache-coherence.js" }
+      { id: "cache-coherence", title: "Cache coherence", file: "parallel/cache-coherence.js" },
+      { id: "mpi-labs", title: "Programming with MPI: the labs", file: "parallel/mpi-labs.js" },
+      { id: "td-solved", title: "The TD exercises, solved", file: "parallel/td-solved.js" }
     ] },
   { id: "scientific-writing", short: "Writing", name: "Scientific Writing and Bibliography", exam: "2027-01-11", time: "09:00–10:30", colour: "#e0322f", theme: "scientific-writing",
     chapters: [
