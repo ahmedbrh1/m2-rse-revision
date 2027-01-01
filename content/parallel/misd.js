@@ -13,7 +13,7 @@ RS.chapter("parallel", "misd", {
 <tr><td><b>Data memory</b></td><td>Holds the single data stream and feeds the <b>same data</b> to all units</td></tr>
 <tr><td><b>Instruction memory</b></td><td>Each processor has its <b>own</b>, so each runs a different instruction</td></tr>
 <tr><td><b>Processing units</b></td><td>Several processors, each applying a different instruction to the same datum (e.g. P1 adds, P2 squares, P3 takes the root)</td></tr>
-<tr><td><b>Control units</b></td><td>Each processor has its <b>own</b> control unit (unlike SIMD, which has one)</td></tr>
+<tr><td><b>Control units</b></td><td>Each processor has its <b>own</b> control unit (unlike SIMD, which has one<small>; Single Instruction, Multiple Data</small>)</td></tr>
 <tr><td><b>Common data bus</b></td><td>Distributes the same data to every unit</td></tr>
 </tbody></table></div>
 <p>The first video shows one datum fanning out to processors that each do something different.</p>`
@@ -24,7 +24,7 @@ RS.chapter("parallel", "misd", {
       html: `
 <p>Some authors say MISD was never commercialised; others treat the <b>pipeline</b> as an MISD scheme. Either way MISD stays a <b>theoretical model</b>, with essentially no machine built on it. The reasons:</p>
 <ul>
-<li><b>No real need</b>: it is rare to want several different treatments on the <b>same</b> data at the same moment. Real systems want either <b>SIMD</b> (one op, many data) or <b>MIMD</b> (independent programs).</li>
+<li><b>No real need</b>: it is rare to want several different treatments on the <b>same</b> data at the same moment. Real systems want either <b>SIMD</b> (one op, many data) or <b>MIMD</b> (independent programs<small>: Multiple Instruction, Multiple Data</small>).</li>
 <li><b>Design complexity</b>: very hard to synchronise, each processor runs a different program yet all must receive the same data at once, and processors often just wait for the common datum.</li>
 <li><b>No real performance gain</b>: it does not parallelise tasks efficiently, so it gives no acceleration worth building.</li>
 </ul>
@@ -84,7 +84,7 @@ receive(sender address,      type, variable name, size);</code></pre>
 <li><b>Which architecture?</b> MISD: one single data (the temperature) and three different treatments.</li>
 <li><b>Why is it useful in a critical system?</b> One wrong result is found by the <b>vote</b> of the two others (tolerance to faults, tolérance aux fautes). The system continues if one processor stops (tolerance to failures, tolérance aux pannes). And the three results arrive together, so the decision is fast (real time).</li>
 <li><b>What if each processor received different data?</b> It becomes <b>MIMD</b>: faster, but less safe, because nobody checks the same data any more.</li>
-<li><b>Which two kinds of memory access does MIMD have?</b> UMA, the same time for everybody (example: SMP), and NUMA, fast near and slower far (example in the correction: clusters).</li>
+<li><b>Which two kinds of memory access does MIMD have?</b> UMA <small>(Uniform Memory Access)</small>, the same time for everybody (example: SMP<small>, Symmetric MultiProcessing</small>), and NUMA <small>(Non-Uniform Memory Access)</small>, fast near and slower far (example in the correction: clusters).</li>
 </ol>
 <p><b>Useful words from the test.</b> <b>Redundancy</b> (redondance): several units do or check the same work. MISD shows its value in planes, satellites, nuclear plants and medical machines, where safety counts more than price. It was not sold as an ordinary computer because it is expensive, complex, difficult to program, and few applications need it.</p>`
     }

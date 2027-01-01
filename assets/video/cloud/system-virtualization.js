@@ -4,6 +4,11 @@ RS.video("cloud/system-virtualization", [
   "n": 1,
   "title": "Many servers into one",
   "length": 62,
+  "words": [
+   "DNS",
+   "NFS",
+   "VM"
+  ],
   "steps": [
    {
     "t": 8.01,
@@ -36,6 +41,9 @@ RS.video("cloud/system-virtualization", [
   "n": 2,
   "title": "Live migration",
   "length": 61,
+  "words": [
+   "VM"
+  ],
   "steps": [
    {
     "t": 8.59,

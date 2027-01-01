@@ -12,12 +12,12 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <p><b>Sniffing</b> means capturing network traffic and analysing it. The same tools serve both sides. A defender uses them to find faults, check that no password travels in clear text, and rebuild an incident. An attacker uses them to collect passwords and personal data.</p>
 <p>Our fictional company, Sahel Print, has an office segment, <code>10.20.40.0/24</code>, built on one switch. Everything on this page is a simulation.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Address</th><th>Machine</th><th>Short MAC</th></tr></thead><tbody>
-<tr><td><code>10.20.40.1</code></td><td>Router. Also the real DHCP and DNS server</td><td>01</td></tr>
+<tr><td><code>10.20.40.1</code></td><td>Router. Also the real DHCP <small>(Dynamic Host Configuration Protocol: it gives an IP address to each machine that connects)</small> and DNS <small>(Domain Name System: it translates names such as example.com into IP addresses)</small> server</td><td>01</td></tr>
 <tr><td><code>10.20.40.10</code></td><td>Employee's laptop</td><td>AA</td></tr>
 <tr><td><code>10.20.40.20</code></td><td>Intranet server, plain HTTP</td><td>BB</td></tr>
 <tr><td><code>10.20.40.66</code></td><td>The intruder's machine, plugged into a free wall socket</td><td>EE</td></tr>
 </tbody></table></div>
-<p>A real MAC address has six bytes. We write only two characters to keep the diagrams readable.</p>`
+<p>A real MAC address <small>(Media Access Control: the hardware address of a network card)</small> has six bytes. We write only two characters to keep the diagrams readable.</p>`
     },
     {
       title: "What the network card lets through",
@@ -43,12 +43,12 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <p>A <b>hub</b> repeats every frame on every port: ideal for sniffing. A <b>switch</b> learns which MAC address is on which port, and sends each unicast frame only to that port.</p>
 <p>So the intruder, silent on a switch port, receives only:</p>
 <ul>
-<li><b>broadcast</b> traffic, such as ARP requests and DHCP messages;</li>
+<li><b>broadcast</b> traffic, such as ARP <small>(Address Resolution Protocol: it finds the hardware address that belongs to an IP address)</small> requests and DHCP messages;</li>
 <li>some <b>multicast</b> traffic;</li>
 <li><b>flooded unicast</b>: frames for a destination that the switch does not know yet.</li>
 </ul>
 <p>The intruder does not see the conversation between the laptop and the server.</p>
-<p>An administrator can see it legitimately with a <b>mirror port</b>, also called <b>SPAN</b> (Switched Port Analyzer): the switch copies the chosen traffic to an analysis port, for an IDS, a performance tool or an audit. It has limits:</p>
+<p>An administrator can see it legitimately with a <b>mirror port</b>, also called <b>SPAN</b> (Switched Port Analyzer): the switch copies the chosen traffic to an analysis port, for an IDS <small>(Intrusion Detection System: it watches the traffic and gives an alarm)</small>, a performance tool or an audit. It has limits:</p>
 <ul>
 <li>it copies only the traffic chosen for mirroring;</li>
 <li>on a core switch, it does not see two machines that talk through the same floor switch;</li>
@@ -61,16 +61,16 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
       html: `
 <ul>
 <li><b>tcpdump</b>: command line, uses the libpcap library. Good for scripts and servers with no screen.</li>
-<li><b>tshark</b>: Wireshark in a terminal. It can export chosen fields to CSV or JSON.</li>
+<li><b>tshark</b>: Wireshark in a terminal. It can export chosen fields to CSV <small>(Comma-Separated Values: a table saved as simple text)</small> or JSON <small>(JavaScript Object Notation: data written as text, with names and values)</small>.</li>
 <li><b>Wireshark</b>: graphical. It decodes thousands of protocols, follows a stream, and gives statistics.</li>
 </ul>
-<p>Captures are saved as <b>PCAP</b> or <b>PCAPNG</b>. Each record holds a timestamp, the captured length, the actual length, and the bytes of the frame.</p>
+<p>Captures are saved as <b>PCAP</b> <small>(packet capture)</small> or <b>PCAPNG</b> <small>(its next generation)</small>. Each record holds a timestamp, the captured length, the actual length, and the bytes of the frame.</p>
 <p>Do not mix up the two filter languages:</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Capture filter (BPF)</th><th>Wireshark display filter</th></tr></thead><tbody>
 <tr><td>When</td><td>Before saving, in the kernel</td><td>After, on the saved packets</td></tr>
 <tr><td>Web traffic</td><td><code>tcp port 80</code></td><td><code>tcp.port == 80</code></td></tr>
 <tr><td>One host</td><td><code>host 10.20.40.10</code></td><td><code>ip.addr == 10.20.40.10</code></td></tr>
-<tr><td>Not SSH</td><td><code>not port 22</code></td><td><code>!(tcp.port == 22)</code></td></tr>
+<tr><td>Not SSH <small>(Secure Shell)</small></td><td><code>not port 22</code></td><td><code>!(tcp.port == 22)</code></td></tr>
 </tbody></table></div>
 <p>BPF (Berkeley Packet Filter) is fast because it discards useless packets before they reach the application.</p>
 <p>In Wireshark, <code>http</code> returns fewer packets than <code>tcp.port == 80</code>. The first shows only HTTP messages. The second also shows the handshake and the acknowledgements.</p>
@@ -93,13 +93,13 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
       title: "What encryption hides, and what it does not",
       source: "Chapter 2-3, slide 15; TP1 solution, exercise 1; TD2 exercise 3, question 4; 2025/2026 exam, question 7",
       html: `
-<p>FTP sends the user name and the password in clear text. SSH agrees on keys first, then encrypts. Capture both, and you read the first password but not the second.</p>
+<p>FTP <small>(File Transfer Protocol: an old way to send files)</small> sends the user name and the password in clear text. SSH <small>(Secure Shell: an encrypted connection to another machine)</small> agrees on keys first, then encrypts. Capture both, and you read the first password but not the second.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Captured HTTPS traffic</th><th></th></tr></thead><tbody>
 <tr><td><b>You learn</b></td><td>Who talks to whom, when, for how long, how much data, and usually the server name (<b>SNI</b>, Server Name Indication)</td></tr>
 <tr><td><b>You do not learn</b></td><td>The pages, the passwords, the content</td></tr>
 </tbody></table></div>
 <p>This information about the communication is called <b>metadata</b>. Encryption protects the content, not the fact that the communication happened. In a hospital, knowing which workstation opened the patient records, and when, is already sensitive.</p>
-<p>Wireshark can decrypt TLS only if you give it the right key and the capture includes the key exchange.</p>
+<p>Wireshark can decrypt TLS <small>(Transport Layer Security: the encryption that protects HTTPS)</small> only if you give it the right key and the capture includes the key exchange.</p>
 <div class="extra"><p><b>Extra</b> The slide mentions the private key. With modern TLS (all of TLS 1.3), the server's private key is not enough, because each session uses temporary keys. You need the secrets of that session.</p></div>`
     },
     {
@@ -116,7 +116,7 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <p>The forged replies are repeated, so that the false entries do not expire.</p>
 <h4>What it reaches</h4>
 <ul>
-<li>Any host of the same VLAN, even on another floor.</li>
+<li>Any host of the same VLAN <small>(Virtual Local Area Network: a separate network made inside the same switches)</small>, even on another floor.</li>
 <li>If the entry for the router is poisoned: everything the victim sends out of the VLAN.</li>
 <li><b>Not</b> the hosts of another VLAN, because ARP does not cross a router.</li>
 <li><b>Not</b> the content of encrypted traffic: it can be captured, but not read.</li>
@@ -192,7 +192,7 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <div class="scroll"><table class="stack"><thead><tr><th>Sign</th><th>Seen from</th><th>Why it is not certain</th></tr></thead><tbody>
 <tr><td>PROMISC flag, with <code>ip link show</code></td><td>The machine itself only</td><td>Invisible from the network</td></tr>
 <tr><td>Many strange reverse DNS queries</td><td>The DNS server</td><td>The attacker can turn off name resolution</td></tr>
-<tr><td>Reply to an ICMP echo sent with a wrong MAC address</td><td>The network</td><td>Many systems drop this frame</td></tr>
+<tr><td>Reply to an ICMP <small>(Internet Control Message Protocol: the small service messages of IP, used by ping)</small> echo sent with a wrong MAC address</td><td>The network</td><td>Many systems drop this frame</td></tr>
 <tr><td>ARP anomalies</td><td>The network</td><td>Only if the sniffer also sends forged ARP</td></tr>
 </tbody></table></div>
 <p><b>A sniffer that never sends anything cannot be detected from the network.</b> The switch can only show that a device is plugged in.</p>
@@ -201,7 +201,7 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <li><b>Encrypt</b>: HTTPS and SSH instead of HTTP and FTP. The capture then shows only metadata.</li>
 <li><b>Dynamic ARP Inspection</b> (DAI) on the switches, to block forged ARP replies.</li>
 <li><b>Static ARP entries</b> for critical hosts, and monitoring of <b>gratuitous ARP</b> (ARP messages that nobody asked for).</li>
-<li><b>802.1X</b>, to control who may connect to a wall socket.</li>
+<li><b>802.1X</b> <small>(no login, no network)</small>, to control who may connect to a wall socket.</li>
 <li><b>Separate VLANs</b> with filtering, for machines that cannot encrypt, such as medical devices. ARP poisoning does not cross VLANs.</li>
 <li><b>Protect the monitoring machine</b> on the mirror port like your most sensitive server: it already receives everyone's traffic.</li>
 </ul>
@@ -216,7 +216,7 @@ RS.chapter("network-attacks", "sniffing-spoofing", {
 <ul>
 <li><b>Encrypted Traffic Analysis (ETA)</b>: when you cannot see inside, study the behaviour. Flow metadata and machine learning classify encrypted sessions without decrypting them. Example: Cisco ETA.</li>
 <li><b>Hardware offloading</b>: the network card captures by itself and saves CPU time. Example: Napatech SmartNICs.</li>
-<li><b>Cloud packet mirroring</b>: the mirror port of a virtual network. Example: AWS VPC Traffic Mirroring sends a copy to tools such as Zeek or Suricata.</li>
+<li><b>Cloud packet mirroring</b>: the mirror port of a virtual network. Example: AWS VPC Traffic Mirroring <small>(Amazon Web Services; a Virtual Private Cloud is a private network inside the cloud)</small> sends a copy to tools such as Zeek or Suricata.</li>
 </ul>`
     }
   ],

@@ -1,5 +1,5 @@
 RS.chapter("mobile", "sqlite", {
-  lead: "How an Android app stores data that survives being closed: SQLite, a tiny file-based database. You learn the SQL for CRUD and the Android classes that run it.",
+  lead: "How an Android app stores data that survives being closed: SQLite, a tiny file-based database. You learn the SQL (Structured Query Language, the language of databases) for CRUD (Create, Read, Update, Delete) and the Android classes that run it.",
 
   youtube: "",
 

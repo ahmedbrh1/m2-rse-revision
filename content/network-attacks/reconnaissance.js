@@ -33,10 +33,10 @@ RS.chapter("network-attacks", "reconnaissance", {
       title: "OSINT: open-source intelligence",
       source: "Chapter 2-1, slides 5 and 9 to 12",
       html: `
-<p><b>OSINT</b> is information freely available from public channels. It is the main class of source for footprinting:</p>
+<p><b>OSINT</b> <small>(Open-Source Intelligence)</small> is information freely available from public channels. It is the main class of source for footprinting:</p>
 <ul>
 <li>Corporate websites, blogs, job boards;</li>
-<li>DNS records, WHOIS data, certificate transparency logs;</li>
+<li>DNS records <small>(Domain Name System: it translates names into IP addresses)</small>, WHOIS data <small>(a public register: who owns a domain name or an IP address)</small>, certificate transparency logs;</li>
 <li>Social media, code repositories, government registries.</li>
 </ul>
 <p>OSINT maps two things: <b>exposed assets</b> (domains, services, infrastructure) and, often more valuable, <b>human targets</b> (employee names, roles, contact details) for social engineering.</p>
@@ -53,7 +53,7 @@ RS.chapter("network-attacks", "reconnaissance", {
 </tbody></table></div>
 <h4>Where to look</h4>
 <ul>
-<li><b>EDGAR</b> (the US SEC's filing system): for <b>publicly traded</b> companies, mandatory filings (10-K annual, 10-Q quarterly) list executives, governance and subsidiaries. Private companies like Medina Textiles are not there.</li>
+<li><b>EDGAR</b> (the US SEC's filing system<small>; the SEC, Securities and Exchange Commission, watches the stock market</small>): for <b>publicly traded</b> companies, mandatory filings (10-K annual, 10-Q quarterly) list executives, governance and subsidiaries. Private companies like Medina Textiles are not there.</li>
 <li><b>Domain registrars</b>: for any company, registration records may reveal contacts, name servers and dates. Two cautions: the data <b>may be false</b> (registrants can lie), and it is often <b>redacted</b> for privacy. Always corroborate across several sources before trusting it.</li>
 </ul>`
     },
@@ -63,10 +63,10 @@ RS.chapter("network-attacks", "reconnaissance", {
       html: `
 <p>To read registration data you need the hierarchy behind it:</p>
 <ul>
-<li><b>ICANN</b> coordinates domain-name policy and the DNS root.</li>
-<li><b>IANA</b> (under ICANN) holds the master allocations of IP blocks, protocol and port numbers.</li>
+<li><b>ICANN</b> <small>(Internet Corporation for Assigned Names and Numbers)</small> coordinates domain-name policy and the DNS root.</li>
+<li><b>IANA</b> (under ICANN<small>; Internet Assigned Numbers Authority</small>) holds the master allocations of IP blocks, protocol and port numbers.</li>
 <li><b>Registrars</b> (GoDaddy and others) register domains, working with the <b>registries</b> that run each top-level domain (TLD).</li>
-<li><b>RIRs</b> (Regional Internet Registries) manage IP allocations per region, and expose them through <b>WHOIS</b> or <b>RDAP</b>.</li>
+<li><b>RIRs</b> (Regional Internet Registries) manage IP allocations per region, and expose them through <b>WHOIS</b> or <b>RDAP</b> <small>(Registration Data Access Protocol: the modern version of WHOIS)</small>.</li>
 </ul>
 <div class="scroll"><table class="stack"><thead><tr><th>RIR</th><th>Region</th></tr></thead><tbody>
 <tr><td>AfriNIC</td><td>Africa</td></tr>
@@ -92,9 +92,9 @@ host   subdomain      SLD        TLD</code></pre>
 <h4>Record types, and what each reveals</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>Record</th><th>Answers</th><th>Reveals</th></tr></thead><tbody>
 <tr><td><b>A</b> / AAAA</td><td>The IPv4 / IPv6 address of a host</td><td>Where a server lives</td></tr>
-<tr><td><b>MX</b></td><td>The mail servers</td><td>A target, and often the mail provider</td></tr>
-<tr><td><b>NS</b></td><td>The authoritative name servers</td><td>Who runs the DNS, the hosting provider</td></tr>
-<tr><td><b>TXT</b></td><td>Text records such as SPF</td><td>Which cloud services the company uses</td></tr>
+<tr><td><b>MX</b> <small>(Mail Exchanger)</small></td><td>The mail servers</td><td>A target, and often the mail provider</td></tr>
+<tr><td><b>NS</b> <small>(Name Server)</small></td><td>The authoritative name servers</td><td>Who runs the DNS, the hosting provider</td></tr>
+<tr><td><b>TXT</b></td><td>Text records such as SPF <small>(Sender Policy Framework: the list of servers that may send the mail of a domain)</small></td><td>Which cloud services the company uses</td></tr>
 </tbody></table></div>
 <p>Tools: <code>host</code> (fast lookups), <code>nslookup</code> (<code>set type=ns</code>), <code>dig</code> (flexible, scriptable). The second video reads these records one by one.</p>`
     },
@@ -128,18 +128,18 @@ host   subdomain      SLD        TLD</code></pre>
       html: `
 <p>Finally, identify the software behind the services, to prioritise which weaknesses to look for.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>What it finds</th></tr></thead><tbody>
-<tr><td><b>Wappalyzer</b>, <b>WhatWeb</b></td><td>Web frameworks, CMS, server software, JS libraries and versions</td></tr>
-<tr><td><b>BuiltWith</b>, <b>Netcraft</b></td><td>Hosting provider, CDN, analytics, historical technology changes</td></tr>
+<tr><td><b>Wappalyzer</b>, <b>WhatWeb</b></td><td>Web frameworks, CMS <small>(Content Management System: a tool to write a site without code)</small>, server software, JS <small>(JavaScript)</small> libraries and versions</td></tr>
+<tr><td><b>BuiltWith</b>, <b>Netcraft</b></td><td>Hosting provider, CDN <small>(Content Delivery Network: servers close to the users that keep copies of a site)</small>, analytics, historical technology changes</td></tr>
 <tr><td><b>Shodan</b>, <b>Censys</b></td><td>Internet-wide index of devices and services: ports, banners, certificates</td></tr>
-<tr><td><b>Google dorking</b> (GHDB)</td><td>Crafted searches that surface leaked files, login portals, exposed directories</td></tr>
+<tr><td><b>Google dorking</b> (GHDB<small>, Google Hacking Database</small>)</td><td>Crafted searches that surface leaked files, login portals, exposed directories</td></tr>
 </tbody></table></div>
-<p>A result like “WordPress 5.2 + PHP 7.1 on nginx” immediately points to known weaknesses (CVEs) for those exact versions. A Google dork such as <code>site:medina-textiles.dz filetype:pdf</code> can surface documents the company forgot were public. High yield, and high ethical risk if misused: only within an authorised engagement.</p>`
+<p>A result like “WordPress 5.2 + PHP 7.1 on nginx” <small>(PHP is the programming language of many web servers)</small> immediately points to known weaknesses (CVEs<small>, Common Vulnerabilities and Exposures: the public list of known flaws</small>) for those exact versions. A Google dork such as <code>site:medina-textiles.dz filetype:pdf</code> can surface documents the company forgot were public. High yield, and high ethical risk if misused: only within an authorised engagement.</p>`
     },
     {
       title: "From reconnaissance to attack, and defence",
       source: "Chapter 2-1, slides 8 and 10; and the module as a whole",
       html: `
-<p>Reconnaissance feeds the next phases. MITRE ATT&CK treats it as the <b>initial tactic</b>. The map it produces says where to scan (chapter on scanning), whom to phish, and which versions to target.</p>
+<p>Reconnaissance feeds the next phases. MITRE ATT&CK <small>(a public catalogue of the methods of attackers)</small> treats it as the <b>initial tactic</b>. The map it produces says where to scan (chapter on scanning), whom to phish, and which versions to target.</p>
 <h4>Defending against reconnaissance</h4>
 <p>You cannot stop people reading public data, but you can reduce what is there to read:</p>
 <ul>

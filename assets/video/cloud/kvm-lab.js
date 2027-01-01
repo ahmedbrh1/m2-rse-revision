@@ -4,6 +4,10 @@ RS.video("cloud/kvm-lab", [
   "n": 1,
   "title": "NAT or bridge: who can see your VM?",
   "length": 64,
+  "words": [
+   "NAT",
+   "VM"
+  ],
   "steps": [
    {
     "t": 9.7,
@@ -36,6 +40,10 @@ RS.video("cloud/kvm-lab", [
   "n": 2,
   "title": "Snapshot, clone, export",
   "length": 62,
+  "words": [
+   "VM",
+   "XML"
+  ],
   "steps": [
    {
     "t": 9.95,

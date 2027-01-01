@@ -35,13 +35,13 @@ RS.chapter("project-management", "quality", {
 <ul>
 <li>general information: name, context, goals, project manager;</li>
 <li>organisation and roles;</li>
-<li>standards and requirements: ISO, laws;</li>
+<li>standards and requirements: ISO <small>(International Organization for Standardization)</small>, laws;</li>
 <li>quality assurance: the preventive processes;</li>
 <li>quality control: inspections, tests, audits;</li>
-<li>metrics (indicateurs): objectives that can be measured (<b>SMART</b>);</li>
+<li>metrics (indicateurs): objectives that can be measured (<b>SMART</b><small>: Specific, Measurable, Attainable, Realistic, Time-bound</small>);</li>
 <li>what to do when something does not conform: corrective and preventive actions.</li>
 </ul>
-<p>It is built with the <b>PDCA</b> cycle:</p>
+<p>It is built with the <b>PDCA</b> cycle <small>(Plan, Do, Check, Act)</small>:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>What you do</th></tr></thead><tbody>
 <tr><td><b>Plan</b> (planifier)</td><td>Define what to do, and with which resources</td></tr>
 <tr><td><b>Do</b> (mettre en œuvre)</td><td>Apply the processes every day</td></tr>

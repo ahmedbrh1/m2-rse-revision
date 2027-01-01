@@ -4,6 +4,9 @@ RS.video("qos/hqos", [
   "n": 1,
   "title": "Hierarchical QoS: three levels",
   "length": 64,
+  "words": [
+   "VoIP"
+  ],
   "steps": [
    {
     "t": 8.57,

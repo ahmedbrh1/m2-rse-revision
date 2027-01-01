@@ -1,5 +1,5 @@
 RS.chapter("network-attacks", "evasion-web-servers", {
-  lead: "Two jobs an attacker must do at the web layer: slip a payload past the firewall, and break the server behind it. You finish the audit of the ticket site, past its WAF and into a shell.",
+  lead: "Two jobs an attacker must do at the web layer: slip a payload past the firewall, and break the server behind it. You finish the audit of the ticket site, past its web firewall (WAF) and into a shell.",
 
   /* Paste a YouTube link here to show the Video section. Empty = hidden. */
   youtube: "",
@@ -9,7 +9,7 @@ RS.chapter("network-attacks", "evasion-web-servers", {
       title: "Two jobs: slip past, then break in",
       source: "Chapter 3, slides 18, 19 and 40",
       html: `
-<p>This chapter has two halves. First, <b>evasion</b>: getting a malicious request past the defenders, a <b>Web Application Firewall</b> (WAF), a network IDS tuned for HTTP, a reverse proxy, a honeypot. Second, <b>attacking the web server itself</b>, the software that accepts every request before any application logic runs.</p>
+<p>This chapter has two halves. First, <b>evasion</b>: getting a malicious request past the defenders, a <b>Web Application Firewall</b> (WAF), a network IDS <small>(Intrusion Detection System: it watches the traffic and gives an alarm)</small> tuned for HTTP, a reverse proxy, a honeypot. Second, <b>attacking the web server itself</b>, the software that accepts every request before any application logic runs.</p>
 <p>They meet in one idea: the web server has a huge attack surface because it must <b>accept, process and answer untrusted requests from anyone</b>. Each module and feature adds more surface, and the server sits in front of databases, files and other systems, so a foothold on it is a place to <b>pivot</b> from.</p>
 <p>We finish the audit of <b>tickets.club.example</b>, now reaching past its WAF and into the server. Everything here is a simulation.</p>`
     },
@@ -25,7 +25,7 @@ RS.chapter("network-attacks", "evasion-web-servers", {
       title: "Encoding and obfuscation",
       source: "Chapter 3, slide 23; TD4 question 8",
       html: `
-<p>The commonest evasion is to <b>encode the payload</b> so a signature does not match, then let a later stage decode it. Nested and double encodings, unusual character sets (UTF-7, unicode look-alikes), and percent-encoding all hide a known-bad string.</p>
+<p>The commonest evasion is to <b>encode the payload</b> so a signature does not match, then let a later stage decode it. Nested and double encodings, unusual character sets (UTF-7, <small>an old way to write characters,</small> unicode look-alikes), and percent-encoding all hide a known-bad string.</p>
 <h4>The ticket site: double-encoding past the WAF</h4>
 <p>The WAF blocks a request if a parameter, after <b>one</b> URL-decode, contains <code>../</code> (a path traversal). The attacker double-encodes the dots and slashes:</p>
 <pre><code>Attacker sends:   f=%252e%252e%252f.env
@@ -57,7 +57,7 @@ Server decodes:   f=../.env           -> traversal happens</code></pre>
 <div class="scroll"><table class="stack"><thead><tr><th>Technique</th><th>How it hides the payload</th></tr></thead><tbody>
 <tr><td><b>Header ambiguity</b></td><td>Duplicated headers, odd whitespace, embedded nulls, mixed-case names parsed differently by each device</td></tr>
 <tr><td><b>Chunked / fragmentation</b></td><td>Split the payload across chunks or pipelined requests, so no single piece matches a signature</td></tr>
-<tr><td><b>TLS / domain fronting</b></td><td>End-to-end encryption, or routing through a trusted CDN, so an inspector that does not terminate TLS sees nothing</td></tr>
+<tr><td><b>TLS / domain fronting</b> <small>(Transport Layer Security: the encryption of HTTPS)</small></td><td>End-to-end encryption, or routing through a trusted CDN <small>(Content Delivery Network: servers close to the users that keep copies of a site)</small>, so an inspector that does not terminate TLS sees nothing</td></tr>
 <tr><td><b>Slow / low-and-slow</b></td><td>Slow HTTP or rare, low-volume beaconing to stay under rate-based detection</td></tr>
 <tr><td><b>Polymorphic payloads</b></td><td>Automatically mutate the payload (comments, spacing, concatenation) to defeat fixed signatures</td></tr>
 <tr><td><b>Tunnelling / blending</b></td><td>Hide other traffic inside HTTP(S), WebSockets or HTTP/2, or abuse allowed cloud services as covert channels</td></tr>
@@ -71,7 +71,7 @@ Server decodes:   f=../.env           -> traversal happens</code></pre>
 <p>Defenders also set traps: a <b>honeypot</b> is a decoy server that exists to be attacked, so the defender can detect and study the attacker. Skilled attackers try to <b>spot the decoy</b> and avoid it.</p>
 <ul>
 <li><b>Fingerprinting</b>: a decoy often lacks the messy variety of a real site, has an unrealistic history, or returns predictable error messages.</li>
-<li><b>Behaviour checks</b>: the attacker waits for human-like activity, or requires a real user action (a filled multi-step form, a solved CAPTCHA) before delivering the payload, because a bare honeypot will not produce it.</li>
+<li><b>Behaviour checks</b>: the attacker waits for human-like activity, or requires a real user action (a filled multi-step form, a solved CAPTCHA<small>, the test that tells people from programs</small>) before delivering the payload, because a bare honeypot will not produce it.</li>
 </ul>
 <p>Defence: build <b>high-fidelity</b> honeypots that mimic production content and randomise responses, and weave deception into the real application so it cannot be told apart.</p>`
     },
@@ -104,7 +104,7 @@ readfile('/var/www/invoices/' . $f);</code></pre>
       html: `
 <p><b>Remote code execution (RCE)</b> is the worst outcome: the attacker runs commands on the server. A classic route is a <b>file upload</b> that is not properly restricted. The ticket site's avatar upload refuses the <code>.php</code> extension:</p>
 <pre><code>if (strtolower(extension) === 'php') die('Forbidden file type');</code></pre>
-<p>But Apache's default configuration runs <code>.php</code>, <code>.phtml</code> <b>and</b> <code>.phar</code> as PHP. So the attacker uploads <code>shell.phtml</code>:</p>
+<p>But Apache's default configuration runs <code>.php</code>, <code>.phtml</code> <b>and</b> <code>.phar</code> as PHP <small>(a programming language that runs on web servers)</small>. So the attacker uploads <code>shell.phtml</code>:</p>
 <pre><code>&lt;?php system($_GET['c']); ?&gt;</code></pre>
 <p>It passes the check (the extension is not <code>php</code>), is saved under <code>/avatars/</code>, and runs when opened: <code>/avatars/shell.phtml?c=id</code> executes <code>id</code> on the server. The second video shows the chain. Note that <code>photo.PHP</code> would be <b>blocked</b>, because <code>strtolower</code> turns <code>PHP</code> into <code>php</code> before the check.</p>
 <p>The commands run with the server's privileges (<b>www-data</b>), which can reach the website code, the <code>.env</code>, the tickets, the database, and even the cloud metadata service of the previous chapter. One upload becomes a full compromise.</p>
@@ -123,7 +123,7 @@ readfile('/var/www/invoices/' . $f);</code></pre>
 <div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Closes</th></tr></thead><tbody>
 <tr><td>Secure baseline; enable <b>only needed modules</b></td><td>Surface and insecure-module RCE</td></tr>
 <tr><td>Run with <b>minimal privileges</b>; patch promptly</td><td>Limits what a foothold reaches</td></tr>
-<tr><td>No file names or paths from users; ownership checks</td><td>Traversal and IDOR</td></tr>
+<tr><td>No file names or paths from users; ownership checks</td><td>Traversal and IDOR <small>(Insecure Direct Object Reference: change a number in the address, and see the data of another user)</small></td></tr>
 <tr><td>Allowlist uploads; remove default content and <code>.git</code></td><td>RCE and source leaks</td></tr>
 <tr><td>Rate-limit and lock logins; strong TLS; monitoring</td><td>Brute force; weak transport</td></tr>
 </tbody></table></div>

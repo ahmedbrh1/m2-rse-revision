@@ -4,6 +4,9 @@ RS.video("network-attacks/foundations", [
   "n": 1,
   "title": "The four ways to break a conversation",
   "length": 99,
+  "words": [
+   "DoS"
+  ],
   "steps": [
    {
     "t": 8.5,
@@ -41,6 +44,9 @@ RS.video("network-attacks/foundations", [
   "n": 2,
   "title": "The seven phases of an attack",
   "length": 103,
+  "words": [
+   "WHOIS"
+  ],
   "steps": [
    {
     "t": 9.4,

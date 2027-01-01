@@ -1,5 +1,5 @@
 RS.chapter("network-attacks", "wireless", {
-  lead: "Why a network you cannot touch is harder to protect, and what WPA2 and WPA3 really defend. You follow a hotel where someone sets up a copy of the guest Wi-Fi.",
+  lead: "Why a network you cannot touch is harder to protect, and what WPA2 and WPA3 (Wi-Fi Protected Access, versions 2 and 3) really defend. You follow a hotel where someone sets up a copy of the guest Wi-Fi.",
 
   /* Paste a YouTube link here to show the Video section. Empty = hidden. */
   youtube: "",
@@ -17,8 +17,8 @@ RS.chapter("network-attacks", "wireless", {
 <li><b>Infrastructure</b>: every message goes through an <b>access point</b> (AP), which plays the role a switch plays on a cable. This is the normal case, and the one used here.</li>
 </ul>
 <div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><b>SSID</b></td><td>The name of the network, for example HOTEL-GUEST</td></tr>
-<tr><td><b>BSSID</b></td><td>The MAC address of one access point's radio. Several APs can share one SSID, each with its own BSSID</td></tr>
+<tr><td><b>SSID</b> <small>(Service Set Identifier)</small></td><td>The name of the network, for example HOTEL-GUEST</td></tr>
+<tr><td><b>BSSID</b> <small>(Basic Service Set Identifier)</small></td><td>The MAC address <small>(Media Access Control: the hardware address)</small> of one access point's radio. Several APs can share one SSID, each with its own BSSID</td></tr>
 <tr><td><b>Beacon</b></td><td>A frame the AP sends out all the time to announce the network</td></tr>
 <tr><td><b>Station (STA)</b></td><td>A client device: a phone, a laptop</td></tr>
 </tbody></table></div>`
@@ -37,7 +37,7 @@ RS.chapter("network-attacks", "wireless", {
 <h4>Personal and Enterprise</h4>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>WPA2-Personal</th><th>WPA2-Enterprise</th></tr></thead><tbody>
 <tr><td>Secret</td><td>One shared password, the same for everyone</td><td>A personal account for each user</td></tr>
-<tr><td>How it checks</td><td>The password builds the keys</td><td><b>802.1X</b> with a server (usually RADIUS) behind the AP</td></tr>
+<tr><td>How it checks</td><td>The password builds the keys</td><td><b>802.1X</b> <small>(no login, no network)</small> with a server (usually RADIUS<small>, which checks the user names</small>) behind the AP</td></tr>
 <tr><td>Risk</td><td>Everyone who has the password is “inside”</td><td>Keys differ for each user and session</td></tr>
 </tbody></table></div>`
     },
@@ -46,13 +46,13 @@ RS.chapter("network-attacks", "wireless", {
       source: "Chapter 2-5, slide 22",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Standard</th><th>Keep in mind</th></tr></thead><tbody>
-<tr><td><b>WEP</b></td><td>Broken. Cracked in minutes. Must never be used.</td></tr>
-<tr><td><b>WPA</b></td><td>TKIP, better than WEP but still based on RC4 and attacked. Deprecated.</td></tr>
-<tr><td><b>WPA2</b></td><td>Strong AES encryption, on almost every device. Weak points: a captured handshake allows <b>offline</b> password guessing; management frames are unprotected; KRACK on unpatched devices.</td></tr>
+<tr><td><b>WEP</b> <small>(Wired Equivalent Privacy)</small></td><td>Broken. Cracked in minutes. Must never be used.</td></tr>
+<tr><td><b>WPA</b> <small>(Wi-Fi Protected Access)</small></td><td>TKIP <small>(Temporal Key Integrity Protocol)</small>, better than WEP but still based on RC4 <small>(an old cipher)</small> and attacked. Deprecated.</td></tr>
+<tr><td><b>WPA2</b></td><td>Strong AES <small>(Advanced Encryption Standard: the usual way to encrypt data, with one shared key)</small> encryption, on almost every device. Weak points: a captured handshake allows <b>offline</b> password guessing; management frames are unprotected; KRACK <small>(Key Reinstallation Attack: it forces a client to use a key again)</small> on unpatched devices.</td></tr>
 <tr><td><b>WPA3</b></td><td>Protects against offline guessing, makes <b>Protected Management Frames</b> mandatory. Limits: old devices do not support it, and a mixed WPA2/WPA3 network keeps WPA2's weaknesses.</td></tr>
 </tbody></table></div>
 <p>The exam theme: WPA2 encryption (AES) is still strong. Its problems are around it, in the password and in the unprotected management frames. WPA3 fixes those two.</p>
-<div class="extra"><p><b>Extra</b> An open hotspot can still be encrypted with <b>Wi-Fi Enhanced Open</b> (OWE): each client gets its own key with no password, so neighbours cannot read each other. It is separate from WPA3.</p></div>`
+<div class="extra"><p><b>Extra</b> An open hotspot can still be encrypted with <b>Wi-Fi Enhanced Open</b> (OWE<small>, Opportunistic Wireless Encryption</small>): each client gets its own key with no password, so neighbours cannot read each other. It is separate from WPA3.</p></div>`
     },
     {
       title: "Listening first: Wi-Fi reconnaissance",
@@ -72,9 +72,9 @@ RS.chapter("network-attacks", "wireless", {
       html: `
 <p>Before it starts, both sides already share a secret, the <b>PMK</b> (Pairwise Master Key). In WPA2-Personal it is computed from the Wi-Fi password and the SSID. The PMK is <b>never sent over the air</b>. The handshake has three goals: build a fresh key for this session, prove that both sides know the PMK, and give the client the group key.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Message</th><th>Who</th><th>What it carries</th></tr></thead><tbody>
-<tr><td>1</td><td>AP → client</td><td><b>ANonce</b>, a random number, in the clear. The client now has the PMK, both MAC addresses, the ANonce, and makes its own <b>SNonce</b>. From these it computes the <b>PTK</b>.</td></tr>
-<tr><td>2</td><td>client → AP</td><td><b>SNonce</b> and a <b>MIC</b>, a short code made with the PTK. The MIC proves the client knows the PMK, without sending it.</td></tr>
-<tr><td>3</td><td>AP → client</td><td>The AP computes the same PTK, checks the MIC, and sends the <b>GTK</b> (group key), encrypted. Its own MIC proves the AP knows the password too, so a fake AP with no password fails here.</td></tr>
+<tr><td>1</td><td>AP → client</td><td><b>ANonce</b>, a random number <small>(nonce: a number used only once; A for the access point)</small>, in the clear. The client now has the PMK, both MAC addresses, the ANonce, and makes its own <b>SNonce</b> <small>(S for the station)</small>. From these it computes the <b>PTK</b> <small>(Pairwise Transient Key: the key of this client for this connection)</small>.</td></tr>
+<tr><td>2</td><td>client → AP</td><td><b>SNonce</b> and a <b>MIC</b> <small>(Message Integrity Code)</small>, a short code made with the PTK. The MIC proves the client knows the PMK, without sending it.</td></tr>
+<tr><td>3</td><td>AP → client</td><td>The AP computes the same PTK, checks the MIC, and sends the <b>GTK</b> (group key<small>, Group Temporal Key</small>), encrypted. Its own MIC proves the AP knows the password too, so a fake AP with no password fails here.</td></tr>
 <tr><td>4</td><td>client → AP</td><td>Confirmation. Both install the PTK and encrypt everything from now on.</td></tr>
 </tbody></table></div>
 <p>Two names to hold: <b>PTK</b> protects this one client's traffic; <b>GTK</b> protects broadcast traffic and is shared by all clients.</p>`
@@ -113,10 +113,10 @@ RS.chapter("network-attacks", "wireless", {
       html: `
 <p>An <b>evil twin</b> is a rogue access point that copies a real network's SSID, often with a stronger signal. Clients that join it send all their traffic through the attacker.</p>
 <p>To copy a <b>WPA2-Personal</b> network, the attacker must either know the shared password, or run an <b>open</b> copy with a fake login page that asks for it.</p>
-<p>Tools named in the lecture: Airgeddon, Wifiphisher, Bettercap and BeEF.</p>
+<p>Tools named in the lecture: Airgeddon, Wifiphisher, Bettercap and BeEF <small>(Browser Exploitation Framework)</small>.</p>
 <h4>Finding the odd access point</h4>
 <p>In the hotel scenario, all the real equipment is from one manufacturer, so the real BSSIDs share their first three bytes, the <b>OUI</b> (Organizationally Unique Identifier). A BSSID with a different OUI, offering the hotel's SSID, is strong evidence of a rogue AP. It is not proof: a big maker can hold several OUIs, and an attacker can copy a BSSID. Signal strength and channel prove nothing; they only depend on where you stand.</p>
-<p>Once a client is on the evil twin, the attacker sees HTTPS metadata only. With <b>SSL stripping</b> it tries to keep the victim on plain HTTP and read passwords. It fails if the browser insists on HTTPS for that site, through <b>HSTS</b> (HTTP Strict Transport Security).</p>`
+<p>Once a client is on the evil twin, the attacker sees HTTPS metadata only. With <b>SSL stripping</b> <small>(Secure Sockets Layer: the old name of the encryption of HTTPS)</small> it tries to keep the victim on plain HTTP and read passwords. It fails if the browser insists on HTTPS for that site, through <b>HSTS</b> (HTTP Strict Transport Security).</p>`
     },
     {
       title: "The shared key does not protect guests from each other",
@@ -130,7 +130,7 @@ RS.chapter("network-attacks", "wireless", {
 </ul>
 <p>One key shared by all therefore gives the guests no protection from each other.</p>
 <h4>Why Enterprise is different</h4>
-<p>On <b>WPA2-Enterprise</b> there is no shared key. Each person logs in, and their keys come from that login, inside its own encrypted exchange. Capturing another person's handshake is useless: the attacker does not have the secret to compute the key. Even the attacker's own account gives only their own keys and the group key. To attack others, the attacker would instead stand up a rogue login page, or join and attack from inside, for example by ARP spoofing.</p>`
+<p>On <b>WPA2-Enterprise</b> there is no shared key. Each person logs in, and their keys come from that login, inside its own encrypted exchange. Capturing another person's handshake is useless: the attacker does not have the secret to compute the key. Even the attacker's own account gives only their own keys and the group key. To attack others, the attacker would instead stand up a rogue login page, or join and attack from inside, for example by ARP <small>(Address Resolution Protocol: it finds the hardware address that belongs to an IP address)</small> spoofing.</p>`
     },
     {
       title: "KRACK: the protocol itself was wrong",
@@ -174,7 +174,7 @@ RS.chapter("network-attacks", "wireless", {
 <tr><td><b>WPA2-Enterprise</b> (802.1X), personal accounts</td><td>One guest reading another's traffic; one leaked password opening the whole network</td></tr>
 <tr><td><b>Check the server certificate</b> (Enterprise), <b>HSTS</b> in the browser</td><td>Rogue login pages and SSL stripping</td></tr>
 <tr><td><b>WIDS</b> and watching deauth counts</td><td>Evil twins and deauth floods, after the fact</td></tr>
-<tr><td><b>A VPN</b> that carries all the traffic</td><td>Reading of content on an untrusted network; not jamming or metadata</td></tr>
+<tr><td><b>A VPN</b> <small>(Virtual Private Network: an encrypted tunnel)</small> that carries all the traffic</td><td>Reading of content on an untrusted network; not jamming or metadata</td></tr>
 </tbody></table></div>
 <p>Jamming and flooding have no clean fix on the network: strong encryption does not help, and PMF does not either. You locate the source, or move channel.</p>`
     }

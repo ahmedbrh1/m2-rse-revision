@@ -4,6 +4,9 @@ RS.video("parallel/mimd", [
   "n": 1,
   "title": "Shared or distributed memory",
   "length": 75,
+  "words": [
+   "MIMD"
+  ],
   "steps": [
    {
     "t": 8.48,
@@ -41,6 +44,10 @@ RS.video("parallel/mimd", [
   "n": 2,
   "title": "UMA and NUMA",
   "length": 75,
+  "words": [
+   "UMA",
+   "NUMA"
+  ],
   "steps": [
    {
     "t": 9.74,

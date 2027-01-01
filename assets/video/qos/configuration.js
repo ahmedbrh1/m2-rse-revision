@@ -4,6 +4,11 @@ RS.video("qos/configuration", [
   "n": 1,
   "title": "One small link, three kinds of traffic",
   "length": 78,
+  "words": [
+   "ERP",
+   "CAR",
+   "GTS"
+  ],
   "steps": [
    {
     "t": 10.64,
@@ -36,6 +41,11 @@ RS.video("qos/configuration", [
   "n": 2,
   "title": "Four steps, and one that people forget",
   "length": 77,
+  "words": [
+   "LAN",
+   "DSCP",
+   "EF"
+  ],
   "steps": [
    {
     "t": 9.6,

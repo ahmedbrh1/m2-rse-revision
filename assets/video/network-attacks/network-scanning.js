@@ -4,6 +4,12 @@ RS.video("network-attacks/network-scanning", [
   "n": 1,
   "title": "SYN scan: three ports, three answers",
   "length": 103,
+  "words": [
+   "SYN",
+   "SSH",
+   "ACK",
+   "RST"
+  ],
   "steps": [
    {
     "t": 9.57,
@@ -51,6 +57,9 @@ RS.video("network-attacks/network-scanning", [
   "n": 2,
   "title": "The firewall that reacts to a scan",
   "length": 98,
+  "words": [
+   "SYN"
+  ],
   "steps": [
    {
     "t": 9.11,

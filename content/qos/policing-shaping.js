@@ -10,11 +10,11 @@ RS.chapter("qos", "policing-shaping", {
       html: `
 <p>Rate limiting enforces a <b>bandwidth envelope</b> per flow, class or interface. Three reasons:</p>
 <ul>
-<li><b>Congestion</b>: a LAN-to-WAN bottleneck (1 Gbit/s in, 10 Mbit/s out) saturates queues and degrades voice.</li>
-<li><b>Abuse</b>: a backup or P2P flow eats 80% of the link, starving everything else.</li>
-<li><b>SLA</b>: a contract guarantees a rate (CIR); the operator caps the excess, so the customer must stay under it.</li>
+<li><b>Congestion</b>: a LAN-to-WAN bottleneck (1 Gbit/s in, 10 Mbit/s out) saturates queues and degrades voice. <small><b>LAN</b> is Local Area Network, the network inside the building. <b>WAN</b> is Wide Area Network, the slower link to the other sites.</small></li>
+<li><b>Abuse</b>: a backup or P2P <small>(Peer-to-Peer: the users send files directly to each other)</small> flow eats 80% of the link, starving everything else.</li>
+<li><b>SLA</b> <small>(Service Level Agreement)</small>: a contract guarantees a rate (CIR<small>, Committed Information Rate</small>); the operator caps the excess, so the customer must stay under it.</li>
 </ul>
-<p>Two mechanisms, with a memorable contrast, <b>the tap or the tank</b>:</p>
+<p>Two mechanisms, with a memorable contrast, <b>the tap or the tank</b>: <small><b>CAR</b> (Committed Access Rate) is the tool for policing, <b>GTS</b> (Generic Traffic Shaping) is the tool for shaping.</small></p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Policing (CAR)</th><th>Shaping (GTS)</th></tr></thead><tbody>
 <tr><td>Excess is…</td><td>Dropped or re-marked (the tap)</td><td>Buffered and released smoothly (the tank)</td></tr>
 <tr><td>Buffer</td><td>None</td><td>Yes (adds delay and memory)</td></tr>
@@ -29,7 +29,7 @@ RS.chapter("qos", "policing-shaping", {
 <p>Both tools measure the rate with a <b>token bucket</b>:</p>
 <ul>
 <li>Tokens are added at a constant rate of <b>CIR/8 bytes per second</b>.</li>
-<li>The bucket holds at most <b>CBS</b> bytes of tokens; a full bucket discards extra tokens.</li>
+<li>The bucket holds at most <b>CBS</b> <small>(Committed Burst Size)</small> bytes of tokens; a full bucket discards extra tokens.</li>
 <li>A packet of <b>B</b> bytes costs <b>B tokens</b>. If there are enough (<code>tokens ≥ B</code>) the packet is <b>green</b> and B tokens are removed; otherwise it is <b>red</b>.</li>
 </ul>
 <p>So <b>CIR</b> is the long-term average rate, and <b>CBS</b> is the largest burst tolerated. The first video shows a burst draining the bucket. Key parameters:</p>
@@ -39,15 +39,15 @@ RS.chapter("qos", "policing-shaping", {
 <tr><td><b>EBS</b></td><td>Excess Burst Size (second bucket E, fed by C's overflow)</td><td>bytes</td></tr>
 <tr><td><b>PIR</b> / <b>PBS</b></td><td>Peak Information Rate / Peak Burst Size</td><td>kbit/s / bytes</td></tr>
 </tbody></table></div>
-<p>Rule to remember: <b>CBS must be ≥ the MTU</b>, or a full-size packet can never be green.</p>`
+<p>Rule to remember: <b>CBS must be ≥ the MTU</b> <small>(Maximum Transmission Unit: the biggest packet that the link can carry, 1500 bytes on Ethernet)</small>, or a full-size packet can never be green.</p>`
     },
     {
       title: "One, two or two-rate buckets",
       source: "Chapter 3, slides 7 to 10",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Buckets</th><th>Colours</th><th>For</th></tr></thead><tbody>
-<tr><td><b>SR1B</b> (single-rate, single-bucket)</td><td>1 (CIR, CBS)</td><td>Green / Red (all or nothing)</td><td>Voice (EF): strict</td></tr>
-<tr><td><b>SR2B</b> (single-rate, two-bucket)</td><td>2 cascading (C overflows into E)</td><td>Green / Yellow / Red</td><td>AF data: tolerated bursts</td></tr>
+<tr><td><b>SR1B</b> (single-rate, single-bucket)</td><td>1 (CIR, CBS)</td><td>Green / Red (all or nothing)</td><td>Voice (EF<small>, Expedited Forwarding</small>): strict</td></tr>
+<tr><td><b>SR2B</b> (single-rate, two-bucket)</td><td>2 cascading (C overflows into E)</td><td>Green / Yellow / Red</td><td>AF data <small>(Assured Forwarding)</small>: tolerated bursts</td></tr>
 <tr><td><b>TR2B</b> (two-rate, two-bucket)</td><td>2 independent (CIR and PIR)</td><td>Green / Yellow / Red</td><td>CIR + PIR operator SLA</td></tr>
 </tbody></table></div>
 <p>In <b>SR2B</b>, green uses bucket C, yellow uses the overflow bucket E, red has neither. In <b>TR2B</b>, the P (peak) bucket is tested first: red if above PIR, yellow between CIR and PIR, green if within both.</p>
@@ -66,7 +66,7 @@ RS.chapter("qos", "policing-shaping", {
 <p><b>CAR (Committed Access Rate)</b> is the policing tool. It measures each packet with a token bucket, assigns it a colour, and takes <b>one action per colour</b>:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Effect</th></tr></thead><tbody>
 <tr><td><b>Pass</b></td><td>Transmitted as is</td></tr>
-<tr><td><b>Remark</b></td><td>Transmitted with a changed DSCP/802.1p (degraded)</td></tr>
+<tr><td><b>Remark</b></td><td>Transmitted with a changed DSCP/802.1p (degraded). <small>These are the two priority labels: <b>DSCP</b> (Differentiated Services Code Point) in the IP header, 802.1p in the VLAN tag of Ethernet.</small></td></tr>
 <tr><td><b>Discard</b></td><td>Dropped</td></tr>
 </tbody></table></div>
 <p>A typical policy: <b>green → pass, yellow → pass or remark, red → discard</b>.</p>
@@ -82,7 +82,7 @@ RS.chapter("qos", "policing-shaping", {
       source: "Chapter 3, slides 17 to 20",
       html: `
 <p><b>GTS (Generic Traffic Shaping)</b> does not drop the excess; it <b>queues</b> it and releases it at <b>≤ CIR</b>, turning an irregular input into a smooth output. The cost is <b>added latency and jitter</b>, and the buffer's memory; if the queue fills, the overflow is <b>tail-dropped</b>. GTS is <b>outbound only</b>. The second video contrasts it with policing.</p>
-<p>Three configuration modes: on the whole <b>interface</b> (<code>qos gts</code>), on one <b>queue</b>, or by class in <b>MQC</b> (the most flexible, recommended). Parameters: CIR (smoothed output rate), CBS (immediate burst), <code>queue-length</code> (buffer size in packets).</p>
+<p>Three configuration modes: on the whole <b>interface</b> (<code>qos gts</code>), on one <b>queue</b>, or by class in <b>MQC</b> (the most flexible, recommended<small>; Modular QoS Command-Line Interface: classifier, behavior, policy</small>). Parameters: CIR (smoothed output rate), CBS (immediate burst), <code>queue-length</code> (buffer size in packets).</p>
 <h4>Why shape at all?</h4>
 <p>To match a <b>contracted downstream link</b>. If your WAN link is sold at 2 Mbit/s and you send faster, the operator's policer drops your excess, hurting TCP. Shaping to 2 Mbit/s on your side turns those drops into a small, controlled delay instead. <b>Voice (EF) is kept out of the shaper</b>, because for voice a delay is worse than a drop.</p>`
     },

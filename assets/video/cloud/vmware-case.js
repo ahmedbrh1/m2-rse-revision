@@ -4,6 +4,11 @@ RS.video("cloud/vmware-case", [
   "n": 1,
   "title": "Moving a real server into a VM",
   "length": 70,
+  "words": [
+   "VM",
+   "ESX",
+   "iSCSI"
+  ],
   "steps": [
    {
     "t": 9.08,
@@ -41,6 +46,14 @@ RS.video("cloud/vmware-case", [
   "n": 2,
   "title": "HA and DRS take care of the cluster",
   "length": 70,
+  "words": [
+   "HA",
+   "DRS",
+   "ESX",
+   "iSCSI",
+   "VM",
+   "DNS"
+  ],
   "steps": [
    {
     "t": 9.47,

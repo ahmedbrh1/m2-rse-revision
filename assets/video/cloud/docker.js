@@ -4,6 +4,9 @@ RS.video("cloud/docker", [
   "n": 1,
   "title": "Virtual machine or container?",
   "length": 67,
+  "words": [
+   "VM"
+  ],
   "steps": [
    {
     "t": 7.16,

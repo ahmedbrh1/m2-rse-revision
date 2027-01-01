@@ -27,9 +27,9 @@ RS.chapter("mobile", "intents", {
 <p>An <b>Intent</b> is a message that asks for something to be done. It holds:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Action</b></td><td>What the receiver should do</td><td><code>ACTION_VIEW</code> (show a page)</td></tr>
-<tr><td><b>Data</b></td><td>What the action acts on, as a URI</td><td>A URL, a phone number</td></tr>
+<tr><td><b>Data</b></td><td>What the action acts on, as a URI <small>(Uniform Resource Identifier: a text that names one piece of data, like an address)</small></td><td>A URL, a phone number</td></tr>
 <tr><td><b>Category</b></td><td>Extra detail about the action / which component can handle it</td><td><code>CATEGORY_LAUNCHER</code></td></tr>
-<tr><td><b>Type</b></td><td>The data's MIME type</td><td><code>image/jpeg</code></td></tr>
+<tr><td><b>Type</b></td><td>The data's MIME type <small>(Multipurpose Internet Mail Extensions: a standard name for each kind of file)</small></td><td><code>image/jpeg</code></td></tr>
 <tr><td><b>Extras</b></td><td>Extra content passed along</td><td><code>putExtra("key", value)</code></td></tr>
 <tr><td><b>Flags</b></td><td>Change how the intent is handled (the activity stack)</td><td><code>FLAG_ACTIVITY_NEW_TASK</code></td></tr>
 </tbody></table></div>

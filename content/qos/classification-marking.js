@@ -1,5 +1,5 @@
 RS.chapter("qos", "classification-marking", {
-  lead: "Where every QoS policy begins: first identify what each packet is (classification), then write a priority label on it (marking). No identity, no QoS.",
+  lead: "Where every QoS (Quality of Service) policy begins: first identify what each packet is (classification), then write a priority label on it (marking). No identity, no QoS.",
 
   youtube: "",
 
@@ -13,7 +13,7 @@ RS.chapter("qos", "classification-marking", {
 <li><b>Classification</b> = <b>identify</b> which traffic a packet belongs to. The packet is <b>not changed</b>.</li>
 <li><b>Marking</b> = <b>write a priority label</b> into the packet so later devices can act on it.</li>
 </ul>
-<p><b>Classification always comes before marking.</b> The guiding rule for the whole architecture: <b>classify at the edge, trust in the core</b>, like a post office that stamps a letter once, then everyone downstream just reads the stamp. Policing, queuing and WRED all need classes to work; <b>without classification there is no QoS</b>.</p>`
+<p><b>Classification always comes before marking.</b> The guiding rule for the whole architecture: <b>classify at the edge, trust in the core</b>, like a post office that stamps a letter once, then everyone downstream just reads the stamp. Policing, queuing and WRED <small>(Weighted Random Early Detection: a few packets are dropped before the queue is full, the least important first)</small> all need classes to work; <b>without classification there is no QoS</b>.</p>`
     },
     {
       title: "BA classification: trust the existing label",
@@ -21,12 +21,12 @@ RS.chapter("qos", "classification-marking", {
       html: `
 <p><b>BA (Behavior Aggregate)</b> classification reads a priority <b>already in the packet</b> and trusts the sender's marking. A mapping table turns that external priority into an internal one. It is fast and scalable, but depends on the upstream device being trustworthy. BA reads <b>one</b> of three fields, depending on the network:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Bits</th><th>Layer / note</th></tr></thead><tbody>
-<tr><td><b>802.1p</b></td><td>3 (0–7)</td><td>Layer 2, in a VLAN tag; <b>lost when the packet is routed</b></td></tr>
-<tr><td><b>MPLS EXP</b> (TC)</td><td>3 (0–7)</td><td>MPLS backbones</td></tr>
-<tr><td><b>DSCP</b></td><td>6 (0–63)</td><td>Layer 3, in the IP header; <b>survives routing</b></td></tr>
+<tr><td><b>802.1p</b> <small>(the Ethernet standard for priorities)</small></td><td>3 (0–7)</td><td>Layer 2, in a VLAN tag <small>(Virtual Local Area Network: a separate network made inside the same switches; the tag is a few bytes added to the frame)</small>; <b>lost when the packet is routed</b></td></tr>
+<tr><td><b>MPLS EXP</b> (TC) <small>Experimental bits, now called Traffic Class</small></td><td>3 (0–7)</td><td>MPLS backbones <small>(Multiprotocol Label Switching: in the network of an operator, the routers read a short label instead of the IP address)</small></td></tr>
+<tr><td><b>DSCP</b> <small>(Differentiated Services Code Point: the class of the packet, as a number)</small></td><td>6 (0–63)</td><td>Layer 3, in the IP header; <b>survives routing</b></td></tr>
 </tbody></table></div>
 <h4>The DSCP field</h4>
-<p>The old IP <b>ToS</b> byte was redefined as the <b>DS field</b>: <b>6 bits of DSCP</b> (64 values) plus <b>2 bits of ECN</b>. Inside the 6 bits, the <b>top 3</b> are the old IP Precedence (class) and the <b>next 3</b> hold the drop precedence. For example <b>EF = 101110 = 46</b>, which is IP Precedence 5.</p>`
+<p>The old IP <b>ToS</b> <small>(Type of Service)</small> byte was redefined as the <b>DS field</b> <small>(Differentiated Services)</small>: <b>6 bits of DSCP</b> (64 values) plus <b>2 bits of ECN</b> <small>(Explicit Congestion Notification: a router can say “I am almost full” without dropping the packet)</small>. Inside the 6 bits, the <b>top 3</b> are the old IP Precedence (class) and the <b>next 3</b> hold the drop precedence. For example <b>EF = 101110 = 46</b> <small>(Expedited Forwarding: the class of the voice, always served first)</small>, which is IP Precedence 5.</p>`
     },
     {
       title: "The standard DSCP values",
@@ -34,12 +34,12 @@ RS.chapter("qos", "classification-marking", {
       html: `
 <p>You should recognise the standard code points and how they are built:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>DSCP</th><th>Rule</th></tr></thead><tbody>
-<tr><td><b>BE</b></td><td>0</td><td>The default; gets the leftover</td></tr>
-<tr><td><b>CS1–CS7</b></td><td>8, 16, 24, 32, 40, 48, 56</td><td><b>CS = IP Precedence × 8</b></td></tr>
-<tr><td><b>AFxy</b></td><td>e.g. AF11=10, AF41=34</td><td><b>DSCP = 8x + 2y</b> (x = class 1–4, y = drop 1–3)</td></tr>
+<tr><td><b>BE</b> <small>(Best Effort)</small></td><td>0</td><td>The default; gets the leftover</td></tr>
+<tr><td><b>CS1–CS7</b> <small>(Class Selector: the old priority levels)</small></td><td>8, 16, 24, 32, 40, 48, 56</td><td><b>CS = IP Precedence × 8</b></td></tr>
+<tr><td><b>AFxy</b> <small>(Assured Forwarding: business data, with a guaranteed share)</small></td><td>e.g. AF11=10, AF41=34</td><td><b>DSCP = 8x + 2y</b> (x = class 1–4, y = drop 1–3)</td></tr>
 <tr><td><b>EF</b></td><td>46</td><td>Strict priority, always rate-limited</td></tr>
 </tbody></table></div>
-<p>Within an AF class, a <b>higher y is dropped first</b> (AF13 before AF11). The numbers worth memorising: <b>EF = 46 = priority 5</b>, <b>BE = 0</b>, <b>AF41 = 34</b>. The DSCP range of an IP-Precedence class is <code>IPP×8</code> to <code>IPP×8+7</code>.</p>`
+<p>Within an AF class, a <b>higher y is dropped first</b> (AF13 before AF11). The numbers worth memorising: <b>EF = 46 = priority 5</b>, <b>BE = 0</b>, <b>AF41 = 34</b>. The DSCP range of an IP-Precedence class <small>(IPP)</small> is <code>IPP×8</code> to <code>IPP×8+7</code>.</p>`
     },
     {
       title: "Service class and colour",
@@ -59,8 +59,8 @@ RS.chapter("qos", "classification-marking", {
 <p>BA trusts a label, but a label is not always there or trustworthy: many applications share port 80, and traffic from users often arrives <b>unmarked</b>. <b>MF (Multi-Field)</b> classification combines <b>several fields</b> to decide, finely and without trusting anyone.</p>
 <p>The classic match is the <b>5-tuple</b>: source IP, destination IP, source port, destination port, protocol. Same 5-tuple = same flow = same class. MF can also match:</p>
 <ul>
-<li><b>Layer 2</b>: VLAN ID, 802.1p, MAC.</li>
-<li><b>Layer 3/4</b>: DSCP, an ACL, TCP flags.</li>
+<li><b>Layer 2</b>: VLAN ID, 802.1p, MAC <small>(Media Access Control: the hardware address of a network card)</small>.</li>
+<li><b>Layer 3/4</b>: DSCP, an ACL <small>(Access Control List: a numbered list of rules that describes which packets we mean)</small>, TCP flags.</li>
 <li><b>Device</b>: the inbound interface, the packet length.</li>
 </ul>
 <p>An <b>ACL</b> (advanced, numbers 3000–3999) describes the 5-tuple, and the classifier references it with <code>if-match acl</code>. Important: in a classifier, <code>permit</code> = <b>match</b> (joins the class), and <code>deny</code> = <b>no match</b>, it does <b>not</b> drop the packet. Matching by <b>IP prefix</b> (subnet) classifies by <i>who</i>, not only <i>what</i>: one class per site or device.</p>`
@@ -81,7 +81,7 @@ RS.chapter("qos", "classification-marking", {
 <p>On a Huawei device, QoS is built with <b>MQC (Modular QoS Command-line)</b>, in a fixed order:</p>
 <ol>
 <li><b>Classifier</b> (<code>traffic classifier</code>): <b>what</b> to match (<code>if-match</code>). Logic is <code>operator or</code> (one rule is enough) or <code>and</code> (all required).</li>
-<li><b>Behavior</b> (<code>traffic behavior</code>): <b>what to do</b> (remark, policing/CAR, queue). Every action applies, in sequence.</li>
+<li><b>Behavior</b> (<code>traffic behavior</code>): <b>what to do</b> (remark, policing/CAR, queue). <small><b>CAR</b> is Committed Access Rate: what is above the agreed rate is dropped or marked again.</small> Every action applies, in sequence.</li>
 <li><b>Policy</b> (<code>traffic policy</code>): binds classifier–behavior pairs, evaluated in order.</li>
 <li><b>Apply</b> on an interface, inbound or outbound.</li>
 </ol>`
@@ -95,13 +95,13 @@ RS.chapter("qos", "classification-marking", {
 <p>Because <b>the network decides, not the sender</b>:</p>
 <ul>
 <li>A <b>cheating PC</b> marks everything EF to jump the queue → the edge resets it to BE.</li>
-<li><b>Two ISPs</b> with different schemes → map between them.</li>
+<li><b>Two ISPs</b> <small>(Internet Service Providers: the companies that sell the Internet access)</small> with different schemes → map between them.</li>
 <li>A <b>policer</b> downgrades excess traffic (AF11 → AF13, so it is dropped first under congestion).</li>
-<li>An <b>SLA</b>: a paying customer's traffic is marked EF.</li>
+<li>An <b>SLA</b> <small>(Service Level Agreement: the contract with the customer)</small>: a paying customer's traffic is marked EF.</li>
 </ul>
 <h4>The trust boundary</h4>
 <p>The <b>trust boundary</b> is the border where a marking becomes trusted. On the untrusted side you ignore or overwrite the label; on the trusted side you read it (BA). Put it <b>as close to the source as possible</b>: a <b>PC</b> → MF + re-mark (don't trust), an <b>IP phone</b> → trust, <b>another domain</b> → trust or remap. The second video shows the boundary at work.</p>
-<p>Trust choice by link: <b>trust 802.1p</b> on a switch access/trunk port (Layer 2, lost when routed); <b>trust dscp</b> on a routed/WAN link (Layer 3, survives routing). A typical edge config: <code>traffic classifier</code> matches an ACL, <code>traffic behavior</code> does <code>remark dscp ef</code>, a <code>traffic policy</code> binds them, applied inbound on the LAN port.</p>`
+<p>Trust choice by link: <b>trust 802.1p</b> on a switch access/trunk port (Layer 2, lost when routed); <b>trust dscp</b> on a routed/WAN link (Layer 3, survives routing<small>; WAN is Wide Area Network, the link to the other sites</small>). A typical edge config: <code>traffic classifier</code> matches an ACL, <code>traffic behavior</code> does <code>remark dscp ef</code>, a <code>traffic policy</code> binds them, applied inbound on the LAN port <small>(Local Area Network: the network inside the building)</small>.</p>`
     }
   ],
 

@@ -42,7 +42,7 @@ RS.chapter("mobile", "user-interface", {
 <tr><td><b>SeekBar</b></td><td>Pick a value by sliding along a track</td></tr>
 <tr><td>RatingBar, ProgressBar, Switch, WebView</td><td>Stars; progress; on/off toggle; web content</td></tr>
 </tbody></table></div>
-<p>Useful attributes you set in XML: on <b>EditText</b>, <code>android:hint</code> (a grey prompt) and <code>android:inputType</code> (text, password, number, date). On <b>TextView</b>, <code>android:textStyle</code> (normal/bold/italic), <code>android:textSize</code>, <code>android:textColor</code>.</p>
+<p>Useful attributes you set in XML <small>(eXtensible Markup Language: the text file with tags that describes the screen)</small>: on <b>EditText</b>, <code>android:hint</code> (a grey prompt) and <code>android:inputType</code> (text, password, number, date). On <b>TextView</b>, <code>android:textStyle</code> (normal/bold/italic), <code>android:textSize</code>, <code>android:textColor</code>.</p>
 <p>A <b>Toast</b> shows a short message that appears briefly and disappears on its own: <code>Toast.makeText(this, "message", Toast.LENGTH_LONG).show();</code></p>`
     },
     {

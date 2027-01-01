@@ -9,7 +9,7 @@ RS.chapter("network-attacks", "session-hijacking", {
       title: "Sessions, and what it means to hijack one",
       source: "Chapter 3, slides 3 and 4",
       html: `
-<p>HTTP has no memory: each request stands alone. To know that a request comes from a logged-in user, the server gives the browser a <b>session identifier</b> (SID) after login, and the browser returns it with every request, usually in a <b>cookie</b> (or a bearer token / JWT).</p>
+<p>HTTP has no memory: each request stands alone. To know that a request comes from a logged-in user, the server gives the browser a <b>session identifier</b> (SID) after login, and the browser returns it with every request, usually in a <b>cookie</b> (or a bearer token / JWT<small>, JSON Web Token: a signed text that proves who you are</small>).</p>
 <p>The SID <i>is</i> the proof of who you are. So:</p>
 <blockquote style="border-left:4px solid var(--module);padding-left:12px;margin:0 0 14px">A <b>session hijack</b> is any way an attacker obtains or uses a valid SID, to act as the authenticated user.</blockquote>
 <p>No password is needed. Possessing the token is enough. The security goal is therefore to make <b>possession of the token alone insufficient</b>, or its theft quickly detected and revoked.</p>
@@ -21,9 +21,9 @@ RS.chapter("network-attacks", "session-hijacking", {
       html: `
 <p>Session hijacking is a family of attacks. The lecture sorts them three ways.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>By</th><th>Kinds</th></tr></thead><tbody>
-<tr><td><b>Activity</b></td><td><b>Passive</b>: capture the token without changing traffic (sniffing). <b>Active</b>: change traffic or state in flight (MITM injection).</td></tr>
-<tr><td><b>Layer</b></td><td><b>Network/link</b>: ARP spoofing, rogue DHCP/AP. <b>Transport</b>: TCP sequence injection (legacy). <b>Application</b>: XSS, session fixation, CSRF, token replay.</td></tr>
-<tr><td><b>Vector</b></td><td>Cookie theft (by JavaScript or on the network), token in a URL, predictable token, session fixation, TLS downgrade (sslstrip).</td></tr>
+<tr><td><b>Activity</b></td><td><b>Passive</b>: capture the token without changing traffic (sniffing). <b>Active</b>: change traffic or state in flight (MITM injection<small>; Man In The Middle: the attacker stands between two machines</small>).</td></tr>
+<tr><td><b>Layer</b></td><td><b>Network/link</b>: ARP spoofing, rogue DHCP/AP. <small><b>ARP</b>, Address Resolution Protocol, finds the MAC address of an IP address. <b>DHCP</b>, Dynamic Host Configuration Protocol, gives the IP addresses. An <b>AP</b> is a Wi-Fi access point.</small> <b>Transport</b>: TCP sequence injection (legacy). <b>Application</b>: XSS, session fixation, CSRF, token replay. <small><b>XSS</b>, Cross-Site Scripting: the code of the attacker runs in your browser. <b>CSRF</b>, Cross-Site Request Forgery: another site makes your browser send a request.</small></td></tr>
+<tr><td><b>Vector</b></td><td>Cookie theft (by JavaScript or on the network), token in a URL, predictable token, session fixation, TLS downgrade (sslstrip). <small><b>TLS</b>, Transport Layer Security, is the encryption of HTTPS.</small></td></tr>
 </tbody></table></div>
 <p>The network-layer routes (ARP, rogue DHCP) are the sniffing and spoofing chapter, put to a new purpose: steal the cookie off the wire. This chapter focuses on the <b>application-layer</b> routes, which work even over HTTPS, because they attack the browser and the application, not the link.</p>
 <h4>Man in the middle with ARP (slide 8)</h4>
@@ -31,9 +31,9 @@ RS.chapter("network-attacks", "session-hijacking", {
 <pre><code>sudo sysctl -w net.ipv4.ip_forward=1
 sudo arpspoof -i eth0 -t 10.20.40.10 10.20.40.1
 sudo arpspoof -i eth0 -t 10.20.40.1 10.20.40.10</code></pre>
-<p>The false entries expire, so the attacker repeats them. This repetition is what the defender sees: one MAC address claims two IP addresses, again and again. If the site still accepts HTTP, the attacker can add <b>SSL stripping</b>. HTTPS everywhere stops this route.</p>
+<p>The false entries expire, so the attacker repeats them. This repetition is what the defender sees: one MAC address <small>(Media Access Control: the hardware address of a network card)</small> claims two IP addresses, again and again. If the site still accepts HTTP, the attacker can add <b>SSL stripping</b> <small>(Secure Sockets Layer: the old name of TLS)</small>. HTTPS everywhere stops this route.</p>
 <h4>TCP sequence prediction (slide 12)</h4>
-<p>An old attack. The attacker guesses the next <b>TCP sequence number</b> and injects false packets into an open session, to give a command or to break the session. Random starting numbers, NAT and TLS have almost ended it.</p>`
+<p>An old attack. The attacker guesses the next <b>TCP sequence number</b> and injects false packets into an open session, to give a command or to break the session. Random starting numbers, NAT <small>(Network Address Translation: one public address for many machines)</small> and TLS have almost ended it.</p>`
     },
     {
       title: "Cross-site scripting (XSS)",
@@ -43,7 +43,7 @@ sudo arpspoof -i eth0 -t 10.20.40.1 10.20.40.10</code></pre>
 <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Where the payload lives</th><th>Who is hit</th></tr></thead><tbody>
 <tr><td><b>Stored (persistent)</b></td><td>Saved on the server, e.g. a forum message, and served to everyone who views it</td><td>Many users</td></tr>
 <tr><td><b>Reflected</b></td><td>Bounced straight back from a request, e.g. a search term in the page</td><td>One victim, per link</td></tr>
-<tr><td><b>DOM-based</b></td><td>The page's own JavaScript writes input into the page; it never reaches the server</td><td>One victim, per link</td></tr>
+<tr><td><b>DOM-based</b> <small>(Document Object Model: the page in the memory of the browser)</small></td><td>The page's own JavaScript writes input into the page; it never reaches the server</td><td>One victim, per link</td></tr>
 </tbody></table></div>
 <p>On the forum, the attacker posts a message. If the message is shown to the moderator <b>as written</b>, any script in it runs in the moderator's browser. That is <b>stored</b> XSS, and it is the worst kind, because it waits for a privileged user to come and read it.</p>
 <div class="extra"><p><b>Note on DOM XSS.</b> When the page itself reads part of the URL (for example the part after <code>#</code>) and writes it into the page with <code>innerHTML</code>, the injection happens entirely in the browser. The <code>#</code> fragment is never sent to the server, so a server-side filter never sees it.</p></div>`
@@ -138,7 +138,7 @@ sudo arpspoof -i eth0 -t 10.20.40.1 10.20.40.10</code></pre>
 <tr><td>On the network: the same cookie from <b>different hosts</b>, or gratuitous ARP</td><td>A man in the middle or a replayed token</td></tr>
 </tbody></table></div>
 <p>When an anomaly score passes a threshold, the server can <b>invalidate the session</b> and force re-authentication. Keeping session events (creation, refresh, logout, anomalies) in <b>tamper-proof logs</b> lets analysts rebuild the timeline afterwards.</p>
-<p>In large systems, machine learning and <b>user-behaviour analytics</b> (UEBA) learn what a normal session looks like, and point out the others. On the network, an IDS watches for repeated gratuitous ARP replies, false MAC addresses, and the same cookie from different hosts. No single sign is enough: good detection joins the data of the network, the logs of the application and the behaviour of the user.</p>`
+<p>In large systems, machine learning and <b>user-behaviour analytics</b> (UEBA<small>, User and Entity Behaviour Analytics</small>) learn what a normal session looks like, and point out the others. On the network, an IDS <small>(Intrusion Detection System)</small> watches for repeated gratuitous ARP replies, false MAC addresses, and the same cookie from different hosts. No single sign is enough: good detection joins the data of the network, the logs of the application and the behaviour of the user.</p>`
     },
     {
       title: "Defence: a summary",
@@ -148,7 +148,7 @@ sudo arpspoof -i eth0 -t 10.20.40.1 10.20.40.10</code></pre>
 <div class="scroll"><table class="stack"><thead><tr><th>Defence</th><th>Closes</th></tr></thead><tbody>
 <tr><td><b>HTTPS everywhere</b> (+ Secure cookie)</td><td>Sniffing the token off the network</td></tr>
 <tr><td><b>HttpOnly cookie</b></td><td>Theft of the token by XSS</td></tr>
-<tr><td><b>Context-aware output encoding</b> + CSP</td><td>XSS itself (the injection)</td></tr>
+<tr><td><b>Context-aware output encoding</b> + CSP <small>(Content Security Policy: the site says which scripts may run)</small></td><td>XSS itself (the injection)</td></tr>
 <tr><td><b>Regenerate the SID at login</b></td><td>Session fixation</td></tr>
 <tr><td><b>Anti-CSRF token + SameSite + POST</b></td><td>CSRF</td></tr>
 <tr><td><b>Tokens never in URLs; server-side storage</b></td><td>Token leakage through logs and Referer</td></tr>

@@ -4,6 +4,9 @@ RS.video("network-attacks/evasion-web-servers", [
   "n": 1,
   "title": "Double encoding: one text, two readings",
   "length": 82,
+  "words": [
+   "WAF"
+  ],
   "steps": [
    {
     "t": 10.21,
@@ -41,6 +44,9 @@ RS.video("network-attacks/evasion-web-servers", [
   "n": 2,
   "title": "From an avatar to the whole server",
   "length": 83,
+  "words": [
+   "PHP"
+  ],
   "steps": [
    {
     "t": 8.12,

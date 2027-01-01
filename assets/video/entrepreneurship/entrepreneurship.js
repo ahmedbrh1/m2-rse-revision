@@ -78,6 +78,9 @@ RS.video("entrepreneurship/entrepreneurship", [
   "n": 3,
   "title": "SMART: repair a weak objective",
   "length": 59,
+  "words": [
+   "SMART"
+  ],
   "steps": [
    {
     "t": 9.3,

@@ -41,6 +41,11 @@ RS.video("scientific-writing/citations", [
   "n": 2,
   "title": "The path of a citation",
   "length": 74,
+  "words": [
+   "APA",
+   "IEEE",
+   "MLA"
+  ],
   "steps": [
    {
     "t": 7.5,

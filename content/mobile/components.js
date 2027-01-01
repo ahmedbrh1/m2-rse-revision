@@ -22,14 +22,14 @@ RS.chapter("mobile", "components", {
       title: "Service: work in the background",
       source: "Chapter 5, slides 5 to 7; exam Part 2 Q3 and Exercise 2",
       html: `
-<p>A <b>service</b> runs in the <b>background</b> to do long-running work or tasks for other processes. Unlike an activity, it has <b>no user interface</b>; it runs without the user watching. Think of it as <b>an activity without a GUI</b>. All services extend <code>android.app.Service</code>.</p>
+<p>A <b>service</b> runs in the <b>background</b> to do long-running work or tasks for other processes. Unlike an activity, it has <b>no user interface</b>; it runs without the user watching. Think of it as <b>an activity without a GUI</b> <small>(Graphical User Interface: the windows and the buttons)</small>. All services extend <code>android.app.Service</code>.</p>
 <p>Examples: playing music in the background, downloading a file, automatic sync.</p>
 <p>Two kinds:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Runs in…</th><th>For</th></tr></thead><tbody>
 <tr><td><b>Local service</b></td><td>The same process as the app</td><td>Internal tasks (notifications, a background download)</td></tr>
-<tr><td><b>Remote service</b> (IPC)</td><td>A separate process</td><td>Serving other apps (a music service several apps can control)</td></tr>
+<tr><td><b>Remote service</b> (IPC<small>, Inter-Process Communication</small>)</td><td>A separate process</td><td>Serving other apps (a music service several apps can control)</td></tr>
 </tbody></table></div>
-<p><b>Activity vs Service</b> (exam): an <b>activity has a UI and interacts with the user</b>; a <b>service runs in the background with no UI</b>. The second video shows music that keeps playing after the screen is closed, the classic case for a service.</p>`
+<p><b>Activity vs Service</b> (exam): an <b>activity has a UI and interacts with the user</b> <small>(User Interface: what the user sees and touches)</small>; a <b>service runs in the background with no UI</b>. The second video shows music that keeps playing after the screen is closed, the classic case for a service.</p>`
     },
     {
       title: "Broadcast Receiver: react to events",
@@ -48,7 +48,7 @@ RS.chapter("mobile", "components", {
       source: "Chapter 5, slide 10; exam Part 1 Q3 and Exercise 3",
       html: `
 <p>A <b>content provider</b> gives access to data stored in an app, such as a SQLite database or files, and makes it available to <b>other apps</b>. It is the <b>only secure way to share data between Android apps</b>.</p>
-<p>When an app wants that data, it uses the <b>ContentResolver</b> class, which acts as the intermediary for reading, writing and updating. A content provider extends <code>android.content.ContentProvider</code>, and data is addressed by <b>URIs</b>.</p>
+<p>When an app wants that data, it uses the <b>ContentResolver</b> class, which acts as the intermediary for reading, writing and updating. A content provider extends <code>android.content.ContentProvider</code>, and data is addressed by <b>URIs</b> <small>(Uniform Resource Identifier: a text that names one piece of data, like an address)</small>.</p>
 <p>Examples: the system's Contacts, photos and messages are reached through content providers. So the rule: <b>sharing structured data between several apps → content provider</b> (via ContentResolver).</p>`
     },
     {

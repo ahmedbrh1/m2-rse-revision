@@ -4,6 +4,10 @@ RS.video("cloud/vm-internals", [
   "n": 1,
   "title": "Two timers for one processor",
   "length": 76,
+  "words": [
+   "VM",
+   "VT"
+  ],
   "steps": [
    {
     "t": 8.89,
@@ -41,6 +45,12 @@ RS.video("cloud/vm-internals", [
   "n": 2,
   "title": "One address, translated twice",
   "length": 62,
+  "words": [
+   "VM",
+   "EPT",
+   "SLAT",
+   "TLB"
+  ],
   "steps": [
    {
     "t": 9.62,

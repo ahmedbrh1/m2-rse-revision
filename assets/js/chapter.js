@@ -47,6 +47,7 @@
     const summary = el("section", { id: "summary" }, el("h2", {}, "Summary"), el("div", { class: "cheat", html: d.summary }));
     const quiz = el("section", { id: "quiz" }, el("h2", {}, "Quiz"), RS.quiz(d.quiz));
     main.append(course, films, summary, quiz);
+    RS.markWords(m.id + "/" + c.id, main);
 
     /* On phones, .stack tables become blocks: give each cell its column name. */
     main.querySelectorAll("table.stack").forEach(t => {

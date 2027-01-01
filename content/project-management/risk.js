@@ -81,7 +81,7 @@ RS.chapter("project-management", "risk", {
 <li><b>Read the results</b>: how much reserve, in money and in time, do we need to reach a chosen confidence, for example 80% or 90%?</li>
 <li><b>Update</b> the plan and the forecasts.</li>
 </ol>
-<div class="extra"><p><b>Extra, an example of expected value.</b> A failure has a 20% chance and would cost 500,000 DA: 0.20 × 500,000 = 100,000 DA. A protection that costs 60,000 DA and removes the risk is a good choice, because 60,000 is less than 100,000.</p></div>`
+<div class="extra"><p><b>Extra, an example of expected value.</b> A failure has a 20% chance and would cost 500,000 DA <small>(Algerian dinars)</small>: 0.20 × 500,000 = 100,000 DA. A protection that costs 60,000 DA and removes the risk is a good choice, because 60,000 is less than 100,000.</p></div>`
     },
     {
       title: "Step 4: the answers",

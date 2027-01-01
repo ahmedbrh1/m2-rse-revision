@@ -18,7 +18,7 @@ RS.chapter("mobile", "activities-resources", {
 <p>Every activity is tied to <b>three files</b>, and this split is the heart of Android:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Role</th></tr></thead><tbody>
 <tr><td><b>Manifest declaration</b></td><td>The activity is declared in <code>AndroidManifest.xml</code> with the <code>&lt;activity&gt;</code> tag</td></tr>
-<tr><td><b>A layout XML</b> in <code>res/layout/</code></td><td>Describes the <b>design</b> (the appearance of the screen)</td></tr>
+<tr><td><b>A layout XML</b> <small>(eXtensible Markup Language: a text file with tags, easy to read for a program)</small> in <code>res/layout/</code></td><td>Describes the <b>design</b> (the appearance of the screen)</td></tr>
 <tr><td><b>A Java class</b></td><td>Controls the activity (its behaviour and logic)</td></tr>
 </tbody></table></div>
 <p>Inside the manifest, the <b><code>&lt;intent-filter&gt;</code></b> tag marks the <b>first activity</b> that launches when the app starts. So: the manifest declares, the layout designs, the Java controls.</p>`

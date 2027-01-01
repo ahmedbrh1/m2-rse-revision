@@ -13,7 +13,7 @@ RS.chapter("mobile", "introduction", {
 <div class="scroll"><table class="stack"><thead><tr><th>OS</th><th>Maker</th><th>Note</th></tr></thead><tbody>
 <tr><td><b>Android</b></td><td>Google</td><td>Open source, huge range of devices, very customisable</td></tr>
 <tr><td><b>iOS</b></td><td>Apple</td><td>iPhone and iPad only; known for its App Store quality</td></tr>
-<tr><td>HarmonyOS</td><td>Huawei</td><td>Cross-device (phones, TVs, IoT)</td></tr>
+<tr><td>HarmonyOS</td><td>Huawei</td><td>Cross-device (phones, TVs, IoT<small>, the Internet of Things: connected objects</small>)</td></tr>
 <tr><td>Symbian</td><td>Nokia and others</td><td>An early smartphone OS, now obsolete</td></tr>
 <tr><td>Windows Phone</td><td>Microsoft</td><td>Launched 2010, dropped 2017</td></tr>
 <tr><td>BlackBerry OS, Tizen</td><td>BlackBerry, Linux Foundation</td><td>Security-focused; Tizen on Samsung wearables</td></tr>
@@ -41,7 +41,7 @@ RS.chapter("mobile", "introduction", {
 <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Built with</th><th>Strength</th><th>Weakness</th></tr></thead><tbody>
 <tr><td><b>Native</b> (native)</td><td>Each platform's own language and tools (Kotlin/Java for Android, Swift for iOS)</td><td>Best performance and user experience; full access to device features</td><td>A separate app per platform: higher cost and time</td></tr>
 <tr><td><b>Web</b> (web)</td><td>Runs in a web browser, not installed</td><td>Works on any device with a browser; one update serves everyone</td><td>Needs Internet; limited access to device hardware</td></tr>
-<tr><td><b>Hybrid</b> (hybride)</td><td>Web technologies (HTML, CSS, JavaScript) wrapped to run on several platforms</td><td>One codebase for many platforms; cheaper and faster</td><td>Limited native access; lower performance; the experience can differ between platforms</td></tr>
+<tr><td><b>Hybrid</b> (hybride)</td><td>Web technologies (HTML, CSS, JavaScript<small>: the languages of web pages; CSS, Cascading Style Sheets, gives the colours and the layout</small>) wrapped to run on several platforms</td><td>One codebase for many platforms; cheaper and faster</td><td>Limited native access; lower performance; the experience can differ between platforms</td></tr>
 </tbody></table></div>
 <p>In short: native is fast and deep but costly; web is universal but shallow; hybrid is one codebase at the cost of some performance.</p>`
     },

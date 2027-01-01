@@ -8,7 +8,7 @@ RS.chapter("cloud", "docker", {
       title: "Containers versus virtual machines",
       source: "Course, slides 89 to 92",
       html: `
-<p>Containers promise two things: application libraries that <b>do not clash</b> with each other, and <b>portability</b>, deploy the same container on varied architectures. Compared with a VM:</p>
+<p>Containers promise two things: application libraries that <b>do not clash</b> with each other, and <b>portability</b>, deploy the same container on varied architectures. Compared with a VM <small>(Virtual Machine: a computer made of software, inside a real one)</small>:</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Virtual machine</th><th>Container</th></tr></thead><tbody>
 <tr><td>Contains</td><td>A full OS + the app</td><td>Just the application</td></tr>
 <tr><td>Isolation</td><td>"Perfect" (own kernel)</td><td>Shares the host kernel</td></tr>
@@ -17,7 +17,7 @@ RS.chapter("cloud", "docker", {
 <tr><td>Per server</td><td>10–100 VMs</td><td>100–1000 containers</td></tr>
 </tbody></table></div>
 <p>The first video contrasts the two. A <b>Linux container</b> is a group of processes <b>isolated from the other processes</b> on the machine, built from two kernel features: <b>namespaces</b> and <b>cgroups</b>.</p>
-<p>Three container engines are named in the course (slide 46): <b>OpenVZ</b> (2005), <b>LXC</b> (2008) and <b>Docker</b> (2013). Seen from inside, a container looks like a VM. Seen from outside, it is only a group of normal processes.</p>`
+<p>Three container engines are named in the course (slide 46): <b>OpenVZ</b> (2005), <b>LXC</b> (2008<small>, Linux Containers</small>) and <b>Docker</b> (2013). Seen from inside, a container looks like a VM. Seen from outside, it is only a group of normal processes.</p>`
     },
     {
       title: "Namespaces: what a process can see",
@@ -25,7 +25,7 @@ RS.chapter("cloud", "docker", {
       html: `
 <p><b>Namespaces</b> (in the kernel since 2002, really usable from 2013) <b>limit what a process can see</b> of the system. There are <b>six</b>, and every process is in one of each type, even with no container, every process has 6 default namespaces:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Namespace</th><th>Isolates</th></tr></thead><tbody>
-<tr><td><b>net</b></td><td>The network stack: interfaces, routing table, iptables, sockets</td></tr>
+<tr><td><b>net</b></td><td>The network stack: interfaces, routing table, iptables <small>(the firewall of Linux)</small>, sockets</td></tr>
 <tr><td><b>pid</b></td><td>Process IDs: the process sees only its namespace's processes, numbered from 1 (if PID 1 dies, the namespace is destroyed)</td></tr>
 <tr><td><b>mnt</b></td><td>Mounts: its own rootfs (like a chroot), its own /proc, /sys, /tmp</td></tr>
 <tr><td><b>uts</b></td><td>The hostname</td></tr>

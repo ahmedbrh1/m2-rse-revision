@@ -18,7 +18,7 @@ RS.chapter("network-attacks", "network-scanning", {
 </tbody></table></div>
 <p>Reconnaissance used public sources and barely touched the target. <b>Scanning is active</b>: you send packets to the target itself. It is the bridge between reconnaissance and exploitation. Every probe can be logged, can raise an alert, and can even slow down or crash a fragile machine such as an industrial controller or a medical device.</p>
 <p>So the agreement with the client must fix four things before the first packet:</p>
-<ul><li>the authorised IP ranges and domains;</li><li>the permitted methods (ICMP, TCP SYN, UDP, banner grabbing);</li><li>the time window;</li><li>an emergency contact and the conditions for stopping.</li></ul>
+<ul><li>the authorised IP ranges and domains;</li><li>the permitted methods (ICMP, TCP SYN, UDP, banner grabbing); <small><b>ICMP</b>, Internet Control Message Protocol, is the protocol of ping, and <b>SYN</b> is the TCP flag that asks to open a connection;</small></li><li>the time window;</li><li>an emergency contact and the conditions for stopping.</li></ul>
 <p>Two principles: <b>do no harm</b>, and <b>operate under consent</b>.</p>`
     },
     {
@@ -30,7 +30,7 @@ RS.chapter("network-attacks", "network-scanning", {
 <li><b>Port and service discovery</b>: which ports are open?</li>
 <li><b>Version and banner identification</b>: which software, which version?</li>
 <li><b>Operating system fingerprinting</b>: which OS?</li>
-<li><b>Vulnerability assessment</b>: do these versions match known flaws (CVEs)?</li>
+<li><b>Vulnerability assessment</b>: do these versions match known flaws (CVEs<small>, Common Vulnerabilities and Exposures: the public list of known flaws</small>)?</li>
 <li><b>Verification</b>: check by hand, to remove false positives.</li>
 </ol>
 <p>Each stage reduces the work of the next one. You do not test 65,535 ports on 254 addresses when only four machines exist.</p>`
@@ -44,14 +44,14 @@ RS.chapter("network-attacks", "network-scanning", {
 10.20.30.1 (0.41 ms)
 10.20.30.40 (1.12 ms)</code></pre>
 <p><code>-a</code> shows only the hosts that are alive, <code>-e</code> shows the round-trip time, and <code>-g</code> builds the list of addresses. (Our own address is left out of the output.)</p>
-<p>Two machines answered. Now the same segment with ARP:</p>
+<p>Two machines answered. Now the same segment with ARP <small>(Address Resolution Protocol: it asks who has an IP address, and the answer is a MAC address)</small>:</p>
 <pre><code>$ sudo nmap -sn -PR 10.20.30.0/24
 Nmap scan report for 10.20.30.1    Host is up.
 Nmap scan report for 10.20.30.20   Host is up.
 Nmap scan report for 10.20.30.30   Host is up.
 Nmap scan report for 10.20.30.40   Host is up.</code></pre>
 <p>(Shortened output.) Four machines. The two results do not contradict each other. A firewall can block ICMP, so <b>no answer to ping does not mean that the host is down</b>. But a machine must answer ARP, or nobody on the segment can send it anything. On a local network, ARP is the most reliable method. Its limit: it does not cross a router.</p>
-<p>ARP also gives the MAC address. Its first three bytes (the OUI) name the manufacturer.</p>
+<p>ARP also gives the MAC address <small>(Media Access Control: the hardware address of a network card)</small>. Its first three bytes (the OUI<small>, Organizationally Unique Identifier</small>) name the manufacturer.</p>
 <p>Two other tools of the lecture: <code>sudo arp-scan --localnet</code> does the same ARP scan on Linux. <b>MegaPing</b> is a graphical scanner for Windows: you give a range of addresses, and it lists the hosts with their names and MAC addresses.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>Layer</th><th>Use it for</th><th>Limit</th></tr></thead><tbody>
 <tr><td>ICMP Echo</td><td>3, network</td><td>Basic reachability</td><td>Often blocked</td></tr>
@@ -59,16 +59,16 @@ Nmap scan report for 10.20.30.40   Host is up.</code></pre>
 <tr><td>TCP SYN ping</td><td>4, transport</td><td>Networks that block ICMP</td><td>May trigger firewalls</td></tr>
 <tr><td>UDP ping</td><td>4, transport</td><td>UDP services</td><td>Slow and unreliable</td></tr>
 </tbody></table></div>
-<p>Other things can hide hosts: NAT and proxies put many machines behind one address, load balancers answer for several servers, and rate limiting cuts ICMP replies.</p>`
+<p>Other things can hide hosts: NAT <small>(Network Address Translation)</small> and proxies put many machines behind one address, load balancers answer for several servers, and rate limiting cuts ICMP replies.</p>`
     },
     {
       title: "Open, closed, filtered",
       source: "Chapter 2-2, slides 16 to 18; TP2 solution, exercises 1 and 2",
       html: `
-<p>TCP opens a connection with a <b>three-way handshake</b>: SYN, then SYN/ACK, then ACK. The replies are predictable, so a scanner can read the state of a port from them.</p>
+<p>TCP opens a connection with a <b>three-way handshake</b>: SYN, then SYN/ACK, then ACK. <small><b>SYN</b> (synchronise) asks to open the connection, <b>ACK</b> (acknowledge) says: received.</small> The replies are predictable, so a scanner can read the state of a port from them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Reply to a SYN</th><th>State</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>SYN/ACK</td><td><span class="open">open</span></td><td>A program is listening</td></tr>
-<tr><td>RST</td><td><span class="closed">closed</span></td><td>The machine answers, but no program listens on this port</td></tr>
+<tr><td>RST <small>(reset)</small></td><td><span class="closed">closed</span></td><td>The machine answers, but no program listens on this port</td></tr>
 <tr><td>Nothing, or ICMP unreachable</td><td><span class="filtered">filtered</span></td><td>Something, usually a firewall, blocks the probe</td></tr>
 </tbody></table></div>
 <p>A common mistake is to mix up <b>closed</b> and <b>filtered</b>. Closed is an answer. Filtered is (usually) silence. If a service crashes, its port becomes closed, not filtered, because the system still answers with RST.</p>
@@ -84,14 +84,14 @@ PORT     STATE    SERVICE
 22/tcp   open     ssh
 23/tcp   closed   telnet
 3306/tcp filtered mysql</code></pre>
-<p>This is a <b>SYN scan</b>, also called <b>half-open</b>. When the port answers SYN/ACK, the scanner sends RST instead of ACK. The connection is never completed, so the SSH program never sees it. The first video shows every packet.</p>
+<p>This is a <b>SYN scan</b>, also called <b>half-open</b>. When the port answers SYN/ACK, the scanner sends RST instead of ACK. The connection is never completed, so the SSH <small>(Secure Shell: an encrypted connection to the command line of another machine)</small> program never sees it. The first video shows every packet.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>SYN scan, -sS</th><th>Connect scan, -sT</th></tr></thead><tbody>
 <tr><td>Packets on an open port</td><td>SYN, SYN/ACK, RST</td><td>SYN, SYN/ACK, ACK, then close</td></tr>
 <tr><td>Needs root</td><td>Yes, it builds raw packets</td><td>No, it uses the normal OS functions</td></tr>
 <tr><td>Speed</td><td>Faster</td><td>Slower</td></tr>
 <tr><td>Trace on the target</td><td>No full connection, so the applications log nothing</td><td>Connections appear in the service logs</td></tr>
 </tbody></table></div>
-<p>Half-open is <b>not invisible</b>. A firewall or an IDS still sees many SYN packets from one address.</p>
+<p>Half-open is <b>not invisible</b>. A firewall or an IDS <small>(Intrusion Detection System: it watches the traffic and gives an alarm)</small> still sees many SYN packets from one address.</p>
 <p>How many ports? With no <code>-p</code> option, nmap tests the 1,000 most common TCP ports. <code>-p-</code> tests all 65,535.</p>`
     },
     {
@@ -133,9 +133,9 @@ PORT    STATE         SERVICE
       html: `
 <ul>
 <li><code>-sV</code> <b>version detection</b>: connects to the open ports and sends protocol questions to get a banner.</li>
-<li><code>-O</code> <b>OS fingerprinting</b>: studies details of the TCP/IP stack (IP ID, TTL, window size, flags). It works best with at least one open and one closed port.</li>
+<li><code>-O</code> <b>OS fingerprinting</b>: studies details of the TCP/IP stack (IP ID, TTL, window size, flags). <small><b>TTL</b>, Time To Live, is the number of routers that the packet may still cross.</small> It works best with at least one open and one closed port.</li>
 <li><code>--script</code> <b>NSE</b>, the Nmap Scripting Engine: Lua scripts in categories such as discovery, safe, vuln, intrusive, auth and exploit. <code>-sC</code> runs the default scripts.</li>
-<li><code>-oX file.xml</code>: saves the result in XML.</li>
+<li><code>-oX file.xml</code>: saves the result in XML <small>(eXtensible Markup Language: a text file with tags, easy to read for a program)</small>.</li>
 </ul>
 <pre><code>$ sudo nmap -sV -p 22,80 10.20.30.20
 PORT   STATE SERVICE VERSION
@@ -190,7 +190,7 @@ PORT   STATE SERVICE VERSION
 <p><b>A version number is weak proof.</b> Ubuntu often installs a security fix without changing the version that the program announces. This is a <b>backport</b>. Compare the exact version of the installed package, not the banner.</p>
 <ul>
 <li><b>OpenVAS</b>: gives a severity and a <b>QoD</b> (Quality of Detection), which is the confidence of the scanner.</li>
-<li><b>Nessus</b>: tests written in <b>NASL</b>. It can also log in to the host (authenticated scanning), which shows the real patch level.</li>
+<li><b>Nessus</b>: tests written in <b>NASL</b> <small>(the script language of Nessus; the course says Network Attack Scripting Language)</small>. It can also log in to the host (authenticated scanning), which shows the real patch level.</li>
 <li><b>Metasploit</b>: has scanner modules too. Here scanning and exploitation meet, so validate before you report.</li>
 </ul>
 <div class="extra"><p><b>Extra</b> The slides call Nessus “the commercial descendant of OpenVAS”. Historically it is the other way round: OpenVAS started in 2005 as a free copy (fork) of Nessus, when Nessus became closed source. In the exam, be careful with this point and follow your teacher.</p></div>`
@@ -229,7 +229,7 @@ iptables -P INPUT DROP</code></pre>
 <ul>
 <li>Limit the connection rate per source, as web-01 does.</li>
 <li>Know what evasion looks like: fragmented packets, random port order and slow timing are used to pass simple rules.</li>
-<li>Remember position: an IPS sees only the traffic that <b>crosses</b> it. It is blind to a scan inside one segment.</li>
+<li>Remember position: an IPS <small>(Intrusion Prevention System: it watches the traffic and also blocks it)</small> sees only the traffic that <b>crosses</b> it. It is blind to a scan inside one segment.</li>
 <li>Scan your own network, with permission, to find exposed services and decide what to patch first.</li>
 </ul>`
     }

@@ -41,7 +41,7 @@ RS.chapter("parallel", "td-solved", {
 <p>Yes. Cut the loop into two loops without a condition:</p>
 <pre><code>for i even in 1..N:   A[i] = A[i] + 1
 for i odd  in 1..N:   A[i] = A[i] * 2</code></pre>
-<p>Inside each loop, every element gets the same instruction, so each loop can use <b>SIMD</b>. The two loops can also run in parallel.</p>`
+<p>Inside each loop, every element gets the same instruction, so each loop can use <b>SIMD</b> <small>(Single Instruction, Multiple Data: the same instruction on many pieces of data)</small>. The two loops can also run in parallel.</p>`
     },
     {
       title: "TD 2: calculate the performance",
@@ -163,7 +163,7 @@ for i odd  in 1..N:   A[i] = A[i] * 2</code></pre>
       source: "TD 4, exercises 1 to 3, with the correction",
       html: `
 <h4>Exercise 1. x = 10 goes to three units at the same time</h4>
-<p>U1: x + 5 = <b>15</b>. U2: 2 × x = <b>20</b>. U3: x / 2 = <b>5</b>. Several instructions, one data: this is <b>MISD</b>. If x changes, the three results change together.</p>
+<p>U1: x + 5 = <b>15</b>. U2: 2 × x = <b>20</b>. U3: x / 2 = <b>5</b>. Several instructions, one data: this is <b>MISD</b> <small>(Multiple Instruction, Single Data: several instructions on the same data)</small>. If x changes, the three results change together.</p>
 <h4>Exercise 2. Why does a pipeline look like MISD?</h4>
 <p>The same data passes through all the stages (read, transformation A, transformation B, check), and each stage applies a <b>different</b> instruction to it.</p>
 <h4>Exercise 3. The flight control</h4>
@@ -192,19 +192,19 @@ for i odd  in 1..N:   A[i] = A[i] * 2</code></pre>
       source: "TD 5, exercises 1 to 4, with the correction",
       html: `
 <h4>Exercise 1. A cluster of 16 nodes, each with its memory</h4>
-<p>Use <b>message passing</b> with MPI: <code>MPI_Send</code> to the next node, <code>MPI_Recv</code> from the one before (or <code>MPI_Isend</code> and <code>MPI_Irecv</code>). Shared memory is impossible: each node has its own physical memory, and there is no common address space.</p>
+<p>Use <b>message passing</b> with MPI <small>(Message Passing Interface: the library that sends messages between processes)</small>: <code>MPI_Send</code> to the next node, <code>MPI_Recv</code> from the one before (or <code>MPI_Isend</code> and <code>MPI_Irecv</code>). Shared memory is impossible: each node has its own physical memory, and there is no common address space.</p>
 <h4>Exercise 2. Eight threads, three phases: load, calculate, write</h4>
-<p>MIMD fits, because the threads can run different instructions: one thread loads, eight calculate, one writes. Between the phases, use a <b>barrier</b> (barrière): everybody waits there until the last one arrives. The second video shows it.</p>
+<p>MIMD <small>(Multiple Instruction, Multiple Data: each processor has its own program and its own data)</small> fits, because the threads can run different instructions: one thread loads, eight calculate, one writes. Between the phases, use a <b>barrier</b> (barrière): everybody waits there until the last one arrives. The second video shows it.</p>
 <h4>Exercise 3. A hospital server on an SMP with 16 cores</h4>
 <ul>
-<li><b>Why MIMD and SMP?</b> The requests are different and independent, so each core runs its own instructions. The shared memory gives a fast access to the data of the patients.</li>
+<li><b>Why MIMD and SMP?</b> <small>(SMP is Symmetric MultiProcessing: several equal processors share one memory.)</small> The requests are different and independent, so each core runs its own instructions. The shared memory gives a fast access to the data of the patients.</li>
 <li><b>Problems</b>: two updates of the same file at the same time; a deadlock, if two threads take two locks in a different order; a thread that waits too long.</li>
 <li><b>Tools</b>: a <b>mutex</b> for the critical part; a <b>read-write lock</b> (many readers, or one writer); a <b>semaphore</b> to limit the connections; always take the locks in the same order.</li>
 </ul>
 <h4>Exercise 4. Image recognition on a CPU and a GPU</h4>
 <ul>
 <li><b>Why not only SIMD?</b> The organisation, the decisions and the input/output are not the same instruction on many data.</li>
-<li><b>The role of MIMD</b>: distribute the tasks, join the results, prepare the data for the GPU.</li>
+<li><b>The role of MIMD</b>: distribute the tasks, join the results, prepare the data for the GPU <small>(Graphics Processing Unit: the processor of the graphics card)</small>.</li>
 <li><b>The main difficulty</b>: copying the data between CPU and GPU takes time, and they must wait for each other. Many small calls make it worse.</li>
 </ul>`
     },
@@ -233,7 +233,7 @@ for i odd  in 1..N:   A[i] = A[i] * 2</code></pre>
 <tr><td>Can it grow?</td><td>Badly</td><td><b>Better</b>: each node brings its own memory</td></tr>
 </tbody></table></div>
 <h4>Exercise 8. Name the access</h4>
-<p>System 1 (one memory for 4 processors) is <b>UMA</b>. System 2 (each node has its memory, the access time varies) is <b>NUMA</b>. UMA is easier to program: the place of the data does not matter. NUMA can be faster: each processor reaches <b>its own</b> memory quickly. The price is the slow access to a distant memory. Good examples: databases, web servers, scientific calculation that is cut into parts.</p>`
+<p>System 1 (one memory for 4 processors) is <b>UMA</b> <small>(Uniform Memory Access)</small>. System 2 (each node has its memory, the access time varies) is <b>NUMA</b> <small>(Non-Uniform Memory Access)</small>. UMA is easier to program: the place of the data does not matter. NUMA can be faster: each processor reaches <b>its own</b> memory quickly. The price is the slow access to a distant memory. Good examples: databases, web servers, scientific calculation that is cut into parts.</p>`
     },
     {
       title: "The quiz of the teacher: UMA and NUMA",
@@ -247,7 +247,7 @@ for i odd  in 1..N:   A[i] = A[i] * 2</code></pre>
 <tr><td>Why is the distant memory slower in NUMA?</td><td>The request crosses the network between the nodes</td></tr>
 <tr><td>A major defect of UMA with many processors?</td><td>The bus cannot handle all the invalidations of the caches at the same time</td></tr>
 <tr><td>The threads move often between the nodes of a NUMA machine. The result?</td><td>More latency, because of the distant accesses</td></tr>
-<tr><td>The most common coherence protocol?</td><td>MESI</td></tr>
+<tr><td>The most common coherence protocol?</td><td>MESI <small>(Modified, Exclusive, Shared, Invalid)</small></td></tr>
 <tr><td>What reduces the fight for the bus in UMA?</td><td>A hierarchy of buses</td></tr>
 <tr><td>The main advantage of NUMA over UMA?</td><td>It grows better, because the memory is distributed</td></tr>
 </tbody></table></div>`

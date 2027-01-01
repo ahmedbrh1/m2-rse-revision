@@ -10,7 +10,7 @@ RS.chapter("network-attacks", "foundations", {
       source: "Chapter 1, slides 2 to 4",
       html: `
 <p>Cybersecurity protects systems, networks and data from digital threats, with people, processes and technology. Everything it does serves a short list of <b>goals</b>. Name the goal first, and the attack and the defence follow.</p>
-<p>The core three are the <b>CIA triad</b>:</p>
+<p>The core three are the <b>CIA triad</b> <small>(Confidentiality, Integrity, Availability)</small>:</p>
 <ul>
 <li><b>Confidentiality</b>: only authorised people can read the information.</li>
 <li><b>Integrity</b>: the information stays accurate, and any change is detectable.</li>
@@ -32,7 +32,7 @@ RS.chapter("network-attacks", "foundations", {
 <div class="scroll"><table class="stack"><thead><tr><th>Goal</th><th>Methods</th><th>Threats</th></tr></thead><tbody>
 <tr><td><b>Confidentiality</b></td><td>Encryption, access control, authentication</td><td>Eavesdropping, phishing, insider leaks</td></tr>
 <tr><td><b>Integrity</b></td><td>Checksums, hashing, digital signatures, access control</td><td>Malware, unauthorised changes, transmission errors</td></tr>
-<tr><td><b>Availability</b></td><td>Redundancy, backups, fault tolerance, disaster recovery</td><td>DoS, ransomware, hardware failure, disasters</td></tr>
+<tr><td><b>Availability</b></td><td>Redundancy, backups, fault tolerance, disaster recovery</td><td>DoS <small>(Denial of Service: an attack that makes a service slow or unreachable)</small>, ransomware, hardware failure, disasters</td></tr>
 </tbody></table></div>
 <p>Keep <b>hashing</b> and <b>encryption</b> apart. Encryption hides content, for confidentiality. Hashing makes a fingerprint that changes if the data changes, for integrity; it hides nothing. A <b>digital signature</b> does both jobs at once: it proves who wrote a message (authentication) and that it was not changed (integrity).</p>`
     },
@@ -54,10 +54,10 @@ RS.chapter("network-attacks", "foundations", {
       html: `
 <p>Authentication proves who you are. <b>Access control</b> then decides what you may do, so that even a real user cannot exceed their rights. Four models decide differently, and the exam asks you to pick the right one for a rule.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Who decides</th><th>Fits a rule like</th></tr></thead><tbody>
-<tr><td><b>DAC</b> (discretionary)</td><td>The owner of the resource</td><td>“I share my file with whom I choose, and can pass that on”</td></tr>
-<tr><td><b>MAC</b> (mandatory)</td><td>A central policy, with labels; users cannot change it</td><td>“An embargo nobody, not even the owner, may lift”</td></tr>
-<tr><td><b>RBAC</b> (role-based)</td><td>Permissions attach to a role</td><td>“The Payroll Clerk role may read salaries”</td></tr>
-<tr><td><b>ABAC</b> (attribute-based)</td><td>Attributes of user, resource, action and context</td><td>“Only the supervisor <i>recorded on this draft</i> may read it”</td></tr>
+<tr><td><b>DAC</b> (discretionary<small>: Discretionary Access Control</small>)</td><td>The owner of the resource</td><td>“I share my file with whom I choose, and can pass that on”</td></tr>
+<tr><td><b>MAC</b> (mandatory<small>: Mandatory Access Control</small>)</td><td>A central policy, with labels; users cannot change it</td><td>“An embargo nobody, not even the owner, may lift”</td></tr>
+<tr><td><b>RBAC</b> (role-based<small>: Role-Based Access Control</small>)</td><td>Permissions attach to a role</td><td>“The Payroll Clerk role may read salaries”</td></tr>
+<tr><td><b>ABAC</b> (attribute-based<small>: Attribute-Based Access Control</small>)</td><td>Attributes of user, resource, action and context</td><td>“Only the supervisor <i>recorded on this draft</i> may read it”</td></tr>
 </tbody></table></div>
 <p>The trap: a rule about a <b>relationship</b> between a person and one specific file needs ABAC. RBAC gives a permission over a whole class of files, so it can say “supervisors may read drafts”, but not “<i>this</i> supervisor may read <i>this</i> draft”.</p>
 <h4>Combining models: “no” wins</h4>
@@ -72,7 +72,7 @@ RS.chapter("network-attacks", "foundations", {
 <li><b>Accountability</b>: the system can tie each action to one identified person. Methods: audit logs (user, time, operation), monitoring, and a <b>unique identity</b> per person.</li>
 <li><b>Non-repudiation</b>: the person cannot later deny it, because there is proof out of their reach. Methods: digital signatures, <b>secure (tamper-proof) logging</b>, cryptographic timestamps.</li>
 </ul>
-<p>Accountability is also a duty: rules such as <b>GDPR</b> and <b>ISO 27001</b> ask for it, and an investigation after an incident needs it. Three things weaken it: shared accounts, logs that someone can change or delete, and too little monitoring.</p>
+<p>Accountability is also a duty: rules such as <b>GDPR</b> <small>(General Data Protection Regulation: the European law that protects personal data)</small> and <b>ISO 27001</b> <small>(the international standard for the security of information)</small> ask for it, and an investigation after an incident needs it. Three things weaken it: shared accounts, logs that someone can change or delete, and too little monitoring.</p>
 <p><b>Why a shared account breaks both.</b> Four administrators share one <code>root</code> account; a table is deleted; the log says the actor was <code>root</code>. Authentication failed first: the system never established which person was present. Accountability failed: one recorded actor, four possible people. And if the log sits on storage those same people control, its integrity fails, so non-repudiation fails too, there is no identity to tie the action to, and no evidence out of reach of the person it would accuse.</p>
 <p><b>More detail does not help.</b> The missing fact, which of the four acted, was never captured at login, and extra records written to the same place the attacker controls prove nothing new. The fix is structural: a personal account per person, privilege through a command that records who used it (such as <code>sudo</code>), and logs sent to a separate collector the administrators cannot change.</p>`
     },
@@ -95,8 +95,8 @@ RS.chapter("network-attacks", "foundations", {
       html: `
 <p>A full attack moves through up to seven phases. Not every attack uses them all, but knowing the order lets you place any step and plan where to watch. The second video follows them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>What happens</th></tr></thead><tbody>
-<tr><td>1. <b>Reconnaissance</b></td><td>Gather information. Passive (WHOIS, GitHub, crt.sh, Shodan) or active (DNS queries)</td></tr>
-<tr><td>2. <b>Scanning / enumeration</b></td><td>Probe hosts and services for versions, users, directories, open APIs</td></tr>
+<tr><td>1. <b>Reconnaissance</b></td><td>Gather information. Passive (WHOIS, GitHub, crt.sh, Shodan) or active (DNS queries). <small><b>WHOIS</b> is a public register: who owns a domain name or an IP address? <b>DNS</b>, the Domain Name System, translates names into IP addresses.</small></td></tr>
+<tr><td>2. <b>Scanning / enumeration</b></td><td>Probe hosts and services for versions, users, directories, open APIs <small>(Application Programming Interface: the functions that one program offers to another program)</small></td></tr>
 <tr><td>3. <b>Gaining access</b></td><td>Use a weakness to get a first foothold: a shell, a session, a key</td></tr>
 <tr><td>4. <b>Maintaining access</b></td><td>Persistence: a way back in after reboot or a password change</td></tr>
 <tr><td>5. <b>Privilege escalation / lateral movement</b></td><td>Become admin, and reach other hosts toward the valuable ones</td></tr>
@@ -163,7 +163,7 @@ RS.chapter("network-attacks", "foundations", {
 <li><b>Reconnaissance, scanning</b> are phases 1 and 2.</li>
 <li><b>Sniffing</b> is interception; <b>spoofing</b> is fabrication; a man in the middle that alters traffic is modification.</li>
 <li><b>Denial of service</b> is interruption, an attack on availability.</li>
-<li><b>Wi-Fi</b> and <b>IoT/OT</b> show the same goals on radio and on industrial systems, where the <b>order of the goals changes</b>: a factory puts availability and integrity before confidentiality.</li>
+<li><b>Wi-Fi</b> and <b>IoT/OT</b> <small>(Internet of Things: objects connected to the network. Operational Technology: the computers that control the machines of a factory)</small> show the same goals on radio and on industrial systems, where the <b>order of the goals changes</b>: a factory puts availability and integrity before confidentiality.</li>
 </ul>
 <p>When a later question feels new, name the goal and the category first. The specific attack is usually a familiar idea in a new place.</p>`
     },

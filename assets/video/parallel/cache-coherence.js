@@ -4,6 +4,9 @@ RS.video("parallel/cache-coherence", [
   "n": 1,
   "title": "Cache hit, cache miss",
   "length": 88,
+  "words": [
+   "LRU"
+  ],
   "steps": [
    {
     "t": 8.18,
@@ -41,6 +44,12 @@ RS.video("parallel/cache-coherence", [
   "n": 2,
   "title": "Keeping the copies equal",
   "length": 90,
+  "words": [
+   "MESI",
+   "MSI",
+   "MOESI",
+   "MESIF"
+  ],
   "steps": [
    {
     "t": 8.44,

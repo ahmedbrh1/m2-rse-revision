@@ -4,6 +4,11 @@ RS.video("network-attacks/reconnaissance", [
   "n": 1,
   "title": "Passive, then active reconnaissance",
   "length": 91,
+  "words": [
+   "WHOIS",
+   "VPN",
+   "PHP"
+  ],
   "steps": [
    {
     "t": 8.8,
@@ -46,6 +51,13 @@ RS.video("network-attacks/reconnaissance", [
   "n": 2,
   "title": "Reading DNS, record by record",
   "length": 88,
+  "words": [
+   "DNS",
+   "MX",
+   "NS",
+   "SPF",
+   "AXFR"
+  ],
   "steps": [
    {
     "t": 8.52,

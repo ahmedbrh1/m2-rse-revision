@@ -22,15 +22,15 @@ RS.chapter("parallel", "evolution", {
       source: "Course, Chapter 1, pp. 5–9",
       html: `
 <p>Computer architecture evolved through <b>five generations</b>, each marked by a hardware innovation. The first video walks through all five.</p>
-<p><b>First generation (1940–1955): vacuum tubes (tubes à vide).</b> Built from vacuum tubes, resistors and punched cards (cartes perforées), programmed in machine language. The machines were enormous, power-hungry, hot, slow, costly and failure-prone. Examples: <b>ENIAC (1946)</b>, UNIVAC I (1951).</p>
-<p><b>Second generation (1955–1965): transistors.</b> The transistor replaced the vacuum tube, making computers smaller, faster and far more reliable, with access times around the microsecond. The first high-level languages appeared (<b>COBOL, FORTRAN</b>) and machines were sold commercially (IBM). Example: <b>IBM 1401</b>.</p>`
+<p><b>First generation (1940–1955): vacuum tubes (tubes à vide).</b> Built from vacuum tubes, resistors and punched cards (cartes perforées), programmed in machine language. The machines were enormous, power-hungry, hot, slow, costly and failure-prone. Examples: <b>ENIAC (1946)</b>, UNIVAC I (1951). <small><b>ENIAC</b> is Electronic Numerical Integrator and Computer, <b>UNIVAC</b> is Universal Automatic Computer.</small></p>
+<p><b>Second generation (1955–1965): transistors.</b> The transistor replaced the vacuum tube, making computers smaller, faster and far more reliable, with access times around the microsecond. The first high-level languages appeared (<b>COBOL, FORTRAN</b><small>: Common Business-Oriented Language and Formula Translation</small>) and machines were sold commercially (IBM<small>, International Business Machines</small>). Example: <b>IBM 1401</b>.</p>`
     },
     {
       title: "Generations 3 and 4: integrated circuits, then the microprocessor",
       source: "Course, Chapter 1, pp. 10–11",
       html: `
 <p><b>Third generation (1965–1975): integrated circuits (circuits intégrés, CI).</b> Designing on silicon let many transistors sit on one chip, a technological leap: more miniaturisation and speed. The first multitasking operating systems appeared, and computers reached businesses. Example: <b>IBM System/360</b>.</p>
-<p><b>Fourth generation (1975–1990): the microprocessor.</b> Integration density rose again (VLSI) and all the essential components of a computer were put on a <b>single chip</b>, the microprocessor (<b>Intel 4004, 1971</b>). This is the birth of the <b>personal computer (PC)</b>, which brought computing to the public; software began to matter more than hardware, and local networks appeared. Examples: Apple II, <b>IBM PC (model 5150)</b>.</p>`
+<p><b>Fourth generation (1975–1990): the microprocessor.</b> Integration density rose again (VLSI<small>, Very Large Scale Integration: a very large number of transistors on one chip</small>) and all the essential components of a computer were put on a <b>single chip</b>, the microprocessor (<b>Intel 4004, 1971</b>). This is the birth of the <b>personal computer (PC)</b>, which brought computing to the public; software began to matter more than hardware, and local networks appeared. Examples: Apple II, <b>IBM PC (model 5150)</b>.</p>`
     },
     {
       title: "Generation 5: parallelism and beyond",

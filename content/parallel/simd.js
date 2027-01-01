@@ -11,11 +11,11 @@ RS.chapter("parallel", "simd", {
 <p><b>SIMD (Single Instruction, Multiple Data)</b> is a class of architecture that lets a single CPU instruction process several data at once. Instead of running the same operation once per element, SIMD performs it on a whole <b>vector (array) of data in one step</b>.</p>
 <p>Its hardware has three parts:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Role</th></tr></thead><tbody>
-<tr><td><b>Control unit</b> (UC)</td><td>The "brain": it decodes <b>one</b> instruction and sends it <b>simultaneously to all</b> the processing units, so they all do the same operation at the same time</td></tr>
-<tr><td><b>Processing units</b> (UT, with ALU)</td><td>The compute "cores": each runs that same operation on a <b>different</b> data element</td></tr>
+<tr><td><b>Control unit</b> (UC<small>, unité de contrôle</small>)</td><td>The "brain": it decodes <b>one</b> instruction and sends it <b>simultaneously to all</b> the processing units, so they all do the same operation at the same time</td></tr>
+<tr><td><b>Processing units</b> (UT<small>, unité de traitement</small>, with ALU<small>, Arithmetic Logic Unit: the part that calculates</small>)</td><td>The compute "cores": each runs that same operation on a <b>different</b> data element</td></tr>
 <tr><td><b>Local memory / vector registers</b></td><td>Each unit keeps the data it works on in local registers</td></tr>
 </tbody></table></div>
-<p>Note: SIMD has <b>one</b> control unit (unlike MISD/MIMD, where each processor has its own).</p>`
+<p>Note: SIMD has <b>one</b> control unit (unlike MISD/MIMD, where each processor has its own). <small><b>MISD</b> is Multiple Instruction, Single Data; <b>MIMD</b> is Multiple Instruction, Multiple Data.</small></p>`
     },
     {
       title: "How SIMD works",
@@ -53,7 +53,7 @@ RS.chapter("parallel", "simd", {
       source: "Course, Chapter 4, pp. 7–8",
       html: `
 <p><b>Multithreading</b> runs several <b>threads</b> (tasks) in parallel inside a <b>single process</b>. The simplest parallel programming has several threads working on data in a <b>shared memory</b>, which makes it the natural model for shared-memory architectures.</p>
-<p>A <b>thread</b> is a short sequence of instructions a processor can execute as one unit. Tools: <b>POSIX</b> thread libraries, and languages with threads built in, like <b>C</b> and <b>Java</b>. The key difficulty is <b>synchronising memory access</b> between concurrent tasks; to go faster you keep enough concurrent threads ready to keep every processor busy.</p>
+<p>A <b>thread</b> is a short sequence of instructions a processor can execute as one unit. Tools: <b>POSIX</b> <small>(Portable Operating System Interface: the common standard of Unix systems)</small> thread libraries, and languages with threads built in, like <b>C</b> and <b>Java</b>. The key difficulty is <b>synchronising memory access</b> between concurrent tasks; to go faster you keep enough concurrent threads ready to keep every processor busy.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody>
 <tr><td>Better performance on multicore; less waiting (e.g. during a slow download); optimal CPU use</td><td>Harder to program (synchronisation); risk of <b>conflicts</b> if threads touch the same data unprotected; risk of <b>deadlock</b> (mutual blocking)</td></tr>
 </tbody></table></div>
@@ -71,7 +71,7 @@ RS.chapter("parallel", "simd", {
 <tr><td>Loop-optimised</td><td>Ideal for repetitive calculation on big data sets</td></tr>
 </tbody></table></div>
 <p><b>Good for:</b> image processing, scientific simulation, signal processing, machine learning; cuts loop time. <b>Weak:</b> non-vectorisable (irregular) tasks, costly/complex hardware, and <b>less flexible than MIMD</b> (which does task parallelism). Examples: <b>Cray-1</b> (an early vector supercomputer), NEC SX, Fujitsu VP, IBM Blue Gene, Hitachi SR.</p>
-<p>In short, SIMD suits very <b>regular</b> processing such as matrix computation and array-heavy scientific or signal code. It was common among the first parallel machines but is <b>less used on its own today</b> (though its idea lives on in CPU vector units and GPUs).</p>`
+<p>In short, SIMD suits very <b>regular</b> processing such as matrix computation and array-heavy scientific or signal code. It was common among the first parallel machines but is <b>less used on its own today</b> (though its idea lives on in CPU vector units and GPUs<small>, the processors of graphics cards</small>).</p>`
     },
     {
       title: "Synchronisation: what can go wrong",

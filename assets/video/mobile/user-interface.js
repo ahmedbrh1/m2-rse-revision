@@ -4,6 +4,9 @@ RS.video("mobile/user-interface", [
   "n": 1,
   "title": "From layout XML to live views",
   "length": 59,
+  "words": [
+   "XML"
+  ],
   "steps": [
    {
     "t": 8.12,

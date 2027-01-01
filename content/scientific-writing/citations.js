@@ -21,9 +21,9 @@ RS.chapter("scientific-writing", "citations", {
       source: "Lesson 10, section 1; Lesson 3, section 2.9. The order of the reference is explained as Extra",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Style</th><th>In the text</th><th>Easy to recognise</th></tr></thead><tbody>
-<tr><td><b>APA</b></td><td>(Smith, 2023)</td><td>author and <b>year</b></td></tr>
-<tr><td><b>IEEE</b></td><td>[1]</td><td>a <b>number</b> in square brackets; frequent in computer science</td></tr>
-<tr><td><b>MLA</b></td><td>(Smith 15)</td><td>author and <b>page</b>, without a comma</td></tr>
+<tr><td><b>APA</b> <small>(American Psychological Association)</small></td><td>(Smith, 2023)</td><td>author and <b>year</b></td></tr>
+<tr><td><b>IEEE</b> <small>(Institute of Electrical and Electronics Engineers)</small></td><td>[1]</td><td>a <b>number</b> in square brackets; frequent in computer science</td></tr>
+<tr><td><b>MLA</b> <small>(Modern Language Association)</small></td><td>(Smith 15)</td><td>author and <b>page</b>, without a comma</td></tr>
 </tbody></table></div>
 <p>With several sources in APA: <i>Several studies have investigated this issue (Smith, 2021; Brown, 2022).</i></p>
 <div class="extra"><p><b>Extra: how to read the APA reference.</b> Author, initial. (Year). Title of the article. <i>Name of the journal, volume</i>(issue), first page–last page. In the example: volume 15, issue 2, pages 20 to 35.</p></div>`

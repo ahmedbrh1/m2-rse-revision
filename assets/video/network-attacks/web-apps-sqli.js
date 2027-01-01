@@ -4,6 +4,9 @@ RS.video("network-attacks/web-apps-sqli", [
   "n": 1,
   "title": "SQL injection: the login bypass",
   "length": 73,
+  "words": [
+   "SQL"
+  ],
   "steps": [
    {
     "t": 8.76,
@@ -41,6 +44,9 @@ RS.video("network-attacks/web-apps-sqli", [
   "n": 2,
   "title": "Blind SQL injection: a secret from yes and no",
   "length": 81,
+  "words": [
+   "SQL"
+  ],
   "steps": [
    {
     "t": 8.48,

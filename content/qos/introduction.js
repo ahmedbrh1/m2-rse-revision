@@ -1,5 +1,5 @@
 RS.chapter("qos", "introduction", {
-  lead: "Why a network that treats every packet the same cannot carry voice, video and backups together, and the DiffServ architecture that fixes it by sorting traffic into classes.",
+  lead: "Why a network that treats every packet the same cannot carry voice, video and backups together, and the DiffServ architecture (Differentiated Services) that fixes it by sorting traffic into classes.",
 
   youtube: "",
 
@@ -8,7 +8,7 @@ RS.chapter("qos", "introduction", {
       title: "Best-Effort and why it fails",
       source: "Chapter 1, slides 4 to 7 and 23 to 25",
       html: `
-<p>A traditional IP network is <b>best-effort</b>: it makes no promise about delivery. There is <b>no resource reservation</b>, <b>no traffic differentiation</b> and <b>no performance guarantee</b>. Every packet, voice, video, ERP, email, backup, shares <b>one FIFO queue</b> (first in, first out) and competes equally.</p>
+<p>A traditional IP network is <b>best-effort</b>: it makes no promise about delivery. There is <b>no resource reservation</b>, <b>no traffic differentiation</b> and <b>no performance guarantee</b>. Every packet, voice, video, ERP <small>(Enterprise Resource Planning: the program that runs a company, with its orders, stock and pay)</small>, email, backup, shares <b>one FIFO queue</b> (first in, first out) and competes equally.</p>
 <p>Think of one shared road with no priority lane: when it is busy, everyone waits, including the ambulance. The problem appears under <b>congestion</b>:</p>
 <ul>
 <li>Offered load exceeds the link capacity.</li>
@@ -27,7 +27,7 @@ RS.chapter("qos", "introduction", {
 <tr><td><b>Latency (delay)</b></td><td>End-to-end travel time, in milliseconds. Accumulates at every hop.</td></tr>
 <tr><td><b>Jitter</b></td><td>The <b>variation</b> of the delay between packets. Destroys playout timing for voice and video.</td></tr>
 <tr><td><b>Packet loss</b></td><td>Packets discarded when queues overflow.</td></tr>
-<tr><td><b>Availability</b></td><td>The share of time the service is usable, end to end. The headline figure in an SLA.</td></tr>
+<tr><td><b>Availability</b></td><td>The share of time the service is usable, end to end. The headline figure in an SLA <small>(Service Level Agreement: the contract that says which quality the operator must deliver)</small>.</td></tr>
 </tbody></table></div>
 <p><b>Delay has four components</b>: <b>processing</b> (header lookup), <b>queuing</b> (waiting in a buffer), <b>serialization</b> (putting bits onto the medium) and <b>propagation</b> (signal travel time). The total is their sum. Only queuing delay is affected by QoS; the others are mostly fixed.</p>
 <p><b>Availability</b> is often quoted in "nines": 99% allows ~3.65 days of downtime a year, 99.9% ~8.8 hours, 99.99% ~53 minutes, 99.999% ~5 minutes. Each extra nine costs far more to engineer.</p>`
@@ -44,7 +44,7 @@ RS.chapter("qos", "introduction", {
 <tr><td><b>Email</b> (elastic)</td><td>Tolerates delay with no user impact.</td></tr>
 <tr><td><b>Backup</b> (bulk)</td><td>Throughput only; delay is irrelevant.</td></tr>
 </tbody></table></div>
-<p><b>TCP vs UDP under loss</b>: TCP detects a lost segment and <b>retransmits</b> it, but each retransmission adds a full round trip of delay. UDP has <b>no recovery</b> at all. Voice uses UDP, and a voice packet that arrives late is already useless, so for voice, retransmission would not help anyway. The right treatment depends entirely on the application.</p>`
+<p><b>TCP vs UDP under loss</b>: TCP <small>(Transmission Control Protocol)</small> detects a lost segment and <b>retransmits</b> it, but each retransmission adds a full round trip of delay. UDP <small>(User Datagram Protocol)</small> has <b>no recovery</b> at all. Voice uses UDP, and a voice packet that arrives late is already useless, so for voice, retransmission would not help anyway. The right treatment depends entirely on the application.</p>`
     },
     {
       title: "Three QoS models",
@@ -53,8 +53,8 @@ RS.chapter("qos", "introduction", {
 <p>Three architectures emerged, differing in how finely they classify traffic and how well they scale.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Idea</th><th>Trade-off</th></tr></thead><tbody>
 <tr><td><b>Best-Effort</b></td><td>No control at all</td><td>Simple, scales to the Internet; no guarantee</td></tr>
-<tr><td><b>IntServ</b></td><td>Reserve resources <b>per individual flow</b></td><td>Strong per-flow guarantees; scales very poorly</td></tr>
-<tr><td><b>DiffServ</b></td><td>Treat traffic as a <b>few aggregated classes</b></td><td>Scalable class-based differentiation; soft (relative) QoS</td></tr>
+<tr><td><b>IntServ</b> <small>(Integrated Services)</small></td><td>Reserve resources <b>per individual flow</b></td><td>Strong per-flow guarantees; scales very poorly</td></tr>
+<tr><td><b>DiffServ</b> <small>(Differentiated Services)</small></td><td>Treat traffic as a <b>few aggregated classes</b></td><td>Scalable class-based differentiation; soft (relative) QoS</td></tr>
 </tbody></table></div>
 <p>Only <b>IntServ</b> performs a real resource reservation. <b>DiffServ</b> is the practical balance of control and scale, and is the industry standard, the focus of this whole module.</p>`
     },
@@ -66,7 +66,7 @@ RS.chapter("qos", "introduction", {
 <ol>
 <li>The sender emits a <b>PATH</b> message downstream.</li>
 <li>The receiver works out the resources it needs.</li>
-<li>The receiver returns a <b>RESV</b> message upstream to reserve.</li>
+<li>The receiver returns a <b>RESV</b> <small>(reservation)</small> message upstream to reserve.</li>
 <li>Each router admits or rejects the reservation.</li>
 <li>Routers keep <b>soft state</b>, so reservations must be <b>refreshed</b> periodically or they expire.</li>
 </ol>
@@ -77,15 +77,15 @@ RS.chapter("qos", "introduction", {
       title: "DiffServ: intelligence at the edge, speed in the core",
       source: "Chapter 1, slides 35 to 51",
       html: `
-<p><b>DiffServ (Differentiated Services)</b> groups traffic into a small number of <b>classes</b>. Each packet carries a <b>DSCP</b> label in its header; core routers act only on that label and keep <b>no per-flow state</b>. There is no end-to-end reservation. Like a train where the <b>ticket class</b> decides your treatment: no seat is reserved, but you get the service you paid for.</p>
+<p><b>DiffServ (Differentiated Services)</b> groups traffic into a small number of <b>classes</b>. Each packet carries a <b>DSCP</b> label in its header <small>(Differentiated Services Code Point: a number from 0 to 63 that says the class of the packet)</small>; core routers act only on that label and keep <b>no per-flow state</b>. There is no end-to-end reservation. Like a train where the <b>ticket class</b> decides your treatment: no seat is reserved, but you get the service you paid for.</p>
 <p>A <b>DiffServ domain</b> is an administrative boundary where DSCP values mean the same thing throughout. It has two kinds of node:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Node</th><th>Job</th></tr></thead><tbody>
-<tr><td><b>DS edge nodes</b></td><td>Entry/exit. <b>Classify</b> each packet, <b>mark</b> its class, and <b>condition</b> it (police/shape) to the agreed profile. Here individual apps are still visible.</td></tr>
+<tr><td><b>DS edge nodes</b> <small>(DS: Differentiated Services)</small></td><td>Entry/exit. <b>Classify</b> each packet, <b>mark</b> its class, and <b>condition</b> it (police/shape) to the agreed profile. Here individual apps are still visible.</td></tr>
 <tr><td><b>DS core nodes</b></td><td>Forward at high speed. They <b>trust</b> the DSCP marking, never re-classify, and <b>schedule</b> between queues during congestion. No per-flow state, so the core scales.</td></tr>
 </tbody></table></div>
 <p>Classify <b>once, at the edge</b>; trust in the core. A <b>Per-Hop Behaviour (PHB)</b> is the forwarding treatment a class gets, applied independently at each hop with no signalling. It defines <b>relative</b> behaviour, not an absolute bandwidth guarantee. The first video contrasts best-effort with this; the second follows a packet through a domain.</p>
 <h4>The QoS processing pipeline</h4>
-<p><b>Identify</b> (classify) → <b>Label</b> (mark DSCP) → <b>Condition</b> (policing and shaping) → <b>Manage</b> (queue management, WRED) → <b>Forward</b> (scheduling). Chapters 2 to 6 of this module are exactly these stages.</p>`
+<p><b>Identify</b> (classify) → <b>Label</b> (mark DSCP) → <b>Condition</b> (policing and shaping) → <b>Manage</b> (queue management, WRED<small>: Weighted Random Early Detection, which drops a few packets before the queue is full, the least important first</small>) → <b>Forward</b> (scheduling). Chapters 2 to 6 of this module are exactly these stages.</p>`
     },
     {
       title: "The per-hop behaviours: EF, AF, BE, CS",

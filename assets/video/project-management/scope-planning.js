@@ -4,6 +4,11 @@ RS.video("project-management/scope-planning", [
   "n": 1,
   "title": "Cut the house into pieces",
   "length": 75,
+  "words": [
+   "WBS",
+   "OTP",
+   "SDP"
+  ],
   "steps": [
    {
     "t": 9.13,
@@ -78,6 +83,9 @@ RS.video("project-management/scope-planning", [
   "n": 3,
   "title": "PERT: go forward, then come back",
   "length": 95,
+  "words": [
+   "PERT"
+  ],
   "steps": [
    {
     "t": 7.69,

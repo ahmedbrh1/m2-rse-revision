@@ -4,6 +4,10 @@ RS.video("parallel/simd", [
   "n": 1,
   "title": "SIMD: one instruction, four additions",
   "length": 56,
+  "words": [
+   "SIMD",
+   "UC"
+  ],
   "steps": [
    {
     "t": 7.27,

@@ -4,6 +4,10 @@ RS.video("qos/introduction", [
   "n": 1,
   "title": "Best effort or DiffServ",
   "length": 71,
+  "words": [
+   "DiffServ",
+   "EF"
+  ],
   "steps": [
    {
     "t": 8.35,
@@ -41,6 +45,12 @@ RS.video("qos/introduction", [
   "n": 2,
   "title": "A packet through a DiffServ domain",
   "length": 65,
+  "words": [
+   "DiffServ",
+   "DSCP",
+   "EF",
+   "IntServ"
+  ],
   "steps": [
    {
     "t": 8.4,

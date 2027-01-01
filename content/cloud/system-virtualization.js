@@ -25,14 +25,14 @@ RS.chapter("cloud", "system-virtualization", {
 <tr><td><b>Type 1 (bare-metal)</b></td><td>Directly on the hardware</td></tr>
 <tr><td><b>Type 2 (hosted)</b></td><td>On top of a host operating system</td></tr>
 </tbody></table></div>
-<p>The market given by the course (slides of 2018): <b>VMware vSphere 60%</b>, <b>Microsoft Hyper-V 20%</b>, <b>Citrix Xen Server 4%</b>, then Oracle VirtualBox, QEMU/KVM and others.</p>
+<p>The market given by the course (slides of 2018): <b>VMware vSphere 60%</b>, <b>Microsoft Hyper-V 20%</b>, <b>Citrix Xen Server 4%</b>, then Oracle VirtualBox, QEMU/KVM <small>(Quick Emulator and Kernel-based Virtual Machine, on Linux)</small> and others.</p>
 <div class="extra"><p><b>Extra: which product is which type?</b> The course does not sort them. Usually vSphere/ESXi, Hyper-V, Xen and KVM are called Type 1, the choice of data centres, and VirtualBox is called Type 2, what you run on a laptop.</p></div>`
     },
     {
       title: "Why virtualize",
       source: "Course, slides 36 to 38",
       html: `
-<p>In the 1990s–2000s, servers got cheap, and software vendors recommended <b>one application per OS</b>: one machine for DNS, one for mail, one for NFS… The result was <b>server sprawl</b>:</p>
+<p>In the 1990s–2000s, servers got cheap, and software vendors recommended <b>one application per OS</b>: one machine for DNS <small>(Domain Name System)</small>, one for mail, one for NFS <small>(Network File System: shared files)</small>… The result was <b>server sprawl</b>:</p>
 <ul>
 <li>Many servers, <b>80% of them under 10% utilisation</b>.</li>
 <li>Operating and maintenance costs rising with the number of servers.</li>
@@ -48,7 +48,7 @@ RS.chapter("cloud", "system-virtualization", {
 <ul>
 <li><b>Cost reduction</b>: typically 20–40%, plus saved space.</li>
 <li><b>Migration</b> of a VM from one physical host to another, useful on a failure (<b>availability</b>) and, above all, for <b>maintenance</b> of the physical servers. The second video shows live migration.</li>
-<li><b>Near-instant provisioning</b> of a new machine: pick CPU, memory, disk, network and OS, point to the ISO, start. Better still, start from a <b>template</b>, a near-finished machine, in a minute.</li>
+<li><b>Near-instant provisioning</b> of a new machine: pick CPU, memory, disk, network and OS, point to the ISO <small>(the file with the copy of the installation disc)</small>, start. Better still, start from a <b>template</b>, a near-finished machine, in a minute.</li>
 <li><b>Snapshots</b>: photograph a machine, try a risky change or update, and if it fails, <b>go back in time</b> to the snapshot. (A snapshot is not a backup.)</li>
 </ul>`
     },
@@ -59,10 +59,10 @@ RS.chapter("cloud", "system-virtualization", {
 <p>Beyond servers, many things are virtualized:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>What it virtualizes</th></tr></thead><tbody>
 <tr><td><b>Server / hardware</b></td><td>Many isolated VMs on one host, via a Type 1 or Type 2 hypervisor</td></tr>
-<tr><td><b>OS-level (containers)</b></td><td>Containers share the host kernel (Docker, LXC): lighter than VMs, different isolation</td></tr>
+<tr><td><b>OS-level (containers)</b></td><td>Containers share the host kernel (Docker, LXC<small>, Linux Containers</small>): lighter than VMs, different isolation</td></tr>
 <tr><td><b>Storage</b></td><td>Physical storage combined into logical volumes and pools</td></tr>
-<tr><td><b>Network</b></td><td>Logical networks independent of the cabling (VLAN, VXLAN, SDN, virtual switches)</td></tr>
-<tr><td><b>Desktop (VDI)</b></td><td>Desktops hosted centrally, accessed remotely</td></tr>
+<tr><td><b>Network</b></td><td>Logical networks independent of the cabling (VLAN, VXLAN, SDN, virtual switches). <small><b>VLAN</b> is Virtual Local Area Network, a separate network in the same switches; VXLAN extends it over several data centres; <b>SDN</b> is Software-Defined Networking.</small></td></tr>
+<tr><td><b>Desktop (VDI)</b> <small>(Virtual Desktop Infrastructure)</small></td><td>Desktops hosted centrally, accessed remotely</td></tr>
 <tr><td><b>Application</b></td><td>An app runs in an isolated environment without a full local install</td></tr>
 </tbody></table></div>
 <h4>LVM, asked in the exam</h4>
@@ -81,11 +81,11 @@ RS.chapter("cloud", "system-virtualization", {
 <tr><td><b>Misconfiguration / propagation</b></td><td>Exposed management interfaces; a compromised hypervisor affects every VM</td></tr>
 <tr><td><b>Unprotected snapshots/images</b></td><td>Data leakage, retained vulnerabilities, no reliable backup</td></tr>
 </tbody></table></div>
-<p>Controls: redundant hosts and storage, monitoring, tested and isolated backups, access control and MFA, hypervisor hardening, patching, and a disaster-recovery / business-continuity plan.</p>
-<div class="extra"><p><b>Note.</b> <b>ISO/IEC 27001</b> is an information-security management (ISMS) standard, <b>not</b> a virtualization technology and <b>not</b> an automatic guarantee of availability. It requires you to identify risks and apply suitable controls.</p></div>
-<p>VMs are managed by suites like <b>OpenStack</b> (Nova = compute/hypervisors, Cinder = volumes, Neutron = networks, talking over a REST API), by VMware vSphere or Citrix Xen for a few servers, or described in one file with <b>Vagrant</b>.</p>
+<p>Controls: redundant hosts and storage, monitoring, tested and isolated backups, access control and MFA <small>(Multi-Factor Authentication: two different proofs, for example a password and a code on the phone)</small>, hypervisor hardening, patching, and a disaster-recovery / business-continuity plan.</p>
+<div class="extra"><p><b>Note.</b> <b>ISO/IEC 27001</b> is an information-security management (ISMS<small>, Information Security Management System</small>) standard, <b>not</b> a virtualization technology and <b>not</b> an automatic guarantee of availability. It requires you to identify risks and apply suitable controls.</p></div>
+<p>VMs are managed by suites like <b>OpenStack</b> (Nova = compute/hypervisors, Cinder = volumes, Neutron = networks, talking over a REST API<small>: functions that are called through HTTP</small>), by VMware vSphere or Citrix Xen for a few servers, or described in one file with <b>Vagrant</b>.</p>
 <p>Vagrant works with ready images, called <b>boxes</b>, and can configure the VMs with <b>Puppet</b>, <b>Chef</b> or <b>Ansible</b> (slide 48).</p>
-<p><b>Also named in the course (slide 52).</b> <b>SDN</b> (Software Defined Network): one central controller commands the network devices. <b>NFV</b> (virtualization of network functions): the NAT, the load balancer or the firewall run in VMs. In mobile networks, the same idea gives the <b>CloudRAN</b> (RAN = Radio Access Network).</p>`
+<p><b>Also named in the course (slide 52).</b> <b>SDN</b> (Software Defined Network): one central controller commands the network devices. <b>NFV</b> (virtualization of network functions): the NAT <small>(Network Address Translation: many private addresses go out through one public address)</small>, the load balancer or the firewall run in VMs. In mobile networks, the same idea gives the <b>CloudRAN</b> (RAN = Radio Access Network).</p>`
     }
   ],
 

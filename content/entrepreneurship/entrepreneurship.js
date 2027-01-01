@@ -95,7 +95,7 @@ RS.chapter("entrepreneurship", "entrepreneurship", {
       title: "Tool 2: SMART objectives",
       source: "Slides 33 to 39",
       html: `
-<p><b>SMART</b> makes an objective precise and clear, in line with your vision and your long-term strategy. The course starts with a weak objective, "<b>be the leader of fashion</b>", and repairs it letter by letter:</p>
+<p><b>SMART</b> <small>(Specific, Measurable, Actionable or Attainable, Realistic, Time-bound)</small> makes an objective precise and clear, in line with your vision and your long-term strategy. The course starts with a weak objective, "<b>be the leader of fashion</b>", and repairs it letter by letter:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Letter</th><th>What is wrong</th><th>The objective becomes</th></tr></thead><tbody>
 <tr><td><b>S</b>pecific (spécifique)</td><td>Fashion is a sector, not a market.</td><td>Be the leader of <b>children's clothes</b>.</td></tr>
 <tr><td><b>M</b>easurable (mesurable)</td><td>"Leader" cannot be measured.</td><td>Win <b>at least 50%</b> of the market of children's clothes.</td></tr>

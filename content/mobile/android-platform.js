@@ -19,7 +19,7 @@ RS.chapter("mobile", "android-platform", {
 <div class="scroll"><table class="stack"><thead><tr><th>Layer</th><th>What it does</th></tr></thead><tbody>
 <tr><td><b>1. Linux kernel</b></td><td>The bridge to the hardware: manages processes, memory, user rights, security, and access to devices (camera, audio, Bluetooth) through drivers</td></tr>
 <tr><td><b>2. Native libraries</b></td><td>C/C++ libraries giving direct access to system resources (see below)</td></tr>
-<tr><td><b>3. Android Runtime</b></td><td>Runs each app's code; <b>ART</b>, which replaced Dalvik</td></tr>
+<tr><td><b>3. Android Runtime</b></td><td>Runs each app's code; <b>ART</b> <small>(Android Runtime)</small>, which replaced Dalvik</td></tr>
 <tr><td><b>4. Application Framework</b></td><td>The high-level APIs you code against: activities, services, content providers, notifications, the view system</td></tr>
 <tr><td><b>5. Applications</b></td><td>The apps themselves, the top layer, built on the framework and libraries</td></tr>
 </tbody></table></div>
@@ -28,7 +28,7 @@ RS.chapter("mobile", "android-platform", {
 <tr><td><b>SQLite</b></td><td>Relational database</td></tr>
 <tr><td><b>WebKit</b></td><td>Renders HTML</td></tr>
 <tr><td><b>Media Framework</b></td><td>Handles audio and video</td></tr>
-<tr><td><b>OpenGL/ES</b> / <b>SGL</b></td><td>3D graphics / 2D graphics</td></tr>
+<tr><td><b>OpenGL/ES</b> <small>(Open Graphics Library for Embedded Systems)</small> / <b>SGL</b> <small>(the 2D engine)</small></td><td>3D graphics / 2D graphics</td></tr>
 <tr><td><b>Surface Manager</b></td><td>Draws the pixels on the display</td></tr>
 <tr><td><b>FreeType</b> / <b>OpenSSL</b></td><td>Renders fonts / encrypts data</td></tr>
 </tbody></table></div>`
@@ -44,7 +44,7 @@ RS.chapter("mobile", "android-platform", {
       title: "Android Studio and the SDK",
       source: "Chapter 2, slides 14 to 17",
       html: `
-<p><b>Android Studio</b> is the official IDE for Android, by Google, based on IntelliJ IDEA. Its main features:</p>
+<p><b>Android Studio</b> is the official IDE <small>(Integrated Development Environment: the program in which you write, run and correct the code)</small> for Android, by Google, based on IntelliJ IDEA. Its main features:</p>
 <ul>
 <li><b>Code editor</b>: auto-completion, highlighting, error checking.</li>
 <li><b>Layout editor</b>: a visual way to design the user interface.</li>
@@ -55,7 +55,7 @@ RS.chapter("mobile", "android-platform", {
 <p>The <b>Android SDK</b> (Software Development Kit) is the bundle of tools you develop with: libraries, tools, sample code and documentation. It includes the <b>emulator</b>, the <b>support library</b> (compatibility across versions), Google APIs, and the SDK tools, notably:</p>
 <ul>
 <li><b>ADB</b> (Android Debug Bridge): communicates with an emulator or a connected device.</li>
-<li><b>AAPT</b> (Android Asset Packaging Tool): packages the resources into an <b>APK</b>.</li>
+<li><b>AAPT</b> (Android Asset Packaging Tool): packages the resources into an <b>APK</b> <small>(Android Package: the file that installs the app)</small>.</li>
 </ul>`
     },
     {
@@ -71,7 +71,7 @@ RS.chapter("mobile", "android-platform", {
 </tbody></table></div>
 <p>Inside <b>res/</b>:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Folder</th><th>Holds</th></tr></thead><tbody>
-<tr><td><b>layout/</b></td><td>XML files that define the user interface</td></tr>
+<tr><td><b>layout/</b></td><td>XML <small>(eXtensible Markup Language: a text file with tags, easy to read for a program)</small> files that define the user interface</td></tr>
 <tr><td><b>drawable/</b>, <b>mipmap/</b></td><td>Images and icons</td></tr>
 <tr><td><b>values/</b></td><td>XML for strings, colours, dimensions</td></tr>
 <tr><td><b>anim/</b>, <b>menu/</b></td><td>Animations; menus</td></tr>

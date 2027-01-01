@@ -1,5 +1,5 @@
 /* Video player with the steps of the lesson: play, pause, previous, next, restart, and the text of every step.
-   assets/video/<module>/<chapter>.js calls RS.video(id, [{ n, title, length, steps: [{ t, title, text }] }]). */
+   assets/video/<module>/<chapter>.js calls RS.video(id, [{ n, title, length, words, steps: [{ t, title, text }] }]). */
 RS.videos = {};
 RS.video = (id, list) => { RS.videos[id] = list; };
 
@@ -31,5 +31,5 @@ RS.player = function (id, v) {
 
   mark(-1);
   return el("div", { class: "player" }, el("h3", {}, v.title), el("div", { class: "screen" }, film),
-    el("div", { class: "row controls" }, bPlay, bPrev, bNext, bRestart, count), note, list);
+    el("div", { class: "row controls" }, bPlay, bPrev, bNext, bRestart, count), note, RS.terms(id, v.words), list);
 };

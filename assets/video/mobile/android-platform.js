@@ -4,6 +4,10 @@ RS.video("mobile/android-platform", [
   "n": 1,
   "title": "A request through the Android layers",
   "length": 75,
+  "words": [
+   "ART",
+   "API"
+  ],
   "steps": [
    {
     "t": 8.7,
@@ -41,6 +45,12 @@ RS.video("mobile/android-platform", [
   "n": 2,
   "title": "Building the app: from project to APK",
   "length": 61,
+  "words": [
+   "APK",
+   "SDK",
+   "AAPT",
+   "ADB"
+  ],
   "steps": [
    {
     "t": 8.95,

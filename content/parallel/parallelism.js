@@ -8,15 +8,15 @@ RS.chapter("parallel", "parallelism", {
       title: "The Von Neumann architecture",
       source: "Course, Chapter 2, pp. 14–15",
       html: `
-<p>The <b>Von Neumann architecture</b> (published 1945, used in ENIAC) puts <b>programs and data in the same address space</b>. Almost every modern computer still follows its basic scheme: <b>CPU + memory + bus</b>. It has four parts:</p>
+<p>The <b>Von Neumann architecture</b> (published 1945, used in ENIAC<small>, one of the first computers</small>) puts <b>programs and data in the same address space</b>. Almost every modern computer still follows its basic scheme: <b>CPU + memory + bus</b>. It has four parts:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Role</th></tr></thead><tbody>
-<tr><td><b>ALU</b> (UAL, unité arithmétique et logique)</td><td>Performs the basic operations</td></tr>
+<tr><td><b>ALU</b> (UAL, unité arithmétique et logique<small>; Arithmetic Logic Unit</small>)</td><td>Performs the basic operations</td></tr>
 <tr><td><b>Control unit</b> (unité de contrôle)</td><td>Sequences those operations</td></tr>
-<tr><td><b>Memory</b></td><td>Holds both the data and the program: volatile <b>RAM</b> (running programs/data) and permanent <b>ROM</b> (the machine's base programs/data)</td></tr>
+<tr><td><b>Memory</b></td><td>Holds both the data and the program: volatile <b>RAM</b> (running programs/data<small>; Random Access Memory</small>) and permanent <b>ROM</b> (the machine's base programs/data<small>; Read-Only Memory</small>)</td></tr>
 <tr><td><b>I/O devices</b> (entrée-sortie)</td><td>Communicate with the outside world</td></tr>
 </tbody></table></div>
 <p>It works <b>sequentially</b>: instructions are executed one by one.</p>
-<div class="extra"><p><b>Extra.</b> The course says that the plan of 1945 was used to build ENIAC. In the history books, that plan describes the next machine, <b>EDVAC</b>; ENIAC did not keep its program in memory at first. In the exam, follow the course.</p></div>`
+<div class="extra"><p><b>Extra.</b> The course says that the plan of 1945 was used to build ENIAC. In the history books, that plan describes the next machine, <b>EDVAC</b> <small>(Electronic Discrete Variable Automatic Computer)</small>; ENIAC did not keep its program in memory at first. In the exam, follow the course.</p></div>`
     },
     {
       title: "The Von Neumann bottleneck",

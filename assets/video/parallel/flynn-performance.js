@@ -4,6 +4,12 @@ RS.video("parallel/flynn-performance", [
   "n": 1,
   "title": "Flynn's four classes",
   "length": 84,
+  "words": [
+   "SISD",
+   "SIMD",
+   "MISD",
+   "MIMD"
+  ],
   "steps": [
    {
     "t": 11.13,
@@ -41,6 +47,12 @@ RS.video("parallel/flynn-performance", [
   "n": 2,
   "title": "The five-stage pipeline",
   "length": 71,
+  "words": [
+   "IF",
+   "EX",
+   "MEM",
+   "WB"
+  ],
   "steps": [
    {
     "t": 10.39,

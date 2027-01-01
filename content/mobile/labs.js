@@ -12,10 +12,10 @@ RS.chapter("mobile", "labs", {
 <div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>What you do</th></tr></thead><tbody>
 <tr><td>1. <b>Needs analysis</b> (analyse des besoins)</td><td>The goal, the users, the functions. Result: the specification (cahier des charges)</td></tr>
 <tr><td>2. <b>Interface design</b> (conception de l'interface graphique)</td><td>The screens, the components, the layouts, the colours and the sizes</td></tr>
-<tr><td>3. <b>Technical design</b> (conception technique)</td><td>The navigation, the database, the UML diagrams that are needed</td></tr>
-<tr><td>4. <b>Programming</b></td><td>Java or Kotlin: the events, the navigation, the data (SQLite, Room, API)</td></tr>
+<tr><td>3. <b>Technical design</b> (conception technique)</td><td>The navigation, the database, the UML <small>(Unified Modeling Language: standard diagrams to design a program)</small> diagrams that are needed</td></tr>
+<tr><td>4. <b>Programming</b></td><td>Java or Kotlin: the events, the navigation, the data (SQLite, Room, API<small>, Application Programming Interface: the functions of another program</small>)</td></tr>
 <tr><td>5. <b>Compile, test, debug</b></td><td>Run on the emulator, check every function, correct the errors</td></tr>
-<tr><td>6. <b>Install and deploy</b></td><td>Build the APK or the AAB, sign the app, then maintain and update it</td></tr>
+<tr><td>6. <b>Install and deploy</b></td><td>Build the APK <small>(Android Package: the file that installs the app)</small> or the AAB <small>(Android App Bundle: the file sent to Google Play, which makes the APK for each phone)</small>, sign the app, then maintain and update it</td></tr>
 </tbody></table></div>
 <p>Programming is only step 4. Before it, you must know what the user needs. For our app: enter the data of a student, check that no field is empty, save, and show what was saved. The data are the last name (nom), the first name (prénom), the student number (matricule) and the speciality (spécialité).</p>`
     },
@@ -34,11 +34,11 @@ RS.chapter("mobile", "labs", {
 <tr><td><b>Device Manager</b></td><td>The emulators</td></tr>
 </tbody></table></div>
 <h4>Create a project</h4>
-<p>New Project, Empty Activity, then the name, the language and the minimum SDK, then Finish. Wait until the <b>Gradle</b> synchronisation ends. The folders:</p>
+<p>New Project, Empty Activity, then the name, the language and the minimum SDK <small>(Software Development Kit: here, the oldest version of Android that can run the app)</small>, then Finish. Wait until the <b>Gradle</b> synchronisation ends. The folders:</p>
 <ul>
 <li><code>manifests</code>: the file <code>AndroidManifest.xml</code>;</li>
 <li><code>java</code>: the classes;</li>
-<li><code>res</code>: the resources, with <code>drawable</code> (images), <code>layout</code> (the XML of the screens) and <code>values</code> (colours, texts, styles);</li>
+<li><code>res</code>: the resources, with <code>drawable</code> (images), <code>layout</code> (the XML of the screens<small>; eXtensible Markup Language: text with tags</small>) and <code>values</code> (colours, texts, styles);</li>
 <li><b>Gradle Scripts</b>: the configuration of the project.</li>
 </ul>
 <h4>The Design Editor</h4>

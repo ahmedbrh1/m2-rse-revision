@@ -8,7 +8,7 @@ RS.chapter("qos", "configuration", {
       title: "The same four steps every time",
       source: "Chapter 2, slides 12, 16 and 20 to 23",
       html: `
-<p>Almost every configuration of the course has the same shape, <b>MQC</b>: <b>classifier</b> (what?), <b>behavior</b> (do what?), <b>policy</b> (join them), <b>interface</b> (where?). Here is the complete example of the course. Voice gets EF, the database gets AF21, and the rest stays Best Effort:</p>
+<p>Almost every configuration of the course has the same shape, <b>MQC</b> <small>(Modular QoS Command-Line Interface)</small>: <b>classifier</b> (what?), <b>behavior</b> (do what?), <b>policy</b> (join them), <b>interface</b> (where?). Here is the complete example of the course. Voice gets EF <small>(Expedited Forwarding: always served first)</small>, the database gets AF21 <small>(Assured Forwarding, class 2: a guaranteed share)</small>, and the rest stays Best Effort. <small>In the code, <code>acl</code> is an <b>ACL</b> (Access Control List): a numbered list of rules that describes which packets we mean.</small></p>
 <pre><code># Who is voice? Who is the database?
 acl number 3001
  rule 5 permit udp source 10.10.10.0 0.0.0.255 destination-port range 16384 32767
@@ -38,15 +38,15 @@ interface GigabitEthernet 0/0/1
 <ul>
 <li>The order is <b>mandatory</b>: you can only join what already exists.</li>
 <li><code>traffic policy</code> (space) <b>creates</b> the policy. <code>traffic-policy</code> (hyphen), on the interface, <b>applies</b> it.</li>
-<li>In a classifier, <code>operator or</code> = one rule is enough, <code>operator and</code> = all the rules. In a behavior, <b>every</b> action applies, one after the other: remark, then CAR, then queue.</li>
+<li>In a classifier, <code>operator or</code> = one rule is enough, <code>operator and</code> = all the rules. In a behavior, <b>every</b> action applies, one after the other: remark, then CAR <small>(Committed Access Rate: what is above the agreed rate is dropped or marked again)</small>, then queue.</li>
 </ul>
 <div class="scroll"><table class="stack"><thead><tr><th>Command</th><th>Result</th></tr></thead><tbody>
-<tr><td><code>remark dscp ef</code></td><td>DSCP 46, voice</td></tr>
+<tr><td><code>remark dscp ef</code></td><td>DSCP 46, voice <small>(Differentiated Services Code Point: the class label in the IP header)</small></td></tr>
 <tr><td><code>remark dscp af41</code></td><td>DSCP 34, video</td></tr>
 <tr><td><code>remark dscp af21</code></td><td>DSCP 18, business data</td></tr>
 <tr><td><code>remark dscp default</code></td><td>DSCP 0, Best Effort (for example, a PC that cheats)</td></tr>
-<tr><td><code>remark 8021p 5</code></td><td>Priority 5 in the VLAN tag</td></tr>
-<tr><td><code>remark mpls-exp 5</code></td><td>EXP 5 in an MPLS network</td></tr>
+<tr><td><code>remark 8021p 5</code></td><td>Priority 5 in the VLAN tag <small>(Virtual Local Area Network: a separate network made inside the same switches)</small></td></tr>
+<tr><td><code>remark mpls-exp 5</code></td><td>EXP 5 in an MPLS network <small>(Multiprotocol Label Switching: the routers of an operator read a short label; EXP is its 3 priority bits)</small></td></tr>
 <tr><td><code>trust 8021p</code> / <code>trust dscp</code></td><td>On a port: believe the label that arrives (switch port / routed link)</td></tr>
 </tbody></table></div>`
     },
@@ -60,7 +60,7 @@ interface GigabitEthernet 0/0/1
 <tr><td><code>display traffic behavior user-defined</code></td><td>The behaviors</td></tr>
 <tr><td><code>display traffic policy user-defined</code></td><td>The policies, with their pairs</td></tr>
 <tr><td><b><code>display traffic-policy applied-record</code></b></td><td>On which interface, and in which direction, the policy is applied</td></tr>
-<tr><td><code>display qos map-table</code></td><td>The translation tables of the BA classification</td></tr>
+<tr><td><code>display qos map-table</code></td><td>The translation tables of the BA classification <small>(Behavior Aggregate: trust the label that is already in the packet)</small></td></tr>
 </tbody></table></div>
 <p>The most common mistake is in the fourth line: a perfect policy that nobody applied. The second video shows it.</p>
 <p><b>The final proof is a capture.</b> The DSCP field must show <code>0x2E</code>. In decimal: 2 × 16 + 14 = <b>46 = EF</b>.</p>`
@@ -94,7 +94,7 @@ traffic policy P_ACCESS
  classifier C_DATA behavior B_DATA
 interface GigabitEthernet0/0/1
  traffic-policy P_ACCESS inbound</code></pre>
-<p><b>Units:</b> <code>cir</code> in kbit/s (2000 = 2 Mbit/s), <code>cbs</code> and <code>pbs</code> in <b>bytes</b>. The CBS of the example is about 100 ms of traffic at the CIR: 2,000,000 / 8 × 0.1 = 25,000 bytes.</p>
+<p><b>Units:</b> <code>cir</code> in kbit/s (2000 = 2 Mbit/s), <code>cbs</code> and <code>pbs</code> in <b>bytes</b>. <small><b>CIR</b> is Committed Information Rate, the average rate. <b>CBS</b> is Committed Burst Size, the burst accepted at once. <b>PBS</b> is Peak Burst Size, the largest burst, for the yellow packets.</small> The CBS of the example is about 100 ms of traffic at the CIR: 2,000,000 / 8 × 0.1 = 25,000 bytes.</p>
 <h4>Read the counters</h4>
 <pre><code>&lt;R1&gt; display qos car statistics interface GigabitEthernet0/0/1 inbound
 Green  (pass)    pkts: 1,284,330
@@ -125,9 +125,9 @@ traffic policy P_WAN_OUT
  classifier C_DATA behavior B_SHAPE
 interface GigabitEthernet0/0/2
  traffic-policy P_WAN_OUT outbound</code></pre>
-<p><code>queue-length</code> is the size of the buffer, in <b>packets</b>. A third mode shapes one queue only (<code>qos queue … gts</code>). GTS is always <b>outbound</b>, and voice stays outside of it.</p>
+<p><code>queue-length</code> is the size of the buffer, in <b>packets</b>. A third mode shapes one queue only (<code>qos queue … gts</code>). GTS <small>(Generic Traffic Shaping: what is above the rate waits in a buffer)</small> is always <b>outbound</b>, and voice stays outside of it.</p>
 <h4>A calculation that you can be asked</h4>
-<p>CIR = 2 Mbit/s, CBS = 3,000 bytes. Twelve packets of 1,500 bytes arrive together from the fast LAN.</p>
+<p>CIR = 2 Mbit/s, CBS = 3,000 bytes. Twelve packets of 1,500 bytes arrive together from the fast LAN <small>(Local Area Network: the network inside the building)</small>.</p>
 <ul>
 <li>3,000 / 1,500 = <b>2 packets</b> leave at once.</li>
 <li>2 Mbit/s = 250,000 bytes/s, so one packet needs 1,500 / 250,000 = <b>6 ms</b>.</li>
@@ -150,7 +150,7 @@ Dropped (queue full): pkts:     7,206</code></pre>
       title: "RED and WRED: the drop-profile",
       source: "Chapter 4, slides 18 and 20 to 25",
       html: `
-<p>A <b>drop-profile</b> holds the thresholds of one class. With one profile for everybody, it is RED. With one profile per class, it is WRED.</p>
+<p>A <b>drop-profile</b> holds the thresholds of one class. With one profile for everybody, it is RED <small>(Random Early Detection: a few packets are dropped at random before the queue is full)</small>. With one profile per class, it is WRED <small>(Weighted RED: the least important packets first)</small>.</p>
 <pre><code># RED: one curve for all the classes
 drop-profile DP_RED
  wred dscp
@@ -180,7 +180,7 @@ traffic behavior B_ERP
 traffic behavior B_BE
  queue af bandwidth pct 40
  drop-profile DP_BE</code></pre>
-<p>Then the policy joins the classifiers and these behaviors, and goes on the WAN interface, <b>outbound</b>.</p>
+<p>Then the policy joins the classifiers and these behaviors, and goes on the WAN <small>(Wide Area Network: the link to the other sites)</small> interface, <b>outbound</b>.</p>
 <p><b>Check:</b> <code>display drop-profile DP_VOIP</code> shows the thresholds, and <code>display qos queue statistics interface GE0/0/1</code> shows the drops of each queue. A healthy result: many <b>red</b> drops, some <b>yellow</b>, almost no <b>green</b>. If green packets are dropped, the thresholds are too low or the link is too small.</p>
 <p><b>The link with the policer.</b> If the policer drops the red packets, WRED never sees them. If the policer only re-marks them (for example AF11 becomes AF13), they stay in the network, and WRED drops them first, but only when there is congestion.</p>`
     },
@@ -188,6 +188,14 @@ traffic behavior B_BE
       title: "Queues: PQ, WFQ, DRR, CBWFQ and LLQ",
       source: "Chapter 5, slides 11, 20, 23, 27, 31, 32, 35 and 41",
       html: `
+<p>The five names of this part:</p>
+<ul>
+<li><b>PQ</b> <small>(Priority Queuing)</small>: the highest queue that is not empty is always served first.</li>
+<li><b>WFQ</b> <small>(Weighted Fair Queuing)</small>: each flow gets a share, by weight.</li>
+<li><b>DRR</b> <small>(Deficit Round Robin)</small>: each queue in turn, with a credit counted in bytes.</li>
+<li><b>CBWFQ</b> <small>(Class-Based Weighted Fair Queuing)</small>: one queue per class, with a guaranteed bandwidth.</li>
+<li><b>LLQ</b> <small>(Low Latency Queuing)</small>: CBWFQ and, for the voice, a priority queue with a limit.</li>
+</ul>
 <h4>With a queue profile (the port itself)</h4>
 <pre><code># PQ for the voice queues, WFQ for the others (WAN interface)
 qos queue-profile QP-VOIP
@@ -229,7 +237,7 @@ interface GigabitEthernet 0/0/1
 <p>The bandwidth is absolute (<code>queue af bandwidth 4000</code>, in kbit/s) or relative (<code>queue af bandwidth pct 40</code>). Keep one unit in a policy.</p>
 <h4>Size and check the voice queue</h4>
 <ul>
-<li>Size = number of calls × rate of one call. With the codec G.711, one call needs about <b>87 kbit/s</b>. Our example: 20 calls = 1,740 kbit/s, which fits in 2 Mbit/s.</li>
+<li>Size = number of calls × rate of one call. With the codec G.711 <small>(codec: the program that turns the voice into bytes)</small>, one call needs about <b>87 kbit/s</b>. Our example: 20 calls = 1,740 kbit/s, which fits in 2 Mbit/s.</li>
 <li>Keep the priority traffic below about 33% of the link.</li>
 <li>Drops in <b>EF</b>: the ceiling is too low. Drops in <b>AF</b>: too much traffic for the link.</li>
 <li>Look again when calls or links are added.</li>
@@ -239,7 +247,7 @@ interface GigabitEthernet 0/0/1
       title: "HQoS: child, parent, interface",
       source: "Chapter 6, slides 19 to 25",
       html: `
-<p>Family A pays for 10 Mbit/s and is in VLAN 100. Build from the bottom to the top:</p>
+<p>Family A pays for 10 Mbit/s and is in VLAN 100. Build from the bottom to the top. <small><b>HQoS</b> is Hierarchical Quality of Service: queues in levels. In the code, <b>VOIP</b> is the telephone (Voice over IP), <b>IPTV</b> the television over IP, and <b>HSI</b> the High-Speed Internet: the web and the downloads.</small></p>
 <pre><code># 1. The child: the services of the family
 traffic classifier C-VOIP operator or
  if-match dscp ef
@@ -293,7 +301,7 @@ interface GigabitEthernet0/0/1
       title: "Case study 1: a full 2 Mbit/s link",
       source: "Chapter 3, slides 22 and 23",
       html: `
-<p><b>The problem.</b> VoIP (EF, about 400 kbit/s), an ERP (AF21, about 1.2 Mbit/s) and a backup (BE, up to 90 Mbit/s) share a WAN link of 2 Mbit/s. The voice is cut (MOS below 3), the ERP is slow because of TCP retransmissions, the link is at 100% during the backup, and the operator drops packets.</p>
+<p><b>The problem.</b> VoIP (EF, about 400 kbit/s), an ERP <small>(Enterprise Resource Planning: the program that runs the company)</small> (AF21, about 1.2 Mbit/s) and a backup (BE, <small>Best Effort,</small> up to 90 Mbit/s) share a WAN link of 2 Mbit/s. The voice is cut (MOS below 3<small>; Mean Opinion Score: a mark from 1 to 5 for the quality of a call</small>), the ERP is slow because of TCP retransmissions, the link is at 100% during the backup, and the operator drops packets.</p>
 <p><b>The solution: police at the entrance, shape at the exit.</b> The first video shows it.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Entrance: CAR</th><th>Exit to the WAN</th></tr></thead><tbody>
 <tr><td>Voice (EF)</td><td>CIR 500, red dropped</td><td>No GTS: 500 kbit/s are kept for it</td></tr>
@@ -321,14 +329,14 @@ interface GigabitEthernet0/0/1
       html: `
 <p>A branch has a WAN link of 10 Mbit/s. Two questions: which label for each traffic, and which queue?</p>
 <h4>The labels (at the entrance of the edge router)</h4>
-<div class="scroll"><table class="stack"><thead><tr><th>Traffic</th><th>Recognised by</th><th>DSCP</th><th>802.1p</th></tr></thead><tbody>
+<div class="scroll"><table class="stack"><thead><tr><th>Traffic</th><th>Recognised by</th><th>DSCP</th><th>802.1p <small>(priority in the VLAN tag)</small></th></tr></thead><tbody>
 <tr><td>Voice</td><td>ACL 3001</td><td>EF (46)</td><td>5</td></tr>
 <tr><td>Video</td><td>ACL 3002</td><td>AF41 (34)</td><td>4</td></tr>
 <tr><td>ERP</td><td>ACL 3003</td><td>AF31 (26)</td><td>3</td></tr>
-<tr><td>E-mail, FTP</td><td>ACL 3004</td><td>AF11 (10)</td><td>1</td></tr>
+<tr><td>E-mail, FTP <small>(File Transfer Protocol)</small></td><td>ACL 3004</td><td>AF11 (10)</td><td>1</td></tr>
 <tr><td>Web</td><td>The default class</td><td>BE (0)</td><td>0</td></tr>
 </tbody></table></div>
-<p>The edge does the MF classification. The routers in the core only trust the DSCP (BA).</p>
+<p>The edge does the MF classification <small>(Multi-Field: it looks at the addresses, the ports and the protocol)</small>. The routers in the core only trust the DSCP (BA).</p>
 <h4>The queues (at the exit to the WAN)</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>Traffic</th><th>Queue</th><th>Bandwidth</th></tr></thead><tbody>
 <tr><td>Voice (EF)</td><td>Priority queue (LLQ)</td><td>20%, with a ceiling</td></tr>
@@ -358,14 +366,14 @@ interface GigabitEthernet0/0/1
 <p>Hide the right column and answer alone first.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
 <tr><td>What causes congestion, and why do larger buffers not solve it?</td><td>More traffic arrives than the link can send. A larger buffer keeps the packets longer: less loss for a moment, but more delay and jitter</td></tr>
-<tr><td>Which model uses RSVP, and what does it reserve?</td><td>IntServ. Resources for each flow, on the whole path</td></tr>
+<tr><td>Which model uses RSVP <small>(Resource Reservation Protocol)</small>, and what does it reserve?</td><td>IntServ <small>(Integrated Services)</small>. Resources for each flow, on the whole path</td></tr>
 <tr><td>What does a per-hop behaviour define, and what not?</td><td>The treatment of a class in one router. Not a guarantee from end to end</td></tr>
 <tr><td>CIR = 800 kbit/s: how many bytes of tokens per second? What limits the green burst?</td><td>800,000 / 8 = 100,000 bytes/s. The CBS</td></tr>
 <tr><td>The three actions of the CAR? What is remark for?</td><td>pass, discard, remark. Remark: send the packet with a lower priority</td></tr>
 <tr><td>What happens above the CIR with GTS? In which direction?</td><td>The packet waits in the buffer and leaves at the CIR; if the buffer is full, it is dropped. Outbound only</td></tr>
 <tr><td>Which mechanism causes TCP retransmissions, and why?</td><td>Policing. A drop is a sign of congestion for TCP: it sends again and reduces its window</td></tr>
 <tr><td>Which line applies the policy P1 at the exit of an interface?</td><td><code>traffic-policy P1 outbound</code></td></tr>
-<tr><td>Why does RED use an average (EWMA)?</td><td>Short bursts are accepted; only a lasting congestion starts the drops</td></tr>
+<tr><td>Why does RED use an average (EWMA<small>, Exponentially Weighted Moving Average</small>)?</td><td>Short bursts are accepted; only a lasting congestion starts the drops</td></tr>
 <tr><td>P for min = 40, max = 80, maxp = 10%, avg = 70?</td><td>10% × (70 − 40) / (80 − 40) = 7.5%</td></tr>
 <tr><td>Why does UDP react badly to RED?</td><td>It has no congestion control: it does not slow down after a drop</td></tr>
 <tr><td>Which algorithm guarantees bandwidth per class, but no delay?</td><td>CBWFQ</td></tr>

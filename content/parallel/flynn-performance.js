@@ -25,7 +25,7 @@ RS.chapter("parallel", "flynn-performance", {
 <p>The most-used classification of parallel architectures, by <b>Michael Flynn (1966)</b>, is based on two independent streams: the <b>instruction stream</b> and the <b>data stream</b>. Two choices each give <b>four combinations</b>. The first video walks through them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Meaning</th><th>What it is</th></tr></thead><tbody>
 <tr><td><b>SISD</b></td><td>Single Instruction, Single Data</td><td>The classic sequential (Von Neumann) machine: one instruction on one datum at a time</td></tr>
-<tr><td><b>SIMD</b></td><td>Single Instruction, Multiple Data</td><td><b>One</b> control unit sends one instruction to <b>many ALUs</b> that apply it to different data at once</td></tr>
+<tr><td><b>SIMD</b></td><td>Single Instruction, Multiple Data</td><td><b>One</b> control unit sends one instruction to <b>many ALUs</b> <small>(Arithmetic Logic Units: the parts that calculate)</small> that apply it to different data at once</td></tr>
 <tr><td><b>MISD</b></td><td>Multiple Instruction, Single Data</td><td>One data stream through several processors doing different things; the <b>pipeline</b> fits this. Many say true MISD machines do not exist</td></tr>
 <tr><td><b>MIMD</b></td><td>Multiple Instruction, Multiple Data</td><td>Independent CPUs each on their own data. <b>Most current parallel architectures</b> are MIMD</td></tr>
 </tbody></table></div>`
@@ -62,7 +62,7 @@ N = number of processors</code></pre>
       title: "The pipeline",
       source: "Course, Chapter 3, pp. 17–19",
       html: `
-<p>A <b>pipeline (chaîne de traitement)</b> splits the execution of an instruction into successive <b>stages (étages)</b>, so several instructions can be in the processor at once, each at a different stage. The number of stages is the pipeline's <b>depth</b>. The classic <b>RISC 5-stage</b> pipeline:</p>
+<p>A <b>pipeline (chaîne de traitement)</b> splits the execution of an instruction into successive <b>stages (étages)</b>, so several instructions can be in the processor at once, each at a different stage. The number of stages is the pipeline's <b>depth</b>. The classic <b>RISC 5-stage</b> pipeline <small>(Reduced Instruction Set Computer: a processor with few, simple instructions)</small>:</p>
 <ol>
 <li><b>IF</b> (Instruction Fetch): load the instruction.</li>
 <li><b>ID</b> (Instruction Decode): decode it and read the registers.</li>
@@ -101,7 +101,7 @@ N = number of processors</code></pre>
 <tr><td><b>Clock</b></td><td>Gives the rhythm, in GHz. In the course, 3 GHz means 3 billion operations per second</td></tr>
 <tr><td><b>Cores (cœurs)</b></td><td>Small processors on the same chip that calculate at the same time</td></tr>
 <tr><td><b>Cache</b></td><td>Keeps the data used recently close to the processor, to need the RAM less often</td></tr>
-<tr><td><b>Integrated graphics (IGP)</b></td><td>A small graphics processor, common in laptops</td></tr>
+<tr><td><b>Integrated graphics (IGP)</b> <small>(Integrated Graphics Processor)</small></td><td>A small graphics processor, common in laptops</td></tr>
 </tbody></table></div>
 <p>A <b>single-core</b> processor runs one stream of instructions (Pentium 4, Athlon XP). A <b>multicore</b> processor has several independent cores, each with its own stream (Core i5 to i9, Ryzen, Apple M1).</p>
 <p><b>How to choose a processor?</b> (question of the course) Look at the <b>frequency</b>, the <b>number of cores</b> and the <b>cache</b>, then at the <b>needs</b> and the <b>budget</b> of the person, and check that it fits the computer.</p>`

@@ -1,5 +1,5 @@
 RS.chapter("cloud", "vmware-case", {
-  lead: "A real project: a university virtualizes its 35 servers with VMware. You follow the objectives, the ESX / HA / DRS / VMotion building blocks, the migration, and the hard-won lessons.",
+  lead: "A real project: a university virtualizes its 35 servers with VMware. You follow the objectives, the building blocks of VMware (ESX, HA, DRS and VMotion, explained below), the migration, and the hard-won lessons.",
 
   youtube: "",
 
@@ -8,7 +8,7 @@ RS.chapter("cloud", "vmware-case", {
       title: "The context and the problem",
       source: "Course, slides 55 and 56",
       html: `
-<p>The case: the CRI (computing centre) of INSA Rennes, serving <b>1600 students and 450 staff</b> with <b>35 servers</b>, run by a small team (11 technicians, 1 director; a <b>2-person</b> systems team).</p>
+<p>The case: the CRI (computing centre) of INSA Rennes <small>(Institut National des Sciences Appliquées, an engineering school)</small>, serving <b>1600 students and 450 staff</b> with <b>35 servers</b>, run by a small team (11 technicians, 1 director; a <b>2-person</b> systems team).</p>
 <p>The problem was <b>growth</b>: strong demand for new services, roughly <b>one major service (plus a minor one or two) per server</b>, which <b>doubled the server estate in three years</b>. With it came more hardware faults, more power and network connections to make, and more warranties to extend. The team could not keep adding physical machines.</p>`
     },
     {
@@ -32,13 +32,13 @@ RS.chapter("cloud", "vmware-case", {
       title: "The architecture: hardware and software",
       source: "Course, slides 62 to 64",
       html: `
-<p><b>Hardware</b>: 2 Sun x4200 M2 servers (dual Opteron dual-core, 32 GB RAM, dual-port iSCSI cards), a shared <b>EqualLogic PS100E iSCSI storage array</b>, and 2 Enterasys switches, with separate VLANs for storage and management.</p>
+<p><b>Hardware</b>: 2 Sun x4200 M2 servers (dual Opteron dual-core, 32 GB RAM, dual-port iSCSI cards), a shared <b>EqualLogic PS100E iSCSI storage array</b>, and 2 Enterasys switches, with separate VLANs <small>(Virtual Local Area Networks: separate networks made inside the same switches)</small> for storage and management. <small><b>iSCSI</b>, Internet Small Computer System Interface, is a disk used through the network.</small></p>
 <p><b>Software</b>: the <b>VMware</b> stack, 2 licences of VMware Infrastructure 3 Enterprise plus 1 Virtual Center:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody>
-<tr><td><b>ESX Server</b></td><td>The hypervisor installed on each physical host (an adapted RedHat Linux) that runs the VMs</td></tr>
+<tr><td><b>ESX Server</b></td><td>The hypervisor installed on each physical host (an adapted RedHat Linux) that runs the VMs <small>(Virtual Machine: a computer made of software, inside a real one)</small></td></tr>
 <tr><td><b>Virtual Center</b></td><td>Central <b>administration and supervision</b> of the whole infrastructure</td></tr>
 <tr><td><b>HA</b> (High Availability)</td><td>Restarts the VMs on another host after an incident</td></tr>
-<tr><td><b>DRS</b></td><td>Dynamic allocation of resources (balances load across hosts)</td></tr>
+<tr><td><b>DRS</b> <small>(Distributed Resource Scheduler)</small></td><td>Dynamic allocation of resources (balances load across hosts)</td></tr>
 <tr><td><b>VMotion</b></td><td>Live (hot) migration of a VM between hosts</td></tr>
 </tbody></table></div>
 <p>The two ESX hosts share the iSCSI array, which is what lets a VM run on either host. The second video shows HA and DRS at work.</p>`
@@ -61,10 +61,10 @@ RS.chapter("cloud", "vmware-case", {
 <p>The team's practical advice, still relevant today:</p>
 <ul>
 <li><b>Inventory every service early</b>, and <b>clean up the servers before</b> migrating.</li>
-<li>Watch for licences tied to a <b>MAC address</b> (they break when the machine moves).</li>
+<li>Watch for licences tied to a <b>MAC address</b> <small>(Media Access Control: the hardware address of the network card)</small> (they break when the machine moves).</li>
 <li><b>Do not undersize the disks</b> that will hold the VMs.</li>
 <li>Plan <b>maximum redundancy</b> and <b>many network ports</b>.</li>
-<li><b>DNS is very important</b> as soon as there is more than one ESX host.</li>
+<li><b>DNS is very important</b> <small>(Domain Name System: it translates names into IP addresses)</small> as soon as there is more than one ESX host.</li>
 <li><b>DRS and VMotion are indispensable</b> once there is more than one ESX host (to balance and to move VMs for maintenance).</li>
 <li><b>Train the administrators before and after</b> the migration, and inform the users.</li>
 </ul>

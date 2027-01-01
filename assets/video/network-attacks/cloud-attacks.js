@@ -4,6 +4,12 @@ RS.video("network-attacks/cloud-attacks", [
   "n": 1,
   "title": "SSRF: the server fetches its own keys",
   "length": 89,
+  "words": [
+   "SSRF",
+   "API",
+   "WAF",
+   "IMDSv2"
+  ],
   "steps": [
    {
     "t": 9.53,
@@ -46,6 +52,10 @@ RS.video("network-attacks/cloud-attacks", [
   "n": 2,
   "title": "One key, the whole account",
   "length": 78,
+  "words": [
+   "API",
+   "IAM"
+  ],
   "steps": [
    {
     "t": 7.31,

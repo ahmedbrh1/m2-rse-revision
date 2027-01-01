@@ -24,11 +24,11 @@ RS.chapter("network-attacks", "web-apps-sqli", {
       html: `
 <p>Most application attacks come from mishandled input. You met two in the previous chapter; here is the whole family, with this chapter's focus in bold.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Flaw</th><th>What it abuses</th></tr></thead><tbody>
-<tr><td>XSS</td><td>Input rendered as code in a browser (previous chapter)</td></tr>
-<tr><td>CSRF</td><td>The browser's auto-sent cookie (previous chapter)</td></tr>
-<tr><td><b>IDOR</b></td><td>An identifier used without checking who owns the object</td></tr>
+<tr><td>XSS <small>(Cross-Site Scripting)</small></td><td>Input rendered as code in a browser (previous chapter)</td></tr>
+<tr><td>CSRF <small>(Cross-Site Request Forgery)</small></td><td>The browser's auto-sent cookie (previous chapter)</td></tr>
+<tr><td><b>IDOR</b> <small>(Insecure Direct Object Reference)</small></td><td>An identifier used without checking who owns the object</td></tr>
 <tr><td><b>Broken authentication</b></td><td>Predictable sessions, weak passwords, poor checks</td></tr>
-<tr><td><b>SQL injection</b></td><td>Input built into a database query as code</td></tr>
+<tr><td><b>SQL injection</b> <small>(Structured Query Language: the language of databases)</small></td><td>Input built into a database query as code</td></tr>
 </tbody></table></div>
 <p><b>Insecure Direct Object Reference (IDOR)</b> and <b>SQL injection</b> are this chapter. One reaches another user's data by guessing an identifier; the other reaches the whole database by rewriting a query. Both start the same way: input used without the right check.</p>`
     },
@@ -68,7 +68,7 @@ readfile('/var/tickets/' . $row['pdf']);</code></pre>
 <tr><td><b>Union-based</b></td><td>Adds <code>UNION SELECT</code> to append the attacker's own query</td><td>Extract data from other tables</td></tr>
 <tr><td><b>Boolean blind</b></td><td>The page looks different for a true vs a false condition</td><td>Infer data one bit at a time</td></tr>
 <tr><td><b>Time blind</b></td><td>A true condition makes the server pause (<code>SLEEP</code>)</td><td>Read data with no visible output</td></tr>
-<tr><td><b>Out-of-band</b></td><td>Makes the database contact an attacker's server (DNS, HTTP)</td><td>Leak data through another channel</td></tr>
+<tr><td><b>Out-of-band</b></td><td>Makes the database contact an attacker's server (DNS, HTTP<small>; DNS, the Domain Name System, translates names into IP addresses</small>)</td><td>Leak data through another channel</td></tr>
 <tr><td><b>Second-order</b></td><td>A payload is stored now and runs in a later query</td><td>Delayed attack, bypasses the first check</td></tr>
 </tbody></table></div>
 <p><b>Blind</b> types matter because an application that shows no data at all can still be fully read: a yes/no answer, or even a delay, is enough.</p>
@@ -124,7 +124,7 @@ WHERE fan_name = '<b>STORED NAME</b>'</code></pre>
 <tr><td><code>"… WHERE u='" + u + "'"</code></td><td><code>prepareStatement("… WHERE u=?"); setString(1, u)</code></td></tr>
 <tr><td><code>"… WHERE id=" + id</code></td><td><code>"… WHERE id=@id"; Parameters.AddWithValue("@id", id)</code></td></tr>
 </tbody></table></div>
-<p><p>The rows are the five languages of the lecture: Node.js, PHP (MySQLi), Python, Java (JDBC) and ASP.NET C#. The idea is the same in all of them.</p>
+<p><p>The rows are the five languages of the lecture: Node.js, PHP (MySQLi), Python, Java (JDBC) and ASP.NET C#. <small>MySQLi and <b>JDBC</b> (Java Database Connectivity) are the tools that speak to the database.</small> The idea is the same in all of them.</p>
 The <code>?</code> or <code>%s</code> is a placeholder. The database receives the query and the values apart, so <code>admin' --</code> is treated as a literal name to search for, not as SQL. The structure of the query can no longer be changed by input.</p>
 <p>Defence in depth around it:</p>
 <ul>
@@ -151,7 +151,7 @@ The <code>?</code> or <code>%s</code> is a placeholder. The database receives th
       title: "Why a firewall is not the answer",
       source: "TD4 question 12; Chapter 3 slide 50",
       html: `
-<p>After the audit, the club wants to add one WAF rule per flaw before the derby. It mostly cannot work.</p>
+<p>After the audit, the club wants to add one WAF <small>(Web Application Firewall: a filter that reads the web requests before the server)</small> rule per flaw before the derby. It mostly cannot work.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Flaw</th><th>Can a WAF stop it?</th></tr></thead><tbody>
 <tr><td><b>IDOR</b></td><td>No. The request is valid; only the application knows which ticket belongs to whom.</td></tr>
 <tr><td><b>Second-order SQLi</b></td><td>Barely. The payload arrives as an ordinary name and only fires much later, inside the server.</td></tr>

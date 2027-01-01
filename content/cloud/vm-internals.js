@@ -1,5 +1,5 @@
 RS.chapter("cloud", "vm-internals", {
-  lead: "How the hypervisor fakes a whole computer: sharing the CPU with special timers, translating memory twice, and funnelling slow I/O through special drivers, with hardware help from Intel-VT, EPT and SR-IOV.",
+  lead: "How the hypervisor fakes a whole computer: sharing the CPU with special timers, translating memory twice, and funnelling slow I/O through special drivers, with the help of the processor (Intel VT, EPT) and of the network card (SR-IOV).",
 
   youtube: "",
 
@@ -14,7 +14,7 @@ RS.chapter("cloud", "vm-internals", {
 <li><b>Kernel-mode</b> instructions (access RAM, devices), reserved for the host OS or the hypervisor.</li>
 <li><b>User-mode</b> instructions: operations on a program's data.</li>
 </ul>
-<p>Low-level hardware support, <b>Intel VT</b> and <b>AMD-V</b> (introduced 2006, enriched since), <b>helps the hypervisor manage the VMs</b>. The three things it must virtualize are the CPU, the memory and the I/O.</p>`
+<p>Low-level hardware support, <b>Intel VT</b> <small>(Virtualization Technology)</small> and <b>AMD-V</b> (introduced 2006, enriched since), <b>helps the hypervisor manage the VMs</b> <small>(Virtual Machine: a computer made of software, inside a real one)</small>. The three things it must virtualize are the CPU, the memory and the I/O.</p>`
     },
     {
       title: "Virtualizing the CPU",
@@ -28,7 +28,7 @@ RS.chapter("cloud", "vm-internals", {
       title: "Virtualizing memory",
       source: "Course, slide 77",
       html: `
-<p>Without virtualization, each program has <b>virtual pages</b>, the OS sees <b>real pages</b>, and a mapping table in RAM (cached by the processor's <b>TLB</b>) translates between them, one level of translation.</p>
+<p>Without virtualization, each program has <b>virtual pages</b>, the OS sees <b>real pages</b>, and a mapping table in RAM (cached by the processor's <b>TLB</b><small>, Translation Lookaside Buffer</small>) translates between them, one level of translation.</p>
 <p>With virtualization there are <b>two levels</b>:</p>
 <ol>
 <li>Guest program → guest OS (guest-virtual to guest-physical).</li>
@@ -40,7 +40,7 @@ RS.chapter("cloud", "vm-internals", {
       title: "Virtualizing I/O, and device types",
       source: "Course, slides 78 to 80",
       html: `
-<p>I/O is <b>slow</b> and, with the <b>proliferation of devices</b>, one of the hardest things to virtualize. The general technique is to <b>offer the guest OS a virtualized interface</b>. (Standard speed-ups still apply: offloading the checksum to the network card, and <b>DMA</b>, where the OS tells a device controller a physical memory zone to write into.)</p>
+<p>I/O is <b>slow</b> and, with the <b>proliferation of devices</b>, one of the hardest things to virtualize. The general technique is to <b>offer the guest OS a virtualized interface</b>. (Standard speed-ups still apply: offloading the checksum to the network card, and <b>DMA</b> <small>(Direct Memory Access)</small>, where the OS tells a device controller a physical memory zone to write into.)</p>
 <p>Devices fall into types, which decide how they are shared:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Dedicated</b></td><td>Screen, keyboard</td></tr>
@@ -71,11 +71,11 @@ RS.chapter("cloud", "vm-internals", {
 <p>The fastest path is to give the guest OS <b>direct access to a device</b>, with no hypervisor in the middle:</p>
 <ul>
 <li><b>Intel VT-d</b> (Virtualization Technology for Directed I/O).</li>
-<li><b>VMDQ</b> (Virtual Machine Device Queues) and <b>SR-IOV</b> (Single Root I/O Virtualization, a PCI-SIG standard). Extra: with SR-IOV, one physical card presents itself as several virtual cards, one per VM.</li>
-<li>Intel <b>DDIO</b> enhancements.</li>
+<li><b>VMDQ</b> (Virtual Machine Device Queues) and <b>SR-IOV</b> (Single Root I/O Virtualization, a PCI-SIG standard<small>; PCI is the connector of the cards inside a computer</small>). Extra: with SR-IOV, one physical card presents itself as several virtual cards, one per VM.</li>
+<li>Intel <b>DDIO</b> enhancements <small>(Data Direct I/O: the network card writes directly in the cache of the processor)</small>.</li>
 </ul>
 <h4>The DMA problem, and the IOMMU</h4>
-<p>DMA is awkward in a VM: the <b>guest OS does not see the physical pages</b> (only the hypervisor does), so it cannot hand a device a real address. The fix is an <b>I/O MMU (IOMMU)</b> on the processor, which maps the addresses the guest uses to the real host-physical addresses, so a device can DMA safely on the VM's behalf.</p>
+<p>DMA is awkward in a VM: the <b>guest OS does not see the physical pages</b> (only the hypervisor does), so it cannot hand a device a real address. The fix is an <b>I/O MMU (IOMMU)</b> <small>(Input/Output Memory Management Unit)</small> on the processor, which maps the addresses the guest uses to the real host-physical addresses, so a device can DMA safely on the VM's behalf.</p>
 <p>The theme: software can fake the CPU, memory and I/O, but <b>hardware support</b> (Intel-VT, EPT/SLAT, VT-d, SR-IOV, IOMMU) is what makes virtualization fast enough to be practical.</p>`
     }
   ],

@@ -9,14 +9,14 @@ RS.chapter("parallel", "mpi-labs", {
       source: "TP 1, pages 5 to 12",
       html: `
 <p>In <b>sequential</b> programming, one process runs one instruction after the other, with one memory. The result is always the same, but the program uses only one core. Parallel programming uses several resources <b>at the same time</b>, to calculate faster or to treat more data.</p>
-<p>With MPI, the <b>same program</b> is started several times. This model is called <b>SPMD</b> (Single Program, Multiple Data). Three rules follow:</p>
+<p>With MPI <small>(Message Passing Interface: the library that sends messages between processes)</small>, the <b>same program</b> is started several times. This model is called <b>SPMD</b> (Single Program, Multiple Data). Three rules follow:</p>
 <ul>
 <li>Every process has its <b>own variables</b>, in its own local memory. Nothing is shared.</li>
 <li>To exchange data, the processes <b>send messages</b>, with calls to the MPI library.</li>
 <li>Good rule: <b>one process per core</b>.</li>
 </ul>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Shared memory</th><th>Distributed memory</th></tr></thead><tbody>
-<tr><td>The memory</td><td>One memory for all the processors (SMP)</td><td>Each node has its own, and a network links them</td></tr>
+<tr><td>The memory</td><td>One memory for all the processors (SMP<small>, Symmetric MultiProcessing</small>)</td><td>Each node has its own, and a network links them</td></tr>
 <tr><td>Library</td><td><b>OpenMP</b></td><td><b>MPI</b></td></tr>
 <tr><td>Limit</td><td>The performance stops growing after 8 to 16 cores</td><td>The bandwidth of the network</td></tr>
 </tbody></table></div>
@@ -27,7 +27,7 @@ RS.chapter("parallel", "mpi-labs", {
       source: "TP 1, pages 12 and 15 to 19",
       html: `
 <ul>
-<li><b>The library</b>: functions for C, C++ and Fortran. Two open-source versions: <b>MPICH</b> and <b>Open MPI</b>. On Windows: <b>MS-MPI</b>.</li>
+<li><b>The library</b>: functions for C, C++ and Fortran. Two open-source versions: <b>MPICH</b> and <b>Open MPI</b>. On Windows: <b>MS-MPI</b> <small>(Microsoft MPI)</small>.</li>
 <li><b>The communicator</b> (communicateur): a group of processes that can talk together. By default it is <code>MPI_COMM_WORLD</code>, with <b>all</b> the active processes. (<code>MPI_COMM_SELF</code> contains only the process itself, <code>MPI_COMM_NULL</code> nobody.)</li>
 <li><b>The rank</b> (rang): the unique number of a process in its communicator, from 0 to size − 1.</li>
 <li><b>The tools</b>: <code>mpicc</code> compiles, <code>mpirun</code> or <code>mpiexec</code> starts the program on several processes.</li>

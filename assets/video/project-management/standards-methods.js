@@ -73,6 +73,9 @@ RS.video("project-management/standards-methods", [
   "n": 3,
   "title": "PRINCE2: who decides, and when?",
   "length": 74,
+  "words": [
+   "PRINCE2"
+  ],
   "steps": [
    {
     "t": 10.73,

@@ -4,6 +4,9 @@ RS.video("network-attacks/session-hijacking", [
   "n": 1,
   "title": "Stealing a session with XSS",
   "length": 81,
+  "words": [
+   "XSS"
+  ],
   "steps": [
    {
     "t": 7.07,
@@ -46,6 +49,9 @@ RS.video("network-attacks/session-hijacking", [
   "n": 2,
   "title": "Session fixation: the key given in advance",
   "length": 71,
+  "words": [
+   "SID"
+  ],
   "steps": [
    {
     "t": 8.65,

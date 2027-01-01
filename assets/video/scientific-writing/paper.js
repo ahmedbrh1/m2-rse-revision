@@ -4,6 +4,9 @@ RS.video("scientific-writing/paper", [
   "n": 1,
   "title": "Four sections, four questions",
   "length": 69,
+  "words": [
+   "IMRaD"
+  ],
   "steps": [
    {
     "t": 7.39,

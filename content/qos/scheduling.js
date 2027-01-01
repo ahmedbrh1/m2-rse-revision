@@ -1,5 +1,5 @@
 RS.chapter("qos", "scheduling", {
-  lead: "When demand beats bandwidth, the scheduler decides who waits and who goes first. From simple FIFO to LLQ, the standard design that gives voice low delay while every class keeps a guarantee.",
+  lead: "When demand beats bandwidth, the scheduler decides who waits and who goes first. From simple FIFO (First In, First Out) to LLQ (Low Latency Queuing), the standard design that gives voice low delay while every class keeps a guarantee.",
 
   youtube: "",
 
@@ -9,7 +9,7 @@ RS.chapter("qos", "scheduling", {
       source: "Chapter 5, slides 3 to 5",
       html: `
 <p>Congestion means arrivals exceed what the link can serve. A <b>queue</b> is the buffer where packets wait; the <b>scheduler</b> is the cashier deciding who is served next. With one shared line (FIFO) a voice packet waits behind a bulk transfer; with several lines and a scheduler, the express lane goes first and the bulk waits.</p>
-<p>A Huawei interface has <b>8 egress queues</b>, one per service class (from classification): CS7, CS6, EF, AF4…AF1, BE. Each queue is given a discipline (PQ, WFQ or DRR). The port scheduler serves the <b>priority queues first</b> (rate-capped), then shares the rest <b>by weight</b>. When a queue overflows, the drop is <b>Tail Drop or WRED</b> (previous chapter).</p>`
+<p>A Huawei interface has <b>8 egress queues</b>, one per service class (from classification): CS7, CS6, EF, AF4…AF1, BE. <small><b>CS</b> is Class Selector (control of the network), <b>EF</b> Expedited Forwarding (voice), <b>AF</b> Assured Forwarding (business data), <b>BE</b> Best Effort (the rest).</small> Each queue is given a discipline (PQ, WFQ or DRR). <small><b>PQ</b> is Priority Queuing: the highest queue always goes first. <b>WFQ</b> is Weighted Fair Queuing: a share for each flow, by weight. <b>DRR</b> is Deficit Round Robin: each queue in turn, counted in bytes.</small> The port scheduler serves the <b>priority queues first</b> (rate-capped), then shares the rest <b>by weight</b>. When a queue overflows, the drop is <b>Tail Drop or WRED</b> (previous chapter<small>; Weighted Random Early Detection drops a few packets early, the least important first</small>).</p>`
     },
     {
       title: "FIFO and Priority Queuing",
@@ -37,11 +37,11 @@ RS.chapter("qos", "scheduling", {
       title: "CBWFQ: guaranteed bandwidth per class",
       source: "Chapter 5, slides 21 to 28",
       html: `
-<p><b>CBWFQ (Class-Based WFQ)</b> is WFQ on <b>classes</b> instead of flows. Classes come from MQC, one queue per class, and the weight comes from a <b>guaranteed bandwidth</b> you set, WFQ no longer guesses.</p>
+<p><b>CBWFQ (Class-Based WFQ)</b> is WFQ on <b>classes</b> instead of flows. Classes come from MQC <small>(Modular QoS Command-Line Interface: classifier, behavior, policy)</small>, one queue per class, and the weight comes from a <b>guaranteed bandwidth</b> you set, WFQ no longer guesses.</p>
 <ul>
 <li>Each class gets a <b>guaranteed minimum</b> under congestion; unused bandwidth is shared. Guarantees are <b>minimums, not limits</b>.</li>
 <li>Bandwidth is set absolute (<code>bandwidth 4000</code> kbit/s) or relative (<code>bandwidth pct 40</code>). The <b>sum of guarantees must fit the link</b>.</li>
-<li>Class weight <code>W_i = Bandwidth_i / Total</code>. If only some classes are active, the total is over the active ones (ERP 4000 of {ERP 4000 + Web 2000} = <b>0.67</b>).</li>
+<li>Class weight <code>W_i = Bandwidth_i / Total</code>. If only some classes are active, the total is over the active ones (ERP 4000 of {ERP 4000 + Web 2000} = <b>0.67</b>). <small><b>ERP</b> is Enterprise Resource Planning, the program that runs the company.</small></li>
 </ul>
 <p>The scheduler serves in proportion, e.g. 50:30:20 → per round 5 video, 3 ERP, 2 web packets, no class starves. The second video shows this. <b>The limit</b>: CBWFQ guarantees <b>bandwidth, not delay</b>. Voice still waits for its weighted turn, so its delay varies (jitter). Target: delay &lt; 150 ms, jitter &lt; 30 ms. The fix is a strict-priority queue, LLQ.</p>`
     },
@@ -51,13 +51,13 @@ RS.chapter("qos", "scheduling", {
       html: `
 <p><b>LLQ (Low Latency Queuing) = PQ + CBWFQ.</b> It adds one <b>strict-priority queue</b> for voice (EF) on top of CBWFQ's guaranteed classes, the best of both. For every packet: if an EF packet is waiting <b>and within its rate</b>, send it first; otherwise CBWFQ picks by weight.</p>
 <p>The key safety feature: the <b>priority queue is rate-limited (capped)</b>. Within the cap it is strict priority; <b>above the cap the excess is dropped</b>, not queued. This stops voice from starving the other classes, a priority queue <b>without</b> a cap is just PQ again. Rule of thumb: keep priority traffic below about <b>one third</b> of the link.</p>
-<p>A 10 Mbit/s design: Voice EF 20% (priority, capped at 2 Mbit/s), Video AF41 30%, ERP AF31 30%, Default 20%. 2+3+3+2 = 10, every class protected. LLQ is the <b>standard design for converged networks</b>: minimal, stable delay for voice; guaranteed bandwidth for the rest.</p>`
+<p>A 10 Mbit/s design: Voice EF 20% (priority, capped at 2 Mbit/s), Video AF41 30%, ERP AF31 30%, Default 20%. <small><b>AF41</b> is class 4 of Assured Forwarding, <b>AF31</b> is class 3.</small> 2+3+3+2 = 10, every class protected. LLQ is the <b>standard design for converged networks</b>: minimal, stable delay for voice; guaranteed bandwidth for the rest.</p>`
     },
     {
       title: "DRR, MDRR, and choosing",
       source: "Chapter 5, slides 36 to 42",
       html: `
-<p><b>DRR (Deficit Round Robin)</b> visits the queues in turn and gives each a <b>byte budget (quantum)</b> per turn, so it is <b>fair in bytes</b>, not packets, at <b>O(1)</b> cost (cheap in hardware). A <b>deficit counter (DC)</b> carries unused credit: each turn <code>DC += quantum</code>, send head packets while <code>size ≤ DC</code> (and subtract), keep the leftover for next time, and reset to 0 when the queue empties. So a <b>big packet simply waits one round</b> until it has enough credit, never lost. The quantum should be at least one MTU.</p>
+<p><b>DRR (Deficit Round Robin)</b> visits the queues in turn and gives each a <b>byte budget (quantum)</b> per turn, so it is <b>fair in bytes</b>, not packets, at <b>O(1)</b> cost (cheap in hardware). A <b>deficit counter (DC)</b> carries unused credit: each turn <code>DC += quantum</code>, send head packets while <code>size ≤ DC</code> (and subtract), keep the leftover for next time, and reset to 0 when the queue empties. So a <b>big packet simply waits one round</b> until it has enough credit, never lost. The quantum should be at least one MTU <small>(Maximum Transmission Unit: the biggest packet that the link can carry)</small>.</p>
 <p><b>MDRR (Modified DRR)</b> = DRR + a priority queue: <b>strict mode</b> (priority always first, lowest delay, risk of starvation) or <b>alternate mode</b> (priority between each DRR queue, fairer, slightly more delay).</p>
 <h4>Choosing the algorithm, from the strictest requirement</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>Requirement</th><th>Use</th></tr></thead><tbody>

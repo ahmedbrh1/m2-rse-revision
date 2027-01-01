@@ -52,7 +52,7 @@ RS.chapter("parallel", "cache-coherence", {
 <p>Caches work with shared and distributed memory alike, but a problem arises when a datum sits in <b>several caches at once</b>. In a multicore system, each core has its own cache, so one datum can exist as several copies. <b>If one core modifies its copy, the others become stale</b>, giving wrong results. That is a loss of <b>cache coherence</b>: the different caches no longer agree.</p>
 <p>A <b>coherence mechanism</b> keeps all copies correct and synchronised, using state protocols to detect stale copies and update them automatically. Any protocol must answer: how to identify invalid data, how the other caches learn their copy is invalid, and how to update it. Two approaches:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Approach</th><th>Idea</th><th>Protocols</th></tr></thead><tbody>
-<tr><td><b>Invalidation</b> (most used)</td><td>When a core writes, it <b>invalidates</b> the other caches' copies; they must re-read the correct version (a read/write of an invalid line forces a cache miss)</td><td>MSI, MESI, MESIF, MOESI</td></tr>
+<tr><td><b>Invalidation</b> (most used)</td><td>When a core writes, it <b>invalidates</b> the other caches' copies; they must re-read the correct version (a read/write of an invalid line forces a cache miss)</td><td>MSI, MESI, MESIF, MOESI. <small>The letters are the possible states of a line: Modified, Owned, Exclusive, Shared, Invalid, Forward.</small></td></tr>
 <tr><td><b>Update</b> (rare)</td><td>When a core writes, it <b>sends the new value</b> to the other caches, so all stay current</td><td>Dragon, Firefly</td></tr>
 </tbody></table></div>
 <p>The mechanism must guarantee: every read returns the most recent value, updates are seen in the right order, and synchronisation avoids conflicts/deadlocks, while limiting bus traffic and useless invalidations. The second video shows invalidation.</p>`
@@ -69,7 +69,7 @@ RS.chapter("parallel", "cache-coherence", {
 </ul>
 <p><b>MESI</b> improves MSI by adding <b>E (Exclusive)</b>: a line read when <b>no other cache has it</b> loads as Exclusive rather than Shared, which avoids a useless invalidation if the core later writes. Result: less bus traffic, higher performance; it is very common in modern CPUs and the base of MESIF and MOESI.</p>
 <p><b>MESIF</b> (Intel) adds <b>F (Forward)</b>: when a line is Shared in several caches, one is designated F and is the single cache responsible for <b>forwarding</b> it on a read request, so the others don't all reply and flood the bus.</p>
-<p><b>MOESI</b> (AMD, NUMA) adds <b>O (Owned)</b>: a cache can keep a <b>modified</b> line and serve it to others <b>without first writing it to memory</b>, cutting write-back traffic; the Owned cache is the authoritative source.</p>`
+<p><b>MOESI</b> (AMD, NUMA<small>, Non-Uniform Memory Access</small>) adds <b>O (Owned)</b>: a cache can keep a <b>modified</b> line and serve it to others <b>without first writing it to memory</b>, cutting write-back traffic; the Owned cache is the authoritative source.</p>`
     },
     {
       title: "Detection techniques, and the three levels",
@@ -95,13 +95,13 @@ RS.chapter("parallel", "cache-coherence", {
 <p>The exam describes three memories without naming them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Description</th><th>Name</th></tr></thead><tbody>
 <tr><td><b>M1 keeps the data and programs in use, and loses them without power</b></td><td>RAM</td></tr>
-<tr><td><b>M2 keeps some data for ever, even without power</b></td><td>ROM</td></tr>
+<tr><td><b>M2 keeps some data for ever, even without power</b></td><td>ROM <small>(Read-Only Memory)</small></td></tr>
 <tr><td><b>M3 is between the CPU and M1, and keeps the data used recently, in 3 levels</b></td><td>Cache</td></tr>
 </tbody></table></div>
 <ol>
 <li><b>From the closest to the CPU:</b> cache, RAM, ROM.</li>
 <li><b>The three levels:</b> L1 is the closest, the fastest and very small. L2 is in the middle. L3 is the farthest, the biggest and the slowest. Together they balance speed, capacity, energy and price.</li>
-<li><b>The frequent problem of M3:</b> <b>coherence</b>. Each core has its own cache, so one data can exist in several copies. When a core changes its copy, the others are wrong. It happens in <b>MIMD</b> machines, with shared or with distributed memory.</li>
+<li><b>The frequent problem of M3:</b> <b>coherence</b>. Each core has its own cache, so one data can exist in several copies. When a core changes its copy, the others are wrong. It happens in <b>MIMD</b> <small>(Multiple Instruction, Multiple Data)</small> machines, with shared or with distributed memory.</li>
 <li><b>The solution has three parts:</b> a <b>mechanism</b> (what to do after a change: invalidate or update), a <b>protocol</b> (the states and their rules, like MESI) and a <b>detection technique</b> (how a cache learns about the change: snooping or directory).</li>
 </ol>`
     }

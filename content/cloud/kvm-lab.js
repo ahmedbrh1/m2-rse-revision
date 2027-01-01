@@ -10,7 +10,7 @@ RS.chapter("cloud", "kvm-lab", {
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>What it is</th></tr></thead><tbody>
 <tr><td><b>KVM</b> (Kernel-based Virtual Machine)</td><td>An open-source technology inside the Linux kernel. It turns the kernel into a <b>hypervisor</b>: several isolated virtual machines run on one host</td></tr>
-<tr><td><b>libvirt</b></td><td>An open-source API, a service that runs in the background (daemon), and tools. It manages KVM, QEMU and Xen</td></tr>
+<tr><td><b>libvirt</b></td><td>An open-source API <small>(Application Programming Interface: the functions that one program offers to another program)</small>, a service that runs in the background (daemon), and tools. It manages KVM, QEMU <small>(Quick Emulator: it imitates the hardware of a computer)</small> and Xen</td></tr>
 <tr><td><b>virsh</b></td><td>The command-line tool of libvirt: virtual machines, networks and storage pools, from the terminal</td></tr>
 <tr><td><b>virt-manager</b></td><td>The same work with a graphical window</td></tr>
 <tr><td><b>virt-install</b></td><td>The command that creates a virtual machine</td></tr>
@@ -25,7 +25,7 @@ virsh shutdown lab-vm     # stop it properly</code></pre>`
       title: "Check the hardware, install, get the rights",
       source: "Lab 01, pages 2 and 3, steps 1 to 3",
       html: `
-<p><b>What you need:</b> a processor with <b>VT-x</b> (Intel) or <b>AMD-V</b> (AMD), at least 8 GB of memory and 40 GB of free disk, Ubuntu or Debian, and an account with <code>sudo</code>. If your Linux is already a virtual machine, it needs <b>nested virtualization</b>.</p>
+<p><b>What you need:</b> a processor with <b>VT-x</b> (Intel<small>, Virtualization Technology</small>) or <b>AMD-V</b> (AMD), at least 8 GB of memory and 40 GB of free disk, Ubuntu or Debian, and an account with <code>sudo</code>. If your Linux is already a virtual machine, it needs <b>nested virtualization</b>.</p>
 <h4>1. Does the processor help?</h4>
 <pre><code>$ egrep -c '(vmx|svm)' /proc/cpuinfo
 8
@@ -33,7 +33,7 @@ $ lsmod | grep kvm
 kvm_intel     344064  0
 kvm           987136  1 kvm_intel</code></pre>
 <p><code>vmx</code> is the flag of Intel VT-x, <code>svm</code> the flag of AMD-V. The first command counts the lines that contain one of them: <b>0 means no help from the processor</b>. The second one shows that the KVM modules are loaded.</p>
-<div class="extra"><p><b>Extra</b> If the answer is 0 on a recent computer, the function is often only switched off in the BIOS/UEFI. This link with the course matters: these are the same VT-x and AMD-V as in the chapter “Inside a VM”.</p></div>
+<div class="extra"><p><b>Extra</b> If the answer is 0 on a recent computer, the function is often only switched off in the BIOS/UEFI <small>(the small program that starts the computer)</small>. This link with the course matters: these are the same VT-x and AMD-V as in the chapter “Inside a VM”.</p></div>
 <h4>2. Install</h4>
 <pre><code>sudo apt update
 sudo apt install -y qemu-kvm libvirt-daemon-system libvirt-clients \\
@@ -47,14 +47,14 @@ virsh list --all                        # works without sudo</code></pre>`
       title: "Two kinds of network: NAT or bridge",
       source: "Lab 01, pages 3 and 4, steps 4 and 5",
       html: `
-<p>First look at what already exists: <code>virsh net-list --all</code> (networks), <code>virsh pool-list --all</code> (storage pools), <code>virsh net-dumpxml default</code> (the description of the default network).</p>
+<p>First look at what already exists: <code>virsh net-list --all</code> (networks), <code>virsh pool-list --all</code> (storage pools), <code>virsh net-dumpxml default</code> (the description of the default network). <small><b>NAT</b> is Network Address Translation: the machines go out through the address of the host. With a bridge, they are directly on the network.</small></p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>NAT network</th><th>Bridge</th></tr></thead><tbody>
 <tr><td>In the lab</td><td><code>lab_network</code>, on the virtual bridge <code>virbr1</code></td><td><code>br0</code>, made with <code>nmcli</code></td></tr>
-<tr><td>Address of the VM</td><td>Private, given by the DHCP of libvirt</td><td>In the network of the bridge</td></tr>
+<tr><td>Address of the VM <small>(Virtual Machine)</small></td><td>Private, given by the DHCP <small>(Dynamic Host Configuration Protocol)</small> of libvirt</td><td>In the network of the bridge</td></tr>
 <tr><td>Going out</td><td>Through the address of the host</td><td>Directly</td></tr>
 <tr><td>Reached from outside</td><td>Not directly</td><td>Like any other machine</td></tr>
 </tbody></table></div>
-<p>The lab describes the NAT network in an XML file:</p>
+<p>The lab describes the NAT network in an XML <small>(eXtensible Markup Language: a text file with tags, easy to read for a program)</small> file:</p>
 <pre><code>&lt;network&gt;
   &lt;name&gt;lab_network&lt;/name&gt;
   &lt;forward mode='nat'/&gt;
@@ -82,7 +82,7 @@ sudo virsh net-autostart lab_network       # and after each reboot</code></pre>
 qemu-img resize lab-vm-disk.qcow2 20G</code></pre>
 <p>The new disk is in the format <b>qcow2</b> and stands on a <b>backing file</b>: the Ubuntu image stays as it is, and the disk of the VM keeps only <b>what changes</b>. So ten machines can share one image.</p>
 <h4>cloud-init: who are you?</h4>
-<p>All the copies of an image are the same. <b>cloud-init</b> gives each machine its own name, its user and its SSH key at the first start. It reads two small files:</p>
+<p>All the copies of an image are the same. <b>cloud-init</b> gives each machine its own name, its user and its SSH <small>(Secure Shell: an encrypted connection to the command line of another machine)</small> key at the first start. It reads two small files:</p>
 <pre><code># user-data
 #cloud-config
 hostname: lab-vm
@@ -94,7 +94,7 @@ ssh_authorized_keys:
 # meta-data
 instance-id: lab-vm
 local-hostname: lab-vm</code></pre>
-<p>The lab puts the two files in a small ISO image (<code>genisoimage … -volid cidata …</code>). The VM sees it as a CD.</p>
+<p>The lab puts the two files in a small ISO image, <small>the copy of a CD in one file</small> (<code>genisoimage … -volid cidata …</code>). The VM sees it as a CD.</p>
 <div class="extra"><p><b>Extra</b> The password <code>student</code> is only for the lab. On a real machine, use the SSH key and no simple password.</p></div>`
     },
     {

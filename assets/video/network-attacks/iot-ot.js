@@ -4,6 +4,9 @@ RS.video("network-attacks/iot-ot", [
   "n": 1,
   "title": "A camera found on the Internet",
   "length": 79,
+  "words": [
+   "TLS"
+  ],
   "steps": [
    {
     "t": 7.14,

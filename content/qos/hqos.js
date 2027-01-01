@@ -8,13 +8,13 @@ RS.chapter("qos", "hqos", {
       title: "Why 8 queues are not enough",
       source: "Chapter 6, slides 3 to 5",
       html: `
-<p>Ordinary QoS gives an interface <b>8 queues</b> (Q0–Q7), one per <b>class</b> (BE, AF, EF, CS). But those queues are <b>shared by all users</b>, so the view is <b>class-level, not user-level</b>. Three limitations follow:</p>
+<p>Ordinary QoS gives an interface <b>8 queues</b> (Q0–Q7), one per <b>class</b> (BE, AF, EF, CS). <small><b>BE</b> is Best Effort (the default), <b>AF</b> Assured Forwarding (business data), <b>EF</b> Expedited Forwarding (voice), <b>CS</b> Class Selector (control of the network).</small> But those queues are <b>shared by all users</b>, so the view is <b>class-level, not user-level</b>. Three limitations follow:</p>
 <ol>
 <li><b>No user distinction</b>: everyone's packets share one queue per class.</li>
-<li><b>No service per user</b>: one user's VoIP competes with another user's flows, A's VoIP = B's VoIP.</li>
+<li><b>No service per user</b>: one user's VoIP <small>(Voice over IP: telephone calls)</small> competes with another user's flows, A's VoIP = B's VoIP.</li>
 <li><b>No multi-tenant isolation</b>: tenants on one port cannot be separated.</li>
 </ol>
-<p>So you cannot promise a <b>rate per customer</b>. Example: three families share one access device and one uplink, and you must guarantee <b>10 / 20 / 30 Mbit/s at the same time</b>, while family C's big download must not hurt family A's voice. Traditional QoS sees classes, not families. The fix is to add <b>user levels above the queues</b>: <b>HQoS</b>.</p>`
+<p>So you cannot promise a <b>rate per customer</b>. Example: three families share one access device and one uplink, and you must guarantee <b>10 / 20 / 30 Mbit/s at the same time</b>, while family C's big download must not hurt family A's voice. Traditional QoS sees classes, not families. The fix is to add <b>user levels above the queues</b>: <b>HQoS</b> <small>(Hierarchical Quality of Service)</small>.</p>`
     },
     {
       title: "The three levels of HQoS",
@@ -22,9 +22,9 @@ RS.chapter("qos", "hqos", {
       html: `
 <p><b>Hierarchical QoS</b> stacks QoS policies on several levels; each level has its own queues, shaper and scheduler. Traffic is scheduled bottom-up, from the flow to the port, and a rate is enforced at <b>every</b> level:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Name</th><th>Scope</th></tr></thead><tbody>
-<tr><td><b>1</b></td><td><b>Port Queue (PQ)</b></td><td>The root: one per interface. A global shaper caps the whole port (e.g. 100 Mbit/s) and schedules the subscribers.</td></tr>
-<tr><td><b>2</b></td><td><b>Subscriber Queue (SQ)</b></td><td>One per subscriber (a user, VLAN or family). Its own contract shaping (CIR/PIR) <b>isolates</b> that user from the others.</td></tr>
-<tr><td><b>3</b></td><td><b>Flow Queue (FQ)</b></td><td>The leaves: one per service (VoIP, IPTV, HSI), mapped from EF/AF41/BE, with its own scheduling and WRED. Where the packet actually waits.</td></tr>
+<tr><td><b>1</b></td><td><b>Port Queue (PQ)</b></td><td>The root: one per interface. A global shaper caps the whole port (e.g. 100 Mbit/s) and schedules the subscribers. <small>Careful: here <b>PQ</b> is Port Queue. In the chapter on scheduling, <b>PQ</b> is Priority Queuing.</small></td></tr>
+<tr><td><b>2</b></td><td><b>Subscriber Queue (SQ)</b></td><td>One per subscriber (a user, VLAN or family). <small>A <b>VLAN</b> (Virtual Local Area Network) is a separate network made inside the same switches.</small> Its own contract shaping (CIR/PIR) <b>isolates</b> that user from the others. <small><b>CIR</b> is Committed Information Rate, the guaranteed rate. <b>PIR</b> is Peak Information Rate, the maximum.</small></td></tr>
+<tr><td><b>3</b></td><td><b>Flow Queue (FQ)</b></td><td>The leaves: one per service (VoIP, IPTV, HSI), mapped from EF/AF41/BE, with its own scheduling and WRED. Where the packet actually waits. <small><b>IPTV</b> is Internet Protocol Television, <b>HSI</b> is High-Speed Internet (the web and the downloads), <b>WRED</b> is Weighted Random Early Detection (early drops, the least important packets first).</small></td></tr>
 </tbody></table></div>
 <p>So the tree is <b>Port → Subscribers → Flows</b>: one port of 100 Mbit/s, three families (10, 20, 30 Mbit/s), six flow leaves. The contracts sum to 60 ≤ 100 Mbit/s. The first video follows a packet up the three levels.</p>`
     },
@@ -32,9 +32,9 @@ RS.chapter("qos", "hqos", {
       title: "Parent and child policies",
       source: "Chapter 6, slides 12 and 19 to 23",
       html: `
-<p>HQoS is built with <b>nested MQC</b>, two policies that fit one inside the other:</p>
+<p>HQoS is built with <b>nested MQC</b> <small>(Modular QoS Command-Line Interface)</small>, two policies that fit one inside the other:</p>
 <ul>
-<li>The <b>child policy</b> is the treatment of each <b>service</b>: a classifier per service (by DSCP) and a behavior that sets the queue, shaping and WRED (EF → LLQ capped, AF41 → guaranteed, BE → WFQ remainder).</li>
+<li>The <b>child policy</b> is the treatment of each <b>service</b>: a classifier per service (by DSCP<small>, the class label in the IP header: Differentiated Services Code Point</small>) and a behavior that sets the queue, shaping and WRED (EF → LLQ capped, AF41 → guaranteed, BE → WFQ remainder). <small><b>LLQ</b> is Low Latency Queuing, a priority queue with a limit. <b>WFQ</b> is Weighted Fair Queuing, a share by weight.</small></li>
 <li>The <b>parent policy</b> is the contract of each <b>subscriber</b>: a classifier that identifies the subscriber (by VLAN), and a behavior that <b>shapes the whole subscriber</b> (<code>gts cir</code>) and <b>calls the child policy</b>.</li>
 </ul>
 <p>So the <b>parent shapes the aggregate</b>, the <b>child shares it</b>. You apply the parent on the interface, outbound. <b>Build order matters: the child must exist before the parent can call it.</b> The port itself is shaped separately (<code>qos gts any cir 100000</code>).</p>`
@@ -45,7 +45,7 @@ RS.chapter("qos", "hqos", {
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Port (PQ)</th><th>Subscriber (SQ)</th><th>Flow (FQ)</th></tr></thead><tbody>
 <tr><td><b>Shaping</b></td><td>Port rate (100 Mbit/s)</td><td>Contract (10/20/30)</td><td>Service cap (VoIP 1 Mbit/s)</td></tr>
-<tr><td><b>Scheduling</b></td><td>WFQ across subscribers</td><td>PQ + WFQ across services</td><td>FIFO inside the queue</td></tr>
+<tr><td><b>Scheduling</b></td><td>WFQ across subscribers</td><td>PQ + WFQ across services <small>(PQ is Priority Queuing here: the voice first)</small></td><td>FIFO inside the queue <small>(First In, First Out)</small></td></tr>
 <tr><td><b>Dropping</b></td><td>Tail drop / WRED on the port buffer</td><td>WRED per subscriber</td><td>WRED per colour</td></tr>
 </tbody></table></div>
 <p><b>Hierarchical scheduling</b>: the decision goes top-down (pick a subscriber, then a service), while packets flow bottom-up. <b>Hierarchical shaping</b>: one shaper per level in series, so the <b>effective rate = min(flow, subscriber, port)</b>, the <b>strictest ceiling on the path wins</b>. If a flow is capped at 6 Mbit/s inside a 10 Mbit/s subscriber on a 100 Mbit/s port, it gets <b>6 Mbit/s</b>. The second video shows this.</p>`
@@ -60,7 +60,7 @@ RS.chapter("qos", "hqos", {
 <li><b>Group Queue (GQ)</b>: groups several subscribers under <b>one policy</b> (typically a whole <b>building</b>). It sits between the port and the SQs, with its own group shaping, while each SQ keeps its own contract. A fourth control point.</li>
 </ul>
 <h4>The residential ISP design</h4>
-<p>One 100 Mbit/s uplink, three families, six services. VoIP (EF) → LLQ, IPTV (AF41) → AF, HSI (BE) → WFQ. Contracts 10 + 20 + 30 = 60 Mbit/s, leaving 40 Mbit/s spare. One parent policy lists the three subscribers; three child policies (CHILD-A/B/C) hold their services. The result: every family and every service honoured at once, voice always first, nobody able to starve a neighbour.</p>`
+<p><small>An <b>ISP</b> (Internet Service Provider) is the company that sells the Internet access.</small> One 100 Mbit/s uplink, three families, six services. VoIP (EF) → LLQ, IPTV (AF41) → AF, HSI (BE) → WFQ. Contracts 10 + 20 + 30 = 60 Mbit/s, leaving 40 Mbit/s spare. One parent policy lists the three subscribers; three child policies (CHILD-A/B/C) hold their services. The result: every family and every service honoured at once, voice always first, nobody able to starve a neighbour.</p>`
     }
   ],
 

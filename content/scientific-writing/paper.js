@@ -88,7 +88,7 @@ RS.chapter("scientific-writing", "paper", {
       html: `
 <ul>
 <li>The <b>conclusion</b> summarises the main findings, explains the contribution, and may propose future work. It does not repeat the whole paper.</li>
-<li>The <b>references</b> list the sources that are cited: articles, conference papers, books, reliable online publications. Computer science often uses the <b>IEEE</b> style, with numbers in square brackets such as [1]. The next chapter is about them.</li>
+<li>The <b>references</b> list the sources that are cited: articles, conference papers, books, reliable online publications. Computer science often uses the <b>IEEE</b> <small>(Institute of Electrical and Electronics Engineers)</small> style, with numbers in square brackets such as [1]. The next chapter is about them.</li>
 </ul>`
     },
     {

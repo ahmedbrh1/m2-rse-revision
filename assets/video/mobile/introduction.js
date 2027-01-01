@@ -36,6 +36,9 @@ RS.video("mobile/introduction", [
   "n": 2,
   "title": "From code to a phone",
   "length": 58,
+  "words": [
+   "IDE"
+  ],
   "steps": [
    {
     "t": 6.22,

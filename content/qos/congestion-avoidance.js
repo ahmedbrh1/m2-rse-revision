@@ -1,5 +1,5 @@
 RS.chapter("qos", "congestion-avoidance", {
-  lead: "Stopping a queue from ever filling up. Tail Drop punishes everyone at once; RED drops a few packets early as a warning, and WRED does it per class so the important traffic is protected.",
+  lead: "Stopping a queue from ever filling up. Tail Drop punishes everyone at once; RED (Random Early Detection) drops a few packets early as a warning, and WRED (Weighted Random Early Detection) does it per class so the important traffic is protected.",
 
   youtube: "",
 
@@ -8,11 +8,11 @@ RS.chapter("qos", "congestion-avoidance", {
       title: "Avoidance versus management",
       source: "Chapter 4, slides 3 and 4",
       html: `
-<p>Congestion happens from a <b>speed mismatch</b> (1 Gbit/s LAN → 100 Mbit/s WAN), <b>aggregation</b> (many inputs into one output), or a <b>burst</b>. A buffer absorbs a transient but does not create capacity, so latency, jitter and loss all rise.</p>
+<p>Congestion happens from a <b>speed mismatch</b> (1 Gbit/s LAN → 100 Mbit/s WAN), <b>aggregation</b> (many inputs into one output), or a <b>burst</b>. <small><b>LAN</b> is Local Area Network, the network inside the building. <b>WAN</b> is Wide Area Network, the slower link to the other sites.</small> A buffer absorbs a transient but does not create capacity, so latency, jitter and loss all rise.</p>
 <p>There are two complementary responses:</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Avoidance (this chapter)</th><th>Management (next chapter)</th></tr></thead><tbody>
 <tr><td>When</td><td><b>Before</b> saturation</td><td><b>During</b> saturation</td></tr>
-<tr><td>Action</td><td>Drop early (RED / WRED)</td><td>Schedule the queues (FIFO, PQ, WFQ…)</td></tr>
+<tr><td>Action</td><td>Drop early (RED / WRED)</td><td>Schedule the queues (FIFO, PQ, WFQ…). <small><b>FIFO</b>: First In, First Out. <b>PQ</b>: Priority Queuing. <b>WFQ</b>: Weighted Fair Queuing.</small></td></tr>
 <tr><td>Target</td><td>TCP flows</td><td>All classes</td></tr>
 </tbody></table></div>
 <p>Like a <b>progressive speed limit</b> (avoidance) versus a <b>red light</b> (management). This chapter is avoidance.</p>`
@@ -21,7 +21,7 @@ RS.chapter("qos", "congestion-avoidance", {
       title: "Why Tail Drop is bad for TCP",
       source: "Chapter 4, slides 5 to 9",
       html: `
-<p>TCP grows its window (<b>cwnd</b>) until it loses a packet, then halves it, the <b>sawtooth</b>. <b>Tail Drop</b> means: when the queue is full, every new packet is rejected. That creates four problems:</p>
+<p>TCP grows its window (<b>cwnd</b><small>, congestion window: how much TCP sends before it waits for an answer</small>) until it loses a packet, then halves it, the <b>sawtooth</b>. <b>Tail Drop</b> means: when the queue is full, every new packet is rejected. That creates four problems:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Problem</th><th>Why</th></tr></thead><tbody>
 <tr><td><b>P1 Global synchronisation</b></td><td>Many TCP flows lose at the same instant, all cut cwnd together, then all rise together → the link is <b>underused</b></td></tr>
 <tr><td><b>P2 Indiscriminate drop</b></td><td>Tail Drop is blind to class: a voice packet is discarded exactly like a backup packet</td></tr>
@@ -58,14 +58,14 @@ RS.chapter("qos", "congestion-avoidance", {
       title: "WRED: a curve per class",
       source: "Chapter 4, slides 17 to 22",
       html: `
-<p>Plain RED has one flaw: <b>one curve for all traffic</b>, so it still cannot protect voice over backup (problem P2 remains), and it does nothing for UDP. <b>WRED (Weighted RED)</b> adds priority: <b>one curve per colour / DSCP / class</b>.</p>
+<p>Plain RED has one flaw: <b>one curve for all traffic</b>, so it still cannot protect voice over backup (problem P2 remains), and it does nothing for UDP. <b>WRED (Weighted RED)</b> adds priority: <b>one curve per colour / DSCP / class</b> <small>(DSCP, Differentiated Services Code Point: the class label in the IP header)</small>.</p>
 <ul>
 <li><b>Green</b> (important): high thresholds, low maxp → <b>protected</b>, dropped last.</li>
 <li><b>Yellow</b>: intermediate.</li>
 <li><b>Red</b> (out-of-profile): low thresholds, high maxp → <b>sacrificed first</b>.</li>
 </ul>
-<p>The colours come from the marking/policing of the previous chapters: <b>AFx1 = green, AFx2 = yellow, AFx3 = red</b>, and <b>EF</b> gets a very low drop probability. The second video shows the three curves at work.</p>
-<p>On a Huawei device, a <b>drop-profile</b> holds one class's thresholds (<code>min / max / maxp</code>), referenced in the <code>traffic behavior</code> (MQC). Example profiles: VoIP 90/100/2%, ERP 60/90/10%, Best-Effort 30/60/40%. The backup is dropped early and hard, so it slows down first and gives bandwidth to the critical classes.</p>
+<p>The colours come from the marking/policing of the previous chapters: <b>AFx1 = green, AFx2 = yellow, AFx3 = red</b> <small>(AF, Assured Forwarding: the business data; the last number is the drop level)</small>, and <b>EF</b> <small>(Expedited Forwarding: the voice)</small> gets a very low drop probability. The second video shows the three curves at work.</p>
+<p>On a Huawei device, a <b>drop-profile</b> holds one class's thresholds (<code>min / max / maxp</code>), referenced in the <code>traffic behavior</code> (MQC<small>, Modular QoS Command-Line Interface</small>). Example profiles: VoIP <small>(Voice over IP: telephone calls)</small> 90/100/2%, ERP <small>(Enterprise Resource Planning: the program that runs the company)</small> 60/90/10%, Best-Effort 30/60/40%. The backup is dropped early and hard, so it slows down first and gives bandwidth to the critical classes.</p>
 <div class="extra"><p><b>Note.</b> RED and WRED only help <b>TCP</b>, which slows down after a loss. <b>UDP has no congestion control</b>, so an early drop just loses a packet without reducing the load, which is why voice (UDP) is protected with a near-zero drop curve, not disciplined by RED.</p></div>`
     }
   ],

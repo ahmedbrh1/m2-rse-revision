@@ -4,6 +4,9 @@ RS.video("parallel/mpi-labs", [
   "n": 1,
   "title": "A token around the ring",
   "length": 66,
+  "words": [
+   "MPI"
+  ],
   "steps": [
    {
     "t": 9.95,
@@ -36,6 +39,9 @@ RS.video("parallel/mpi-labs", [
   "n": 2,
   "title": "Scatter, add, reduce",
   "length": 57,
+  "words": [
+   "MPI"
+  ],
   "steps": [
    {
     "t": 7.91,

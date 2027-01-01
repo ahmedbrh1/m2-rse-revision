@@ -4,6 +4,10 @@ RS.video("qos/policing-shaping", [
   "n": 1,
   "title": "The token bucket",
   "length": 73,
+  "words": [
+   "CBS",
+   "CIR"
+  ],
   "steps": [
    {
     "t": 7.27,
@@ -41,6 +45,10 @@ RS.video("qos/policing-shaping", [
   "n": 2,
   "title": "Policing or shaping: the same burst",
   "length": 64,
+  "words": [
+   "CAR",
+   "GTS"
+  ],
   "steps": [
    {
     "t": 9.13,

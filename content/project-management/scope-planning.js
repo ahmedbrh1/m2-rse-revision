@@ -30,7 +30,7 @@ RS.chapter("project-management", "scope-planning", {
       title: "WBS: cut the project into pieces",
       source: "Course, chapter 3, part b",
       html: `
-<p>The <b>WBS</b> (Work Breakdown Structure) cuts a parent project into child tasks, and these into sub-tasks. It comes from the <b>PMBOK</b> guide of the PMI. In French it is also called <b>OTP</b> (organigramme des tâches du projet) or <b>SDP</b> (structure de découpage du projet).</p>
+<p>The <b>WBS</b> (Work Breakdown Structure) cuts a parent project into child tasks, and these into sub-tasks. It comes from the <b>PMBOK</b> guide of the PMI <small>(Project Management Body of Knowledge; Project Management Institute)</small>. In French it is also called <b>OTP</b> (organigramme des tâches du projet) or <b>SDP</b> (structure de découpage du projet).</p>
 <ul>
 <li><b>What it is for:</b> give a structure to the project, see it as a whole, show all the deliverables and the tasks.</li>
 <li><b>Its shapes:</b> a chart (the most common), a mind map, a list, or a plan.</li>
@@ -85,7 +85,7 @@ RS.chapter("project-management", "scope-planning", {
 <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>How</th></tr></thead><tbody>
 <tr><td><b>By analogy</b> (par analogie)</td><td>Use the data of similar projects from the past.</td></tr>
 <tr><td><b>Parametric</b> (paramétrique)</td><td>Use a mathematical model, for example hours per unit.</td></tr>
-<tr><td><b>Three points</b> (trois points, PERT)</td><td>Weighted average of three scenarios: optimistic, most probable, pessimistic.</td></tr>
+<tr><td><b>Three points</b> (trois points, PERT<small>, Program Evaluation and Review Technique</small>)</td><td>Weighted average of three scenarios: optimistic, most probable, pessimistic.</td></tr>
 <tr><td><b>Bottom-up</b> (ascendante)</td><td>Cut the task into small elements, estimate each one, add them up.</td></tr>
 </tbody></table></div>
 <p>The formulas, with O optimistic, M most probable, P pessimistic:</p>
@@ -101,13 +101,13 @@ Variance               ((P − O) ÷ 6)²</code></pre>
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Diagram</th><th>What to remember</th></tr></thead><tbody>
 <tr><td><b>Network diagram</b> (diagramme réseau)</td><td>Boxes for the tasks, arrows for the sequence.</td></tr>
-<tr><td><b>Arrow diagram</b> (diagramme fléché, ADM)</td><td><b>The arrow is the activity.</b> Its tail is the start, its head is the end. A longer arrow means a longer task.</td></tr>
-<tr><td><b>Precedence diagram</b> (diagramme de priorité, PDM; méthode des potentiels)</td><td><b>The box is the activity.</b> The arrow is the link, with the four kinds: FS, SS, FF, SF. The tools of today use it.</td></tr>
+<tr><td><b>Arrow diagram</b> (diagramme fléché, ADM<small>, Arrow Diagram Method</small>)</td><td><b>The arrow is the activity.</b> Its tail is the start, its head is the end. A longer arrow means a longer task.</td></tr>
+<tr><td><b>Precedence diagram</b> (diagramme de priorité, PDM<small>, Precedence Diagram Method</small>; méthode des potentiels)</td><td><b>The box is the activity.</b> The arrow is the link, with the four kinds: FS, SS, FF, SF <small>(finish to start, start to start, finish to finish, start to finish)</small>. The tools of today use it.</td></tr>
 <tr><td><b>Gantt chart</b></td><td>One bar per task on a time scale. By Henry Gantt (1861–1919). Shows the progress and the work of each person, and is easy to change.</td></tr>
 <tr><td><b>PERT</b> (Program Evaluation and Review Technique)</td><td>Created by the <b>US Navy</b> for the <b>Polaris</b> missiles, in <b>1956</b>. The task is an arrow between two stages.</td></tr>
 <tr><td><b>Critical path method</b> (chemin critique, CPM)</td><td>Finds the chain of tasks that decides the total duration. It is in the PMBOK.</td></tr>
 </tbody></table></div>
-<p>Software named in the course: Microsoft Project, Gantt Project, Open Workbench, PMW, GPM, Asana, Trello.</p>`
+<p>Software named in the course: Microsoft Project, Gantt Project, Open Workbench, PMW <small>(Project Management Workbench)</small>, GPM <small>(Galaxys Project Management)</small>, Asana, Trello.</p>`
     },
     {
       title: "Gantt, exercise 1: read the constraints",

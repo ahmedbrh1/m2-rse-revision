@@ -4,6 +4,9 @@ RS.video("qos/congestion-avoidance", [
   "n": 1,
   "title": "Tail drop or RED",
   "length": 82,
+  "words": [
+   "RED"
+  ],
   "steps": [
    {
     "t": 6.65,
@@ -41,6 +44,15 @@ RS.video("qos/congestion-avoidance", [
   "n": 2,
   "title": "WRED protects the important class",
   "length": 59,
+  "words": [
+   "WRED",
+   "RED",
+   "VoIP",
+   "EF",
+   "ERP",
+   "AF31",
+   "BE"
+  ],
   "steps": [
    {
     "t": 8.25,

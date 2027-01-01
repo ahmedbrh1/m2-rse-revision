@@ -4,6 +4,11 @@ RS.video("parallel/misd", [
   "n": 1,
   "title": "MISD: the class that almost nobody built",
   "length": 76,
+  "words": [
+   "MISD",
+   "SIMD",
+   "MIMD"
+  ],
   "steps": [
    {
     "t": 9.04,
@@ -36,6 +41,9 @@ RS.video("parallel/misd", [
   "n": 2,
   "title": "Message passing: nothing is shared",
   "length": 80,
+  "words": [
+   "MPI"
+  ],
   "steps": [
    {
     "t": 7.78,

@@ -4,6 +4,9 @@ RS.video("parallel/evolution", [
   "n": 1,
   "title": "Five generations of computers",
   "length": 91,
+  "words": [
+   "ENIAC"
+  ],
   "steps": [
    {
     "t": 10.89,

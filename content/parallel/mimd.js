@@ -1,5 +1,5 @@
 RS.chapter("parallel", "mimd", {
-  lead: "The architecture that runs the modern world. Independent processors, each on its own instructions and data. Shared vs distributed memory, SMP and clusters, bus vs network topologies, and the UMA / NUMA memory models.",
+  lead: "The architecture that runs the modern world. Independent processors, each on its own instructions and data. Shared vs distributed memory, SMP (equal processors with one memory) and clusters, bus vs network topologies, and the UMA / NUMA memory models (the same access time for all, or not).",
 
   youtube: "",
 
@@ -19,14 +19,14 @@ RS.chapter("parallel", "mimd", {
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Shared memory</th><th>Distributed memory</th></tr></thead><tbody>
 <tr><td><b>Principle</b></td><td>All processors access one common memory</td><td>Each processor has its own local memory; no direct access to others</td></tr>
 <tr><td><b>Communication</b></td><td>Through the shared memory; sync with <b>semaphores, locks, barriers</b></td><td>By <b>message passing</b> (send/receive)</td></tr>
-<tr><td><b>Advantages</b></td><td>Global address space (easy to program), fast data sharing</td><td>Scalable (just add nodes), no memory-access conflicts, good for HPC</td></tr>
+<tr><td><b>Advantages</b></td><td>Global address space (easy to program), fast data sharing</td><td>Scalable (just add nodes), no memory-access conflicts, good for HPC <small>(High-Performance Computing: very large calculations on very fast machines)</small></td></tr>
 <tr><td><b>Disadvantages</b></td><td>Poor scalability (each new CPU adds memory traffic); <b>cache coherence</b> problem</td><td>Slower communication (network), harder to program, risk of inconsistency</td></tr>
 </tbody></table></div>
 <p>The first video contrasts the two. A hybrid memory (shared + distributed) is also possible, and is the modern trend.</p>
-<p>Examples of the course (Chapter 3, p. 7). Shared memory: servers with Intel Xeon or AMD EPYC, SGI Origin 2000, IBM Power Systems. Distributed memory: Linux clusters with MPI, IBM Blue Gene, Cray XT5.</p>
+<p>Examples of the course (Chapter 3, p. 7). Shared memory: servers with Intel Xeon or AMD EPYC, SGI <small>(Silicon Graphics)</small> Origin 2000, IBM Power Systems. Distributed memory: Linux clusters with MPI <small>(Message Passing Interface: the library that sends messages between processes)</small>, IBM Blue Gene, Cray XT5.</p>
 <p><b>“Hybrid” has two meanings</b> (Chapter 3, p. 8):</p>
 <ul>
-<li><b>Hardware</b>: different processors in one machine, for example CPU + GPU, or FPGA and AI coprocessors. The supercomputer <b>Frontier</b> combines CPUs and GPUs of AMD.</li>
+<li><b>Hardware</b>: different processors in one machine, for example CPU + GPU, or FPGA and AI coprocessors. <small><b>GPU</b> is Graphics Processing Unit, the processor of a graphics card. <b>FPGA</b> is Field-Programmable Gate Array, a chip whose circuits can be programmed.</small> The supercomputer <b>Frontier</b> combines CPUs and GPUs of AMD.</li>
 <li><b>Programming</b>: in a cluster, each node uses <b>OpenMP</b> on its shared memory, and the nodes talk to each other with <b>MPI</b>.</li>
 </ul>`
     },
@@ -35,7 +35,7 @@ RS.chapter("parallel", "mimd", {
       source: "Course, Chapter 6, pp. 8–9, 12–15",
       html: `
 <p><b>SMP (Symmetric MultiProcessing)</b> is the classic shared-memory MIMD: several <b>identical</b> processors share the <b>same main memory and the same OS</b>, with equal (symmetric) access to memory and devices. Examples: multiprocessor servers (Dell PowerEdge, HP ProLiant), modern multicore chips (Core i7, Ryzen), workstations. Simple to program and great for multithreaded code, but limited in scalability and needing careful cache coherence.</p>
-<p>A <b>cluster</b> is the classic distributed-memory MIMD: several <b>autonomous machines (nodes)</b> linked by a fast network, cooperating on one parallel job. The work is split into sub-tasks, each node computes a part, nodes exchange data by message passing, and partial results are combined. Components: a <b>master node</b> (coordinates and collects), <b>compute nodes</b> (CPU/GPU), an interconnect (Ethernet, <b>InfiniBand</b>), shared storage, OS + middleware, and parallel tools (<b>PVM, MPI</b>). Clusters give high power at modest cost, scale easily, and stay up if a node fails. Examples: <b>Beowulf</b> clusters, MPI clusters, Hadoop/Spark (Big Data).</p>`
+<p>A <b>cluster</b> is the classic distributed-memory MIMD: several <b>autonomous machines (nodes)</b> linked by a fast network, cooperating on one parallel job. The work is split into sub-tasks, each node computes a part, nodes exchange data by message passing, and partial results are combined. Components: a <b>master node</b> (coordinates and collects), <b>compute nodes</b> (CPU/GPU), an interconnect (Ethernet, <b>InfiniBand</b>), shared storage, OS + middleware, and parallel tools (<b>PVM, MPI</b><small>; PVM is Parallel Virtual Machine</small>). Clusters give high power at modest cost, scale easily, and stay up if a node fails. Examples: <b>Beowulf</b> clusters, MPI clusters, Hadoop/Spark (Big Data).</p>`
     },
     {
       title: "Classifying MIMD by connectivity",
@@ -82,7 +82,7 @@ RS.chapter("parallel", "mimd", {
       title: "Practice: the driving assistant",
       source: "Test of TD, exercise 2, with its correction",
       html: `
-<p>A car treats four sources at the same time: camera, radar, LiDAR and GPS.</p>
+<p>A car treats four sources at the same time: camera, radar, LiDAR <small>(Light Detection and Ranging: it measures distances with a laser)</small> and GPS.</p>
 <ol>
 <li><b>Why is parallelism necessary?</b> To react in time. One treatment after the other would be too slow.</li>
 <li><b>Data or control parallelism?</b> Control: each task is different (recognise images, calculate distances, analyse space, find the position).</li>

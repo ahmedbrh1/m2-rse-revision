@@ -4,6 +4,11 @@ RS.video("cloud/service-models", [
   "n": 1,
   "title": "IaaS, PaaS, SaaS: who manages what?",
   "length": 86,
+  "words": [
+   "IaaS",
+   "PaaS",
+   "SaaS"
+  ],
   "steps": [
    {
     "t": 9.44,

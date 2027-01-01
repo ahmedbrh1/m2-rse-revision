@@ -4,6 +4,14 @@ RS.video("qos/scheduling", [
   "n": 1,
   "title": "Strict priority starves, LLQ repairs it",
   "length": 70,
+  "words": [
+   "LLQ",
+   "EF",
+   "AF",
+   "BE",
+   "PQ",
+   "CBWFQ"
+  ],
   "steps": [
    {
     "t": 6.52,
@@ -41,6 +49,11 @@ RS.video("qos/scheduling", [
   "n": 2,
   "title": "CBWFQ: a fair share for every class",
   "length": 52,
+  "words": [
+   "CBWFQ",
+   "ERP",
+   "LLQ"
+  ],
   "steps": [
    {
     "t": 8.72,

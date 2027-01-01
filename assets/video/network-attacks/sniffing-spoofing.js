@@ -4,6 +4,11 @@ RS.video("network-attacks/sniffing-spoofing", [
   "n": 1,
   "title": "ARP poisoning: getting in the middle",
   "length": 114,
+  "words": [
+   "ARP",
+   "MAC",
+   "VLAN"
+  ],
   "steps": [
    {
     "t": 7.33,
@@ -51,6 +56,12 @@ RS.video("network-attacks/sniffing-spoofing", [
   "n": 2,
   "title": "A rogue DHCP server, then a false DNS answer",
   "length": 101,
+  "words": [
+   "DHCP",
+   "DNS",
+   "ACK",
+   "802.1X"
+  ],
   "steps": [
    {
     "t": 9.45,

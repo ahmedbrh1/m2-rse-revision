@@ -4,6 +4,12 @@ RS.video("qos/classification-marking", [
   "n": 1,
   "title": "Look closely once, then trust the mark",
   "length": 59,
+  "words": [
+   "MF",
+   "BA",
+   "DSCP",
+   "EF"
+  ],
   "steps": [
    {
     "t": 8.61,
@@ -36,6 +42,11 @@ RS.video("qos/classification-marking", [
   "n": 2,
   "title": "The trust boundary",
   "length": 56,
+  "words": [
+   "EF",
+   "DSCP",
+   "BE"
+  ],
   "steps": [
    {
     "t": 7.63,

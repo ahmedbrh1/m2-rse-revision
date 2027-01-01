@@ -4,6 +4,10 @@ RS.video("network-attacks/denial-of-service", [
   "n": 1,
   "title": "SYN flood: the table fills up",
   "length": 117,
+  "words": [
+   "SYN",
+   "ACK"
+  ],
   "steps": [
    {
     "t": 7.31,
@@ -56,6 +60,10 @@ RS.video("network-attacks/denial-of-service", [
   "n": 2,
   "title": "Random names: the site works, nobody finds it",
   "length": 90,
+  "words": [
+   "DNS",
+   "TTL"
+  ],
   "steps": [
    {
     "t": 7.29,

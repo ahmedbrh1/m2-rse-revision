@@ -131,6 +131,19 @@ pre code { font: inherit; overflow-wrap: normal; }
 .extra p:last-child { margin: 0; }
 .open { color: var(--good); font-weight: 600; } .closed { color: var(--bad); font-weight: 600; } .filtered { color: var(--warn); font-weight: 600; }
 
+/* short forms (words.js). First use: the meaning in brackets, a little softer than the sentence. Later: a dotted line, and the meaning opens with a touch. */
+.prose small { font-size: .95em; font-weight: 400; color: var(--dim); }
+.prose small b { font-weight: 600; }
+@media (min-width: 740px) { .prose td.short { white-space: nowrap; } }
+.w { text-decoration: underline dotted 1.5px color-mix(in srgb, currentColor 60%, transparent); text-underline-offset: 4px; cursor: help; }
+.w[data-on] { text-decoration: underline solid 2px var(--module); }
+.meaning { position: absolute; z-index: 9; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 12px 16px 13px 22px; background: var(--night); color: #f2f2f0; box-shadow: inset 6px 0 var(--module), 0 12px 32px rgba(0,0,0,.3); font-size: 15px; line-height: 1.4; }
+.meaning b { display: block; }
+.terms { border: 1px solid var(--hair); border-bottom: 0; }
+.terms summary { padding: 13px 18px; cursor: pointer; } .terms summary span { color: var(--dim); } .terms summary:hover { background: var(--panel); }
+.terms dl { margin: 0; padding: 4px 18px 14px; columns: 2; column-gap: 40px; font-size: 15.5px; line-height: 1.45; }
+.terms dl div { break-inside: avoid; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0 12px; padding: 6px 0; } .terms dt { font-weight: 700; } .terms dd { margin: 0; color: var(--dim); } .terms dd b { color: var(--ink); font-weight: 600; }
+
 /* video player */
 .screen { margin-top: 18px; background: #0b0b12; box-shadow: inset 6px 0 var(--module); }
 .screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0b12; }
@@ -191,7 +204,7 @@ button:disabled { opacity: .45; cursor: default; }
 }
 @media (max-width: 760px) {
   .cheat { grid-template-columns: minmax(0, 1fr); padding: 16px; }
-  .toc { columns: 1; }
+  .toc, .terms dl { columns: 1; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -219,4 +232,4 @@ button:disabled { opacity: .45; cursor: default; }
 }
 @media (max-width: 360px) { .cheat td:first-child { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media print { .tabs, .controls, .topbar, .scene, .stripes { display: none; } .shell { display: block; } }
+@media print { .tabs, .controls, .topbar, .meaning, .scene, .stripes { display: none; } .shell { display: block; } }

@@ -53,7 +53,7 @@ RS.chapter("project-management", "organisation", {
 <li><b>Identify the needs</b>: list people, equipment, tools, budget.</li>
 <li><b>Estimate the quantities</b>, or the working time, for each task.</li>
 <li><b>Check the availability</b>: do we have them, or must we hire or buy?</li>
-<li><b>Assign the roles</b>, with a tool such as the RACI matrix.</li>
+<li><b>Assign the roles</b>, with a tool such as the RACI <small>(Responsible, Accountable, Consulted, Informed: who does what for each task)</small> matrix.</li>
 <li><b>Make a load plan</b> (plan de charge): a <b>histogram</b> that shows the work of each person, so that nobody is overloaded.</li>
 </ol>
 <p><b>What a good plan gives:</b> optimisation (less waste), anticipation (no delay because something is missing), well-being (less stress and overload).</p>`

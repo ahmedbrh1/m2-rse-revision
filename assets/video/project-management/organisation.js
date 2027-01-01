@@ -4,6 +4,9 @@ RS.video("project-management/organisation", [
   "n": 1,
   "title": "RACI: one letter for each person",
   "length": 78,
+  "words": [
+   "RACI"
+  ],
   "steps": [
    {
     "t": 7.06,

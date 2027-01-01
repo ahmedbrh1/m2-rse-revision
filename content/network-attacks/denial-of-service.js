@@ -15,10 +15,10 @@ RS.chapter("network-attacks", "denial-of-service", {
 <ul>
 <li><b>Attacker</b>: starts the attack, often from a command-and-control (C&amp;C) server.</li>
 <li><b>Victim</b>: the service or the network that becomes unavailable.</li>
-<li><b>Mediators</b> (optional): hacked machines, often IoT devices, that send or amplify the traffic. Together they form a <b>botnet</b>.</li>
+<li><b>Mediators</b> (optional): hacked machines, often IoT <small>(Internet of Things: everyday objects on the network, such as cameras, sensors and watches)</small> devices, that send or amplify the traffic. Together they form a <b>botnet</b>.</li>
 </ul>
 <p><b>Exam question:</b> why can these attacks succeed when the software has no vulnerability? Because they use up finite resources and normal protocol behaviour. Correct code still has a limited capacity.</p>
-<p><b>A short history.</b> Known cases go back to the <b>Panix</b> attack in 1996 and the <b>Mafiaboy</b> attacks in 2000, which stopped big sites such as Yahoo and CNN for a time. Then came the <b>distributed</b> attack (DDoS), sent from many hacked machines together. Today, a DoS is often one part of a larger campaign, with ransomware, extortion or false information.</p>`
+<p><b>A short history.</b> Known cases go back to the <b>Panix</b> attack in 1996 and the <b>Mafiaboy</b> attacks in 2000, which stopped big sites such as Yahoo and CNN for a time. Then came the <b>distributed</b> attack (DDoS<small>, Distributed Denial of Service</small>), sent from many hacked machines together. Today, a DoS is often one part of a larger campaign, with ransomware, extortion or false information.</p>`
     },
     {
       title: "The scenario: four incidents, one morning",
@@ -27,10 +27,10 @@ RS.chapter("network-attacks", "denial-of-service", {
 <p>A university runs its exams on an online platform: a web front end, an application tier and a database. A hosting company protects it with its edge network, and also runs the name server of the domain. 4,000 students work from 09:00 to 11:00, many of them behind a few shared campus addresses.</p>
 <p>All of this is a simulation. These are the records:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Incident</th><th>What was recorded</th><th>Effect</th></tr></thead><tbody>
-<tr><td><b>I1</b>, 08:55</td><td>240,000 TCP SYN per minute, about 3,000 source addresses, no connection completed</td><td>Front end unreachable</td></tr>
+<tr><td><b>I1</b>, 08:55</td><td>240,000 TCP SYN <small>(synchronise: the TCP flag that asks to open a connection)</small> per minute, about 3,000 source addresses, no connection completed</td><td>Front end unreachable</td></tr>
 <tr><td><b>I2</b>, 09:40</td><td>1,100 login requests (HTTP POST) per minute, 12 addresses, all completed normally</td><td>Pages time out</td></tr>
 <tr><td><b>I3</b>, 10:05</td><td>320 search requests in one minute, 1 outside address, 40 MB per answer</td><td>Errors</td></tr>
-<tr><td><b>I4</b>, 10:30</td><td>120,000 DNS queries per second, through 2,000 public resolvers, each for a different name that does not exist</td><td>Name not found</td></tr>
+<tr><td><b>I4</b>, 10:30</td><td>120,000 DNS <small>(Domain Name System: it translates names such as example.com into IP addresses)</small> queries per second, through 2,000 public resolvers, each for a different name that does not exist</td><td>Name not found</td></tr>
 </tbody></table></div>
 <p>For each one, ask the same question: <b>which resource ran out?</b> The answer gives you the category and the defence.</p>`
     },
@@ -39,8 +39,8 @@ RS.chapter("network-attacks", "denial-of-service", {
       source: "Chapter 2-4, slides 8 to 10",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Vector</th><th>What runs out</th><th>Examples in the lecture</th></tr></thead><tbody>
-<tr><td><b>Volume-based</b></td><td>Bandwidth, or the capacity of the routers</td><td>UDP flood, ICMP flood (Ping flood, Smurf)</td></tr>
-<tr><td><b>Protocol-based</b></td><td>State kept by a server or a firewall, or a weakness of a protocol</td><td>SYN flood, Ping of Death, ACK flood</td></tr>
+<tr><td><b>Volume-based</b></td><td>Bandwidth, or the capacity of the routers</td><td>UDP flood, ICMP <small>(Internet Control Message Protocol: the small service messages of IP, used by ping)</small> flood (Ping flood, Smurf)</td></tr>
+<tr><td><b>Protocol-based</b></td><td>State kept by a server or a firewall, or a weakness of a protocol</td><td>SYN flood, Ping of Death, ACK <small>(acknowledge: the TCP flag that says “received”)</small> flood</td></tr>
 <tr><td><b>Application-layer</b></td><td>Threads, CPU, memory, database of the application</td><td>HTTP flood, Slowloris, DNS amplification</td></tr>
 </tbody></table></div>
 <ul>
@@ -138,9 +138,9 @@ RS.chapter("network-attacks", "denial-of-service", {
       title: "Classify by layer and by source",
       source: "Chapter 2-4, slides 11 and 12; TD3 exercise 1, question 1",
       html: `
-<div class="scroll"><table class="stack"><thead><tr><th>OSI layer</th><th>Attack</th><th>Mechanism</th></tr></thead><tbody>
+<div class="scroll"><table class="stack"><thead><tr><th>OSI layer <small>(Open Systems Interconnection: the model with seven layers)</small></th><th>Attack</th><th>Mechanism</th></tr></thead><tbody>
 <tr><td>Physical</td><td>Jamming</td><td>Disturbs the signal</td></tr>
-<tr><td>Data link</td><td>MAC flooding</td><td>Fills the MAC table of the switch</td></tr>
+<tr><td>Data link</td><td>MAC <small>(Media Access Control: the hardware address of a network card)</small> flooding</td><td>Fills the MAC table of the switch</td></tr>
 <tr><td>Network</td><td>ICMP flood, IP spoofing</td><td>Abuses addressing and routing</td></tr>
 <tr><td>Transport</td><td>SYN flood, UDP flood</td><td>Uses up sessions or ports</td></tr>
 <tr><td>Application</td><td>HTTP flood, Slowloris, DNS amplification</td><td>Abuses the meaning of the protocol</td></tr>
@@ -149,7 +149,7 @@ RS.chapter("network-attacks", "denial-of-service", {
 <ul>
 <li><b>Single-source DoS</b>: one machine, often easy to trace.</li>
 <li><b>Distributed DoS</b> (DDoS): many hacked machines, a botnet.</li>
-<li><b>Reflected or amplified DDoS</b>: the traffic comes from innocent servers, for example DNS or NTP.</li>
+<li><b>Reflected or amplified DDoS</b>: the traffic comes from innocent servers, for example DNS or NTP <small>(Network Time Protocol: it gives the exact time to the machines)</small>.</li>
 </ul>
 <p>The four incidents:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Incident</th><th>Vector</th><th>Layer</th><th>Source</th></tr></thead><tbody>
@@ -166,10 +166,10 @@ RS.chapter("network-attacks", "denial-of-service", {
       html: `
 <p>Know what each one does and where it belongs. Nothing here is a recipe: using them outside your own lab is illegal and stops real services.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>What it does</th><th>Type in the lecture</th></tr></thead><tbody>
-<tr><td><b>LOIC</b></td><td>Floods TCP or UDP, graphical</td><td>Volume-based</td></tr>
-<tr><td><b>HOIC</b></td><td>HTTP flood with “booster” scripts, passes simple filters</td><td>Application-layer</td></tr>
+<tr><td><b>LOIC</b> <small>(Low Orbit Ion Cannon)</small></td><td>Floods TCP or UDP, graphical</td><td>Volume-based</td></tr>
+<tr><td><b>HOIC</b> <small>(High Orbit Ion Cannon)</small></td><td>HTTP flood with “booster” scripts, passes simple filters</td><td>Application-layer</td></tr>
 <tr><td><b>Trinoo</b></td><td>Early distributed attack with C&amp;C</td><td>Protocol-based</td></tr>
-<tr><td><b>TFN2K</b></td><td>Floods with several protocols, spoofing and encryption</td><td>Mixed</td></tr>
+<tr><td><b>TFN2K</b> <small>(Tribe Flood Network 2000)</small></td><td>Floods with several protocols, spoofing and encryption</td><td>Mixed</td></tr>
 <tr><td><b>hping3</b></td><td>Builds custom packets; also used for network tests</td><td>Protocol-based</td></tr>
 <tr><td><b>MHDDoS</b></td><td>Several vectors, amplification, evasion</td><td>Mixed</td></tr>
 <tr><td><b>Slowloris</b></td><td>HTTP headers that never end</td><td>Application-layer</td></tr>
@@ -184,7 +184,7 @@ RS.chapter("network-attacks", "denial-of-service", {
 <tr><td><b>Anomaly-based</b></td><td>Learns what is normal, then reports differences: packet rate, flow duration, entropy of source addresses</td><td>Extra: a real crowd can also look abnormal</td></tr>
 <tr><td><b>Hybrid</b></td><td>Uses both, for better precision and recall</td><td>Extra: more work to run</td></tr>
 </tbody></table></div>
-<p><b>Entropy</b> measures how random something is. If traffic suddenly comes from thousands of new addresses, the entropy of the sources rises. If one address dominates, it falls. Machine learning models can also find abnormal traffic: supervised (SVM, decision trees, CNN) or unsupervised (K-Means, autoencoders).</p>
+<p><b>Entropy</b> measures how random something is. If traffic suddenly comes from thousands of new addresses, the entropy of the sources rises. If one address dominates, it falls. Machine learning models can also find abnormal traffic: supervised (SVM, decision trees, CNN) or unsupervised (K-Means, autoencoders). <small><b>SVM</b> is Support Vector Machine, <b>CNN</b> is Convolutional Neural Network: two ways to learn from examples.</small></p>
 <h4>On the server of I1</h4>
 <div class="extra"><p><b>Extra</b> On Linux, this command lists the half-open connections. The output comes from our fictional lab.</p></div>
 <pre><code>$ ss -tan state syn-recv
@@ -200,14 +200,14 @@ Recv-Q Send-Q  Local Address:Port   Peer Address:Port
       source: "Chapter 2-4, slide 15; TD3 exercise 1, questions 2, 4, 7 and 9",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Defence</th><th>What it does</th></tr></thead><tbody>
-<tr><td>Network</td><td><b>Ingress and egress filtering</b> (RFC 2827)</td><td>Blocks packets with a forged source address, near their origin</td></tr>
+<tr><td>Network</td><td><b>Ingress and egress filtering</b> (RFC 2827<small>; an RFC, Request For Comments, is a numbered Internet rule</small>)</td><td>Blocks packets with a forged source address, near their origin</td></tr>
 <tr><td>Network</td><td><b>Rate limiting</b></td><td>Limits packets per interface or per source</td></tr>
 <tr><td>Network</td><td><b>Blackhole, sinkhole</b></td><td>Sends the traffic to a dead end</td></tr>
 <tr><td>Network</td><td><b>Traffic scrubbing</b></td><td>Separates the good traffic from the bad</td></tr>
 <tr><td>Application</td><td><b>Load balancing</b></td><td>Shares requests between servers</td></tr>
-<tr><td>Application</td><td><b>Reverse proxy, WAF</b></td><td>Filters HTTP requests</td></tr>
-<tr><td>Application</td><td><b>CAPTCHA</b></td><td>Slows down programs, not people</td></tr>
-<tr><td>Cloud</td><td>Cloudflare, Akamai, AWS Shield, Google Cloud Armor</td><td>Absorb and clean the traffic in centres around the world</td></tr>
+<tr><td>Application</td><td><b>Reverse proxy, WAF</b> <small>(Web Application Firewall: a filter that reads the web requests before the server)</small></td><td>Filters HTTP requests</td></tr>
+<tr><td>Application</td><td><b>CAPTCHA</b> <small>(for example: choose the pictures with a bus)</small></td><td>Slows down programs, not people</td></tr>
+<tr><td>Cloud</td><td>Cloudflare, Akamai, AWS <small>(Amazon Web Services)</small> Shield, Google Cloud Armor</td><td>Absorb and clean the traffic in centres around the world</td></tr>
 </tbody></table></div>
 <div class="extra"><p><b>Extra</b> A blackhole usually drops all the traffic to the victim's address, the good traffic too. It saves the rest of the network, but the victim stays unreachable.</p></div>
 <h4>Can the edge of the hosting company stop it?</h4>

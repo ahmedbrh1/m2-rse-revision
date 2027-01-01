@@ -41,7 +41,7 @@ RS.chapter("project-management", "standards-methods", {
       source: "Course, chapter 2, part b",
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>According to</th><th>Project management is…</th></tr></thead><tbody>
-<tr><td><b>AFITEP / AFNOR</b></td><td>all the actions that make it possible to <b>control</b> the course of a project and to <b>optimise</b> it, from the definition of the objectives to the finished work.</td></tr>
+<tr><td><b>AFITEP / AFNOR</b> <small>(the French association of project management; Association Française de Normalisation)</small></td><td>all the actions that make it possible to <b>control</b> the course of a project and to <b>optimise</b> it, from the definition of the objectives to the finished work.</td></tr>
 <tr><td><b>PMI</b></td><td>the application of <b>knowledge, skills, tools and methods</b> to the activities of a project, to meet its needs.</td></tr>
 <tr><td><b>IPMA</b></td><td><b>planning, organising, steering and controlling</b> all the aspects of a project.</td></tr>
 <tr><td><b>ISO 21500:2012</b></td><td>applying <b>methods, tools, techniques and skills</b> to a project. It <b>integrates the phases</b> of the life cycle.</td></tr>
@@ -109,7 +109,7 @@ RS.chapter("project-management", "standards-methods", {
 <tr><td><b>Six Sigma</b></td><td>Improve the processes all the time and correct the defects: a quality method.</td></tr>
 <tr><td><b>Hybrid</b> (hybride)</td><td>Classic planning at the start, agile work to face the changes.</td></tr>
 <tr><td><b>Brainstorming</b></td><td>Group sessions to find ideas: define the problem, prepare the place, give clear rules, produce many ideas, develop them, sort them, make a plan.</td></tr>
-<tr><td><b>PRISM</b></td><td>Sustainable projects: waste, pollution, energy, human rights.</td></tr>
+<tr><td><b>PRISM</b> <small>(Projects integrating Sustainable Methods)</small></td><td>Sustainable projects: waste, pollution, energy, human rights.</td></tr>
 </tbody></table></div>`
     },
     {

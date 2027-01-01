@@ -21,7 +21,7 @@ RS.chapter("network-attacks", "cloud-attacks", {
       title: "Why cloud risk is different",
       source: "Chapter 3, slide 59",
       html: `
-<p>Traditional systems are boxes you can point at. A cloud is <b>run through APIs</b>: resources are created, changed and destroyed by programmatic calls. Three consequences follow.</p>
+<p>Traditional systems are boxes you can point at. A cloud is <b>run through APIs</b> <small>(Application Programming Interfaces: functions that programs can call)</small>: resources are created, changed and destroyed by programmatic calls. Three consequences follow.</p>
 <ul>
 <li><b>Credentials are everything.</b> Compromise a key or a token, and you can manipulate cloud assets <b>immediately and at large scale</b>, there is no server to break into afterwards.</li>
 <li><b>Speed.</b> An attacker with API access automates destruction far faster than in a traditional data centre.</li>
@@ -52,7 +52,7 @@ RS.chapter("network-attacks", "cloud-attacks", {
 <li><b>Unused administrative accounts</b> left active.</li>
 <li><b>Long-lived access keys</b> embedded in code repositories, the leaked-key story from the Foundations chapter.</li>
 </ul>
-<p>Attackers obtain these credentials through phishing, a compromised endpoint, <b>SSRF</b> (next part), or public-repository leaks. Once they have one, they look to <b>escalate</b>: a poorly written IAM policy may let a low-privilege identity <b>assume a more powerful role</b> or chain permissions up to administrator. The second video shows how one small key becomes the whole account.</p>`
+<p>Attackers obtain these credentials through phishing, a compromised endpoint, <b>SSRF</b> (next part<small>; Server-Side Request Forgery: the server visits an address chosen by the attacker</small>), or public-repository leaks. Once they have one, they look to <b>escalate</b>: a poorly written IAM policy may let a low-privilege identity <b>assume a more powerful role</b> or chain permissions up to administrator. The second video shows how one small key becomes the whole account.</p>`
     },
     {
       title: "The scenario: SSRF to the metadata service",
@@ -64,8 +64,8 @@ RS.chapter("network-attacks", "cloud-attacks", {
 // the server does: fetch(url), then saves the result as your avatar</code></pre>
 <p>The attacker does not give a picture. They give the metadata address:</p>
 <pre><code>http://169.254.169.254/latest/meta-data/iam/security-credentials/</code></pre>
-<p>The <b>server</b>, on the VM, fetches it, and saves the answer, the role name, as the attacker's avatar. The attacker reads it at <code>/avatars/4410.jpg</code>. A second request, with the role name appended, returns the <b>keys</b>. This is <b>Server-Side Request Forgery (SSRF)</b>: making the server send a request it should not. The first video walks through it.</p>
-<div class="extra"><p><b>Why the log misses it:</b> the two addresses are in the <b>body</b> of the POST request, and the WAF log keeps only the request line (<code>POST /api/photo-from-url</code>), not the body.</p></div>`
+<p>The <b>server</b>, on the VM <small>(Virtual Machine: a computer made of software, inside a real one)</small>, fetches it, and saves the answer, the role name, as the attacker's avatar. The attacker reads it at <code>/avatars/4410.jpg</code>. A second request, with the role name appended, returns the <b>keys</b>. This is <b>Server-Side Request Forgery (SSRF)</b>: making the server send a request it should not. The first video walks through it.</p>
+<div class="extra"><p><b>Why the log misses it:</b> the two addresses are in the <b>body</b> of the POST request, and the WAF <small>(Web Application Firewall: a filter that reads the web requests before the server)</small> log keeps only the request line (<code>POST /api/photo-from-url</code>), not the body.</p></div>`
     },
     {
       title: "What the stolen keys give, and how to stop SSRF",
@@ -73,7 +73,7 @@ RS.chapter("network-attacks", "cloud-attacks", {
       html: `
 <p>With the machine's role keys, the attacker <b>calls the cloud provider directly</b>, with the rights of the virtual machine, <b>bypassing the website entirely</b>. They can read the storage that holds every ticket and invoice, copy whole disks, or more, none of which the website ever offered. The feature was a photo uploader; the role was the keys to the kingdom.</p>
 <h4>The fix: IMDSv2</h4>
-<p>The provider offers a second version of the metadata service. To read it, a client must <b>first get a token with a PUT request that carries a special header</b>, then send that token with the GET. An SSRF through a simple URL fetch controls only a <b>GET</b>, so it cannot perform the PUT to obtain the token. The attack fails.</p>
+<p>The provider offers a second version of the metadata service <small>(IMDSv2: Instance Metadata Service, version 2)</small>. To read it, a client must <b>first get a token with a PUT request that carries a special header</b>, then send that token with the GET. An SSRF through a simple URL fetch controls only a <b>GET</b>, so it cannot perform the PUT to obtain the token. The attack fails.</p>
 <h4>And defending the feature itself</h4>
 <ul>
 <li><b>Do not fetch arbitrary URLs</b> on behalf of users. If you must, use an <b>allowlist</b> of permitted hosts.</li>
@@ -115,8 +115,8 @@ RS.chapter("network-attacks", "cloud-attacks", {
 <tr><td><b>Least-privilege IAM</b></td><td>A stolen key or role can do little; no assumable admin</td></tr>
 <tr><td><b>Short-lived credentials</b></td><td>Replace long-lived keys, so a leaked one soon expires</td></tr>
 <tr><td><b>Continuous config auditing</b></td><td>Finds public buckets and open security groups before attackers do</td></tr>
-<tr><td><b>Audit logs</b> (CloudTrail, CloudWatch, Azure Monitor, GCP Audit)</td><td>Record every API call; feed a central SIEM</td></tr>
-<tr><td><b>Segmentation (VPCs), encryption</b></td><td>Limit blast radius, protect data at rest</td></tr>
+<tr><td><b>Audit logs</b> (CloudTrail, CloudWatch, Azure Monitor, GCP Audit<small>; GCP is Google Cloud Platform</small>)</td><td>Record every API call; feed a central SIEM <small>(Security Information and Event Management: one place that collects all the logs and looks for attacks)</small></td></tr>
+<tr><td><b>Segmentation (VPCs), encryption</b> <small>(Virtual Private Cloud: a private network inside the cloud)</small></td><td>Limit blast radius, protect data at rest</td></tr>
 </tbody></table></div>
 <p>One warning carries over from the Foundations chapter: <b>recording is not detecting</b>. In the leaked-key case, logging was on and the key was rotated, yet nobody read the logs during the twenty minutes of the breach, and the old key was never revoked. Logs must feed <b>alerts that fire</b>, and least privilege must make a single credential worth little in the first place.</p>
 <p>The theme of the chapter: in the cloud you do not defend a building, you defend <b>identities and configuration</b>. The provider guards the floor; everything above it is yours.</p>`
@@ -130,7 +130,7 @@ RS.chapter("network-attacks", "cloud-attacks", {
 <li><b>Reconnaissance</b> finds the exposed bucket or VM (Shodan, the same as any exposed device).</li>
 <li>A <b>web-application flaw</b> (SSRF, from the web chapter's family) steals the credentials.</li>
 <li>The <b>leaked key</b> and the <b>goals</b> (least privilege, accountability) come straight from the Foundations chapter.</li>
-<li>The lesson of <b>IoT/OT</b> returns: a device or a workload that holds powerful credentials is only as safe as those credentials.</li>
+<li>The lesson of <b>IoT/OT</b> <small>(connected objects and industrial machines)</small> returns: a device or a workload that holds powerful credentials is only as safe as those credentials.</li>
 </ul>
 <p>When a cloud question looks new, ask the old questions: what identity is acting, what may it do, and what did a careless configuration expose? The attack is usually a familiar one, reaching a programmable target.</p>`
     }

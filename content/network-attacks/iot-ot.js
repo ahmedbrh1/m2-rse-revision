@@ -11,12 +11,12 @@ RS.chapter("network-attacks", "iot-ot", {
       html: `
 <p>Both fields connect computers to physical things, but they are not the same.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>IoT (Internet of Things)</th><th>OT (Operational Technology)</th></tr></thead><tbody>
-<tr><td>Devices</td><td>Everyday embedded things: cameras, thermostats, wearables, sensors</td><td>Industrial control: PLCs, SCADA, HMIs</td></tr>
+<tr><td>Devices</td><td>Everyday embedded things: cameras, thermostats, wearables, sensors</td><td>Industrial control: PLCs, SCADA, HMIs <small>(the small computers that command the machines, the system that watches everything, the screens of the operators)</small></td></tr>
 <tr><td>Job</td><td>Collect data, allow remote control</td><td>Run critical processes: power, water, factories</td></tr>
 <tr><td>Comes first</td><td>Low cost</td><td>Availability: the process must never stop</td></tr>
 </tbody></table></div>
 <p>What they share is the danger: devices that were never meant to face the Internet now have IP addresses, often with no way to update them and few security controls. Everything on this page is a simulation.</p>
-<p><b>Abbreviations:</b> <b>ICS</b> industrial control system; <b>SCADA</b> supervisory control and data acquisition; <b>PLC</b> programmable logic controller; <b>RTU</b> remote terminal unit; <b>HMI</b> human–machine interface.</p>`
+<p><b>Abbreviations:</b> <b>ICS</b> industrial control system <small>(all the computers that command an industry)</small>; <b>SCADA</b> supervisory control and data acquisition <small>(the system that watches a whole installation)</small>; <b>PLC</b> programmable logic controller <small>(the small computer that commands one machine)</small>; <b>RTU</b> remote terminal unit <small>(a box far away that reads the sensors)</small>; <b>HMI</b> human–machine interface <small>(the screen of the operator)</small>.</p>`
     },
     {
       title: "How an IoT system is built",
@@ -39,9 +39,9 @@ RS.chapter("network-attacks", "iot-ot", {
 <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
 <tr><td><b>Nmap</b></td><td>Finds hosts, open ports and operating-system fingerprints (chapter on scanning)</td></tr>
 <tr><td><b>Shodan.io</b>, <b>Censys.io</b></td><td>Search engines that already index devices reachable from the Internet</td></tr>
-<tr><td><b>OUI</b> of the MAC address</td><td>Its first three bytes name the manufacturer, which helps match known weaknesses</td></tr>
+<tr><td><b>OUI</b> of the MAC address <small>(Organizationally Unique Identifier; Media Access Control)</small></td><td>Its first three bytes name the manufacturer, which helps match known weaknesses</td></tr>
 </tbody></table></div>
-<p>The key idea: an attacker does not have to scan the whole Internet. <b>Shodan has already done it.</b> A search returns devices with an open web interface or an open API, ready to try. The first video follows one such camera.</p>`
+<p>The key idea: an attacker does not have to scan the whole Internet. <b>Shodan has already done it.</b> A search returns devices with an open web interface or an open API <small>(Application Programming Interface: the functions that one program offers to another program)</small>, ready to try. The first video follows one such camera.</p>`
     },
     {
       title: "Why IoT devices fall",
@@ -50,14 +50,14 @@ RS.chapter("network-attacks", "iot-ot", {
 <div class="scroll"><table class="stack"><thead><tr><th>Weakness</th><th>Why it matters</th></tr></thead><tbody>
 <tr><td><b>Default credentials</b></td><td>Factory username and password, the same for a whole model, often never changed</td></tr>
 <tr><td><b>Insecure web interface</b></td><td>Unchecked inputs and old HTTP servers allow injection or privilege escalation</td></tr>
-<tr><td><b>Unencrypted communication</b></td><td>Plain MQTT or HTTP can be read and replayed</td></tr>
+<tr><td><b>Unencrypted communication</b></td><td>Plain MQTT <small>(Message Queuing Telemetry Transport: small messages between sensors and a server)</small> or HTTP can be read and replayed</td></tr>
 <tr><td><b>Rare patching</b></td><td>Firmware updates are hard to get or to apply, so holes stay open for years</td></tr>
 <tr><td><b>Cloud dependence</b></td><td>One compromised cloud API can control thousands of devices at once</td></tr>
 </tbody></table></div>
 <h4>Hardening</h4>
 <ul>
 <li>A <b>unique</b> password per device, and mutual authentication.</li>
-<li><b>TLS</b> on every data flow.</li>
+<li><b>TLS</b> <small>(Transport Layer Security: the encryption that protects HTTPS)</small> on every data flow.</li>
 <li>Keep management off the public Internet: firewalls and <b>network segmentation</b>.</li>
 <li><b>Secure boot and signed firmware</b>, so tampered code will not run.</li>
 </ul>
@@ -73,7 +73,7 @@ RS.chapter("network-attacks", "iot-ot", {
 <li><b>PLCs and RTUs</b>: controllers that read the sensors and apply the logic.</li>
 <li><b>Supervisory computers</b>: they collect data from the PLCs and show it to operators on an <b>HMI</b> dashboard.</li>
 </ul>
-<p>They talk with <b>Modbus</b>, <b>DNP3</b> or <b>OPC UA</b>. Most of these were made for old serial networks, then moved onto TCP/IP <b>without adding security</b>. So authentication, encryption and access control are often simply missing. A controller does what it is told, and cannot tell who told it.</p>`
+<p>They talk with <b>Modbus</b>, <b>DNP3</b> or <b>OPC UA</b> <small>(the languages of the machines: Distributed Network Protocol 3, Open Platform Communications Unified Architecture)</small>. Most of these were made for old serial networks, then moved onto TCP/IP <b>without adding security</b>. So authentication, encryption and access control are often simply missing. A controller does what it is told, and cannot tell who told it.</p>`
     },
     {
       title: "Why OT is hard to secure",
@@ -81,7 +81,7 @@ RS.chapter("network-attacks", "iot-ot", {
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>Challenge</th><th>Effect</th></tr></thead><tbody>
 <tr><td><b>Legacy equipment</b></td><td>Old hardware, little or no patch support</td></tr>
-<tr><td><b>Flat networks</b></td><td>No segmentation, so an attacker can move from IT to OT</td></tr>
+<tr><td><b>Flat networks</b></td><td>No segmentation, so an attacker can move from IT <small>(Information Technology: the ordinary office network)</small> to OT</td></tr>
 <tr><td><b>Weak access control</b></td><td>Shared or default passwords on PLCs and HMIs</td></tr>
 <tr><td><b>Availability first</b></td><td>Uptime matters more than confidentiality, which limits patching and change</td></tr>
 <tr><td><b>Proprietary protocols</b></td><td>Secret designs are hard to assess with standard tools</td></tr>
@@ -92,7 +92,7 @@ RS.chapter("network-attacks", "iot-ot", {
       title: "The Purdue model",
       source: "Chapter 2-6, slide 46",
       html: `
-<p>The <b>Purdue model</b> (PERA) is a map that separates IT from OT in levels. Each level should talk only to its neighbours, ideally through firewalls or a DMZ. Perfect air-gapping is rare now, but this logical separation is the main defence.</p>
+<p>The <b>Purdue model</b> (PERA<small>, Purdue Enterprise Reference Architecture</small>) is a map that separates IT from OT in levels. Each level should talk only to its neighbours, ideally through firewalls or a DMZ <small>(Demilitarised Zone: a small separate network between the inside and the Internet)</small>. Perfect air-gapping is rare now, but this logical separation is the main defence.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Zone</th><th>What is there</th></tr></thead><tbody>
 <tr><td><b>5</b></td><td>Enterprise network</td><td>Business systems, the Internet</td></tr>
 <tr><td><b>4</b></td><td>Enterprise IT</td><td>Corporate data, planning, analytics</td></tr>
@@ -107,7 +107,7 @@ RS.chapter("network-attacks", "iot-ot", {
       title: "The scenario: one night at the plant",
       source: "TD3 exercise 3",
       html: `
-<p>A water treatment plant is built on the Purdue model. Its controllers use <b>Modbus TCP</b>, which has no authentication. A <b>historian</b> at level 3 reads the controllers every five seconds and keeps the record. A supplier maintains the plant from far away, through a <b>jump host</b>, also at level 3. An industrial IDS records every Modbus write. No change was authorised that night.</p>
+<p>A water treatment plant is built on the Purdue model. Its controllers use <b>Modbus TCP</b>, which has no authentication. A <b>historian</b> at level 3 reads the controllers every five seconds and keeps the record. A supplier maintains the plant from far away, through a <b>jump host</b>, also at level 3. An industrial IDS <small>(Intrusion Detection System: it watches the traffic and gives an alarm)</small> records every Modbus write. No change was authorised that night.</p>
 <pre><code>02:41  jump host: session opened, account svc-vendor
 02:52  IDS: Modbus write, jump host -> controller 2
        register 40021, 0 becomes 1
@@ -153,7 +153,7 @@ RS.chapter("network-attacks", "iot-ot", {
 <tr><td><b>Segmentation and firewall rules</b> between IT and OT</td><td>Movement from the enterprise network down to the controllers</td></tr>
 <tr><td><b>A Modbus-aware firewall</b> on each path</td><td>Here: allow only the historian's address, and only <b>reads</b>, not writes</td></tr>
 <tr><td><b>Unidirectional gateway (data diode)</b></td><td>Lets data leave a zone but nothing come back in</td></tr>
-<tr><td><b>Role-based access control and MFA</b> on operator consoles</td><td>Shared accounts and stolen passwords</td></tr>
+<tr><td><b>Role-based access control and MFA</b> <small>(Multi-Factor Authentication: two different proofs)</small> on operator consoles</td><td>Shared accounts and stolen passwords</td></tr>
 <tr><td><b>Industrial IDS</b> tuned for Modbus</td><td>Records and flags unusual writes, as in this scenario</td></tr>
 </tbody></table></div>
 <h4>Protecting level 0</h4>

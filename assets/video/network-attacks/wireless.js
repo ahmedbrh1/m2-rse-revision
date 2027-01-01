@@ -4,6 +4,15 @@ RS.video("network-attacks/wireless", [
   "n": 1,
   "title": "Capturing a Wi-Fi handshake",
   "length": 99,
+  "words": [
+   "MIC",
+   "PTK",
+   "ANonce",
+   "SNonce",
+   "GTK",
+   "WPA3",
+   "PMF"
+  ],
   "steps": [
    {
     "t": 8.78,
@@ -46,6 +55,12 @@ RS.video("network-attacks/wireless", [
   "n": 2,
   "title": "Evil twin: a copy of the guest network",
   "length": 89,
+  "words": [
+   "IDS",
+   "OUI",
+   "SSL",
+   "HSTS"
+  ],
   "steps": [
    {
     "t": 6.07,
