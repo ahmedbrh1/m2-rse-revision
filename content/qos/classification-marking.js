@@ -19,7 +19,7 @@ RS.chapter("qos", "classification-marking", {
       title: "BA classification: trust the existing label",
       source: "Chapter 2, slides 4 to 6",
       html: `
-<p><b>BA (Behavior Aggregate)</b> classification reads a priority <b>already in the packet</b> and trusts the sender's marking. A mapping table turns that external priority into an internal one. It is fast and scalable, but depends on the upstream device being trustworthy. BA reads <b>one</b> of three fields, depending on the network:</p>
+<p><b>BA (Behavior Aggregate)</b> classification reads a priority <b>already in the packet</b> and trusts the sender's marking. A mapping table turns that external priority into an internal one. It is fast and scalable, but depends on the upstream device <small>(the one before it)</small> being trustworthy. BA reads <b>one</b> of three fields, depending on the network:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Bits</th><th>Layer / note</th></tr></thead><tbody>
 <tr><td><b>802.1p</b> <small>(the Ethernet standard for priorities)</small></td><td>3 (0–7)</td><td>Layer 2, in a VLAN tag <small>(Virtual Local Area Network: a separate network made inside the same switches; the tag is a few bytes added to the frame)</small>; <b>lost when the packet is routed</b></td></tr>
 <tr><td><b>MPLS EXP</b> (TC) <small>Experimental bits, now called Traffic Class</small></td><td>3 (0–7)</td><td>MPLS backbones <small>(Multiprotocol Label Switching: in the network of an operator, the routers read a short label instead of the IP address)</small></td></tr>

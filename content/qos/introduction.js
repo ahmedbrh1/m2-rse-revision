@@ -80,7 +80,7 @@ RS.chapter("qos", "introduction", {
 <p><b>DiffServ (Differentiated Services)</b> groups traffic into a small number of <b>classes</b>. Each packet carries a <b>DSCP</b> label in its header <small>(Differentiated Services Code Point: a number from 0 to 63 that says the class of the packet)</small>; core routers act only on that label and keep <b>no per-flow state</b>. There is no end-to-end reservation. Like a train where the <b>ticket class</b> decides your treatment: no seat is reserved, but you get the service you paid for.</p>
 <p>A <b>DiffServ domain</b> is an administrative boundary where DSCP values mean the same thing throughout. It has two kinds of node:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Node</th><th>Job</th></tr></thead><tbody>
-<tr><td><b>DS edge nodes</b> <small>(DS: Differentiated Services)</small></td><td>Entry/exit. <b>Classify</b> each packet, <b>mark</b> its class, and <b>condition</b> it (police/shape) to the agreed profile. Here individual apps are still visible.</td></tr>
+<tr><td><b>DS edge nodes</b> <small>(DS: Differentiated Services)</small></td><td>Entry/exit. <b>Classify</b> each packet, <b>mark</b> its class, and <b>condition</b> it (police/shape) to the agreed profile <small>(police: drop what is too much; shape: make it wait)</small>. Here individual apps are still visible.</td></tr>
 <tr><td><b>DS core nodes</b></td><td>Forward at high speed. They <b>trust</b> the DSCP marking, never re-classify, and <b>schedule</b> between queues during congestion. No per-flow state, so the core scales.</td></tr>
 </tbody></table></div>
 <p>Classify <b>once, at the edge</b>; trust in the core. A <b>Per-Hop Behaviour (PHB)</b> is the forwarding treatment a class gets, applied independently at each hop with no signalling. It defines <b>relative</b> behaviour, not an absolute bandwidth guarantee. The first video contrasts best-effort with this; the second follows a packet through a domain.</p>
@@ -93,9 +93,9 @@ RS.chapter("qos", "introduction", {
       html: `
 <div class="scroll"><table class="stack"><thead><tr><th>PHB</th><th>What it gives</th><th>For</th></tr></thead><tbody>
 <tr><td><b>EF</b> (Expedited Forwarding)</td><td>The premium class: lowest possible delay and jitter, near-zero loss, served before others</td><td>Voice, critical real-time signalling</td></tr>
-<tr><td><b>AF</b> (Assured Forwarding)</td><td>Four classes AF1–AF4, each with <b>drop precedences</b>. Guarantees a <b>minimum share</b>, not strict priority</td><td>Business apps needing reliability more than ultra-low delay</td></tr>
+<tr><td><b>AF</b> (Assured Forwarding)</td><td>Four classes AF1–AF4, each with <b>drop precedences</b> <small>(they say which packets are dropped first)</small>. Guarantees a <b>minimum share</b>, not strict priority</td><td>Business apps needing reliability more than ultra-low delay</td></tr>
 <tr><td><b>BE</b> (Best Effort)</td><td>No assurance; uses whatever is left. DSCP <b>0</b>, the implicit default</td><td>Web, email, file transfer (elastic)</td></tr>
-<tr><td><b>CS</b> (Class Selectors)</td><td>CS0–CS7, backward compatible with the old IP Precedence bits. A <b>relative</b> ranking only, no measurable assurance</td><td>CS6/CS7 network control (routing); CS1 scavenger (below best effort)</td></tr>
+<tr><td><b>CS</b> (Class Selectors)</td><td>CS0–CS7, backward compatible with the old IP Precedence bits <small>(a priority from 0 to 7)</small>. A <b>relative</b> ranking only, no measurable assurance</td><td>CS6/CS7 network control (routing); CS1 scavenger (below best effort)</td></tr>
 </tbody></table></div>
 <p>The crucial distinction: <b>EF is strict priority</b> (served first); <b>AF guarantees a share, not precedence</b>; <b>CS only ranks</b> classes and promises nothing measurable. Only EF and AF define a real forwarding assurance.</p>`
     }

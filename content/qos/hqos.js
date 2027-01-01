@@ -12,9 +12,9 @@ RS.chapter("qos", "hqos", {
 <ol>
 <li><b>No user distinction</b>: everyone's packets share one queue per class.</li>
 <li><b>No service per user</b>: one user's VoIP <small>(Voice over IP: telephone calls)</small> competes with another user's flows, A's VoIP = B's VoIP.</li>
-<li><b>No multi-tenant isolation</b>: tenants on one port cannot be separated.</li>
+<li><b>No multi-tenant isolation</b>: tenants <small>(several customers on the same equipment)</small> on one port cannot be separated.</li>
 </ol>
-<p>So you cannot promise a <b>rate per customer</b>. Example: three families share one access device and one uplink, and you must guarantee <b>10 / 20 / 30 Mbit/s at the same time</b>, while family C's big download must not hurt family A's voice. Traditional QoS sees classes, not families. The fix is to add <b>user levels above the queues</b>: <b>HQoS</b> <small>(Hierarchical Quality of Service)</small>.</p>`
+<p>So you cannot promise a <b>rate per customer</b>. Example: three families share one access device and one uplink <small>(the link to the Internet)</small>, and you must guarantee <b>10 / 20 / 30 Mbit/s at the same time</b>, while family C's big download must not hurt family A's voice. Traditional QoS sees classes, not families. The fix is to add <b>user levels above the queues</b>: <b>HQoS</b> <small>(Hierarchical Quality of Service)</small>.</p>`
     },
     {
       title: "The three levels of HQoS",

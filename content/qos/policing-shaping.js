@@ -18,7 +18,7 @@ RS.chapter("qos", "policing-shaping", {
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Policing (CAR)</th><th>Shaping (GTS)</th></tr></thead><tbody>
 <tr><td>Excess is…</td><td>Dropped or re-marked (the tap)</td><td>Buffered and released smoothly (the tank)</td></tr>
 <tr><td>Buffer</td><td>None</td><td>Yes (adds delay and memory)</td></tr>
-<tr><td>TCP impact</td><td>Drops → retransmissions, sawtooth</td><td>Smoothed, no loss, delay rises</td></tr>
+<tr><td>TCP impact</td><td>Drops → retransmissions, sawtooth <small>(the rate goes up and down, like the teeth of a saw)</small></td><td>Smoothed, no loss, delay rises</td></tr>
 <tr><td>Direction</td><td>Inbound <b>and</b> outbound</td><td><b>Outbound only</b></td></tr>
 </tbody></table></div>`
     },
@@ -81,7 +81,7 @@ RS.chapter("qos", "policing-shaping", {
       title: "Shaping with GTS",
       source: "Chapter 3, slides 17 to 20",
       html: `
-<p><b>GTS (Generic Traffic Shaping)</b> does not drop the excess; it <b>queues</b> it and releases it at <b>≤ CIR</b>, turning an irregular input into a smooth output. The cost is <b>added latency and jitter</b>, and the buffer's memory; if the queue fills, the overflow is <b>tail-dropped</b>. GTS is <b>outbound only</b>. The second video contrasts it with policing.</p>
+<p><b>GTS (Generic Traffic Shaping)</b> does not drop the excess; it <b>queues</b> it and releases it at <b>≤ CIR</b>, turning an irregular input into a smooth output. The cost is <b>added latency and jitter</b>, and the buffer's memory; if the queue fills, the overflow is <b>tail-dropped</b> <small>(the last packets to arrive are refused)</small>. GTS is <b>outbound only</b>. The second video contrasts it with policing.</p>
 <p>Three configuration modes: on the whole <b>interface</b> (<code>qos gts</code>), on one <b>queue</b>, or by class in <b>MQC</b> (the most flexible, recommended<small>; Modular QoS Command-Line Interface: classifier, behavior, policy</small>). Parameters: CIR (smoothed output rate), CBS (immediate burst), <code>queue-length</code> (buffer size in packets).</p>
 <h4>Why shape at all?</h4>
 <p>To match a <b>contracted downstream link</b>. If your WAN link is sold at 2 Mbit/s and you send faster, the operator's policer drops your excess, hurting TCP. Shaping to 2 Mbit/s on your side turns those drops into a small, controlled delay instead. <b>Voice (EF) is kept out of the shaper</b>, because for voice a delay is worse than a drop.</p>`

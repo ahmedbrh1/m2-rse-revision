@@ -62,7 +62,7 @@ RS.chapter("qos", "congestion-avoidance", {
 <ul>
 <li><b>Green</b> (important): high thresholds, low maxp → <b>protected</b>, dropped last.</li>
 <li><b>Yellow</b>: intermediate.</li>
-<li><b>Red</b> (out-of-profile): low thresholds, high maxp → <b>sacrificed first</b>.</li>
+<li><b>Red</b> (out-of-profile<small>, above the contract</small>): low thresholds, high maxp → <b>sacrificed first</b>.</li>
 </ul>
 <p>The colours come from the marking/policing of the previous chapters: <b>AFx1 = green, AFx2 = yellow, AFx3 = red</b> <small>(AF, Assured Forwarding: the business data; the last number is the drop level)</small>, and <b>EF</b> <small>(Expedited Forwarding: the voice)</small> gets a very low drop probability. The second video shows the three curves at work.</p>
 <p>On a Huawei device, a <b>drop-profile</b> holds one class's thresholds (<code>min / max / maxp</code>), referenced in the <code>traffic behavior</code> (MQC<small>, Modular QoS Command-Line Interface</small>). Example profiles: VoIP <small>(Voice over IP: telephone calls)</small> 90/100/2%, ERP <small>(Enterprise Resource Planning: the program that runs the company)</small> 60/90/10%, Best-Effort 30/60/40%. The backup is dropped early and hard, so it slows down first and gives bandwidth to the critical classes.</p>
