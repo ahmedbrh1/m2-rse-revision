@@ -3,7 +3,7 @@ RS.video("qos/introduction", [
  {
   "n": 1,
   "title": "Best effort or DiffServ",
-  "length": 71,
+  "length": 74,
   "words": [
    "DiffServ",
    "EF"
@@ -27,15 +27,15 @@ RS.video("qos/introduction", [
    {
     "t": 40.09,
     "title": "DiffServ",
-    "text": "Now DiffServ. The edge of the network has marked the packets: voice is EF, the backup is best effort. The router keeps one queue per class, and serves voice first."
+    "text": "Now DiffServ, for differentiated services. The edge of the network has marked the packets: voice is EF, expedited forwarding, and the backup is best effort. The router keeps one queue per class, and serves voice first."
    },
    {
-    "t": 52.58,
+    "t": 55.97,
     "title": "Voice goes first",
     "text": "The voice packet leaves at once, before the backup. Low delay, and no loss. The backup uses what is left."
    },
    {
-    "t": 61.46,
+    "t": 64.85,
     "title": "The point of QoS",
     "text": "Same packets, same link. Quality of service did not add bandwidth. It only chose who waits."
    }
@@ -44,7 +44,7 @@ RS.video("qos/introduction", [
  {
   "n": 2,
   "title": "A packet through a DiffServ domain",
-  "length": 65,
+  "length": 75,
   "words": [
    "DiffServ",
    "DSCP",
@@ -55,27 +55,27 @@ RS.video("qos/introduction", [
    {
     "t": 8.4,
     "title": "Only the edge will look",
-    "text": "A voice packet enters the DiffServ domain. Only the edge will look at it in detail. The core will act on a label."
+    "text": "A voice packet enters the DiffServ domain: a network with differentiated services. Only the edge will look at it in detail. The core will act on a label."
    },
    {
-    "t": 17.64,
+    "t": 20.63,
     "title": "Classify and mark",
-    "text": "The edge reads the application, the port and the interface: this is voice. It writes a mark in the DSCP field of the packet: EF, expedited forwarding."
+    "text": "The edge reads the application, the port and the interface: this is voice. It writes the class in the DSCP, the differentiated services code point: a small number in the header. Here it is EF, expedited forwarding."
    },
    {
-    "t": 29.57,
+    "t": 36.98,
     "title": "In the core",
     "text": "A core router does not inspect the packet again. It reads the mark, puts the packet in the priority queue, and sends it on fast."
    },
    {
-    "t": 38.69,
+    "t": 46.09,
     "title": "No memory of the flows",
     "text": "Every core router does exactly the same. No reservation, and no memory of each call. This is why the core can grow."
    },
    {
-    "t": 48.23,
+    "t": 55.63,
     "title": "Edge and core",
-    "text": "So remember the division of work. An intelligent edge, that classifies and marks once. And a simple core, that trusts the mark. IntServ could not grow like this, because every router had to remember every flow."
+    "text": "So remember the division of work. An intelligent edge, that classifies and marks once. And a simple core, that trusts the mark. IntServ, the older model of integrated services, could not grow like this, because every router had to remember every flow."
    }
   ]
  }
