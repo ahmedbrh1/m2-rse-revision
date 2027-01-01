@@ -152,6 +152,7 @@ RS.words = {
     HSI: ["High-Speed Internet", "the web and the downloads of a customer"],
     MOS: ["Mean Opinion Score", "a mark from 1 to 5 for the quality of a call"],
     P2P: ["Peer-to-Peer", "the users send files directly to each other"],
+    GE: ["Gigabit Ethernet", "a port of 1 Gbit/s; the numbers after it say which port of the router"],
     L2: ["Layer 2", "the layer of Ethernet and of the switches"],
     L3: ["Layer 3", "the layer of IP and of the routers"]
   },

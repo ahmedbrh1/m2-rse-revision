@@ -45,6 +45,7 @@
         if (bits.length) n.replaceWith(...bits, t.slice(from));
       }
     });
+    const toc = root.querySelector(".toc"); if (toc && root.querySelector(".w")) toc.after(el("p", { class: "source hint" }, "A word with a ", el("span", { class: "dots" }, "dotted line"), "? Touch it to see its meaning."));
   };
 
   /* under a video: its short forms. Closed, it is one line with the names. */

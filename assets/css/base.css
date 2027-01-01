@@ -135,7 +135,7 @@ pre code { font: inherit; overflow-wrap: normal; }
 .prose small { font-size: .95em; font-weight: 400; color: var(--dim); }
 .prose small b { font-weight: 600; }
 @media (min-width: 740px) { .prose td.short { white-space: nowrap; } }
-.w { text-decoration: underline dotted 1.5px color-mix(in srgb, currentColor 60%, transparent); text-underline-offset: 4px; cursor: help; }
+.w, .dots { text-decoration: underline dotted 1.5px color-mix(in srgb, currentColor 60%, transparent); text-underline-offset: 4px; } .w { cursor: help; }
 .w[data-on] { text-decoration: underline solid 2px var(--module); }
 .meaning { position: absolute; z-index: 9; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 12px 16px 13px 22px; background: var(--night); color: #f2f2f0; box-shadow: inset 6px 0 var(--module), 0 12px 32px rgba(0,0,0,.3); font-size: 15px; line-height: 1.4; }
 .meaning b { display: block; }
